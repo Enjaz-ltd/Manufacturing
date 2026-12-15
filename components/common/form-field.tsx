@@ -25,10 +25,12 @@ export function FormField({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <Label htmlFor={htmlFor} className="text-xs font-medium text-foreground/80">
-        {label}
-        {required && <span className="text-danger">*</span>}
-      </Label>
+      {label !== null && (
+        <Label htmlFor={htmlFor} className="text-xs font-medium text-foreground/80">
+          {label}
+          {required && <span className="text-danger">*</span>}
+        </Label>
+      )}
       {children}
       {error ? (
         <p className="text-[11px] text-danger" role="alert">
