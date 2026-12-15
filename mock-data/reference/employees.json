@@ -1,0 +1,12 @@
+[
+  { "id": "emp-ahmed", "code": "E-1021", "name": "أحمد كاظم الموسوي", "jobTitle": "مشغّل خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-ali", "code": "E-1022", "name": "علي حسين الزبيدي", "jobTitle": "مشغّل خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-saad", "code": "E-1023", "name": "سعد جبار العنزي", "jobTitle": "مشغّل خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-huda", "code": "E-1024", "name": "هدى عبد الأمير", "jobTitle": "مشغّلة خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-muna", "code": "E-1025", "name": "منى فاضل التميمي", "jobTitle": "فنية خلط وبسترة", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-yasir", "code": "E-1031", "name": "ياسر نعمة الشمري", "jobTitle": "مشغّل عصّارات", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-noor", "code": "E-1032", "name": "نور الهدى صباح", "jobTitle": "مراقبة جودة", "department": "الجودة", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-hassan", "code": "E-1033", "name": "حسن رزاق الكعبي", "jobTitle": "فني صيانة", "department": "الصيانة", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-zahraa", "code": "E-1034", "name": "زهراء ماجد الحسناوي", "jobTitle": "مشغّلة خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": true },
+  { "id": "emp-mahdi", "code": "E-1009", "name": "مهدي سلمان البياتي", "jobTitle": "مشغّل خط", "department": "الإنتاج", "organizationId": "org-hq", "isActive": false }
+]

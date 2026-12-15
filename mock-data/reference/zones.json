@@ -1,0 +1,4 @@
+[
+  { "id": "zone-zafaraniya", "name": "مصنع الزعفرانية — بغداد", "organizationId": "org-hq", "isActive": true },
+  { "id": "zone-abugharib", "name": "مخازن أبو غريب", "organizationId": "org-hq", "isActive": true }
+]

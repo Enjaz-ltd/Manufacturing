@@ -8,6 +8,8 @@ import { Boxes, ClipboardCheck, Factory, Gauge, Layers, PackageCheck, Save, Send
 import { useState } from "react";
 import { Attachments } from "@/components/common/attachments";
 import { ChipListEditor } from "@/components/common/chip-list-editor";
+import { AccountSelect, CostCenterSelect, EmployeeSelect, ItemSelect, UomSelect, WarehouseSelect } from "@/components/common/entity-selects";
+import { useDataStatus } from "@/lib/store/data";
 import { FieldGrid, FormField, NumberInput, DateInput, ReadField } from "@/components/common/form-field";
 import { KPICard, KPIGrid } from "@/components/common/kpi-card";
 import { ConfirmDialog, Modal } from "@/components/common/modal";
@@ -43,6 +45,9 @@ export default function ComponentsGallery() {
   const [chips, setChips] = useState<string[]>(["emp-1", "emp-2"]);
   const [atts, setAtts] = useState<Attachment[]>([]);
   const [notes, setNotes] = useState("<b>دفعة</b> للعميل الرئيسي");
+  const status = useDataStatus();
+  const [pick, setPick] = useState<Record<string, string | null>>({ item: "itm-sugar", wh: "wh-raw" });
+  const setP = (k: string) => (v: string | null) => setPick((p) => ({ ...p, [k]: v }));
   const [lines, setLines] = useState([
     { item: "سكر (كغم)", qty: 20, cost: 3 },
     { item: "علبة فارغة", qty: 1010, cost: 0.4 },
@@ -168,6 +173,17 @@ export default function ComponentsGallery() {
           <KPICard label="رصيد WIP" value={formatAmount(21.99)} icon={Gauge} tone="violet" />
           <KPICard label="استلامات اليوم" value={2} icon={Truck} tone="neutral" />
         </KPIGrid>
+      </Section>
+
+      <Section title="منتقيات البيانات المرجعية" action={<StatusBadge label={status} tone={status === "ready" ? "success" : "warning"} />}>
+        <FieldGrid cols={3}>
+          <FormField label="الصنف"><ItemSelect value={pick.item} onChange={setP("item")} /></FormField>
+          <FormField label="الوحدة"><UomSelect itemId={pick.item} value={pick.uom} onChange={setP("uom")} /></FormField>
+          <FormField label="المستودع"><WarehouseSelect value={pick.wh} onChange={setP("wh")} /></FormField>
+          <FormField label="الموظف"><EmployeeSelect value={pick.emp} onChange={setP("emp")} clearable /></FormField>
+          <FormField label="الحساب"><AccountSelect types={["expense"]} value={pick.acc} onChange={setP("acc")} /></FormField>
+          <FormField label="مركز التكلفة"><CostCenterSelect value={pick.cc} onChange={setP("cc")} /></FormField>
+        </FieldGrid>
       </Section>
 
       <Section title="DataTable" bodyClassName="p-0">

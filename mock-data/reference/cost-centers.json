@@ -1,0 +1,9 @@
+[
+  { "id": "cc-plant", "code": "CC-100", "name": "المصنع — عام", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-juice", "code": "CC-110", "name": "م ت-عصر", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-mix", "code": "CC-120", "name": "م ت-خلط", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-fill", "code": "CC-130", "name": "م ت-تعبئة", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-bottle", "code": "CC-140", "name": "م ت-قناني", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-maint", "code": "CC-190", "name": "الصيانة", "organizationId": "org-hq", "isActive": true },
+  { "id": "cc-admin", "code": "CC-900", "name": "الإدارة العامة", "organizationId": "org-hq", "isActive": true }
+]

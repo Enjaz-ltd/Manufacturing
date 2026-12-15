@@ -1,0 +1,12 @@
+[
+  { "id": "uom-kg", "name": "كغم", "roundingPrecision": 0.001 },
+  { "id": "uom-ton", "name": "طن", "roundingPrecision": 0.001 },
+  { "id": "uom-l", "name": "لتر", "roundingPrecision": 0.001 },
+  { "id": "uom-can", "name": "علبة", "roundingPrecision": 1 },
+  { "id": "uom-bottle", "name": "قنينة", "roundingPrecision": 1 },
+  { "id": "uom-pc", "name": "قطعة", "roundingPrecision": 1 },
+  { "id": "uom-kit", "name": "طقم", "roundingPrecision": 1 },
+  { "id": "uom-carton", "name": "كرتونة", "roundingPrecision": 1 },
+  { "id": "uom-bag50", "name": "كيس 50 كغم", "roundingPrecision": 1 },
+  { "id": "uom-roll", "name": "رول", "roundingPrecision": 1 }
+]

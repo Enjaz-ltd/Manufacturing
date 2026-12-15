@@ -1,0 +1,7 @@
+[
+  { "id": "wh-raw", "code": "م-خام", "name": "مستودع المواد الخام", "organizationId": "org-hq", "inventoryAccount": "1141", "isActive": true },
+  { "id": "wh-fg", "code": "م-تام", "name": "مستودع المنتج التام", "organizationId": "org-hq", "inventoryAccount": "1142", "isActive": true },
+  { "id": "wh-pack", "code": "م-تغليف", "name": "مستودع مواد التغليف", "organizationId": "org-hq", "inventoryAccount": "1141", "isActive": true },
+  { "id": "wh-cold", "code": "م-مبرد", "name": "المخزن المبرد", "organizationId": "org-hq", "inventoryAccount": "1141", "isActive": true },
+  { "id": "wh-old", "code": "م-قديم", "name": "مستودع الشعب (مغلق)", "organizationId": "org-hq", "inventoryAccount": "1141", "isActive": false }
+]

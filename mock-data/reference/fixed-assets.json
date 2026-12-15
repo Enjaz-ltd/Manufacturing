@@ -1,0 +1,9 @@
+[
+  { "id": "fa-juicer-1", "code": "FA-0412", "name": "عصّارة صناعية FMC رقم 1", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-juicer-2", "code": "FA-0413", "name": "عصّارة صناعية FMC رقم 2", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-mixtank", "code": "FA-0420", "name": "خزان خلط وبسترة 2000 لتر", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-filler", "code": "FA-0431", "name": "ماكينة تعبئة علب Krones", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-sealer", "code": "FA-0432", "name": "ماكينة غلق وتشفيط", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-blower", "code": "FA-0440", "name": "ماكينة نفخ قناني PET", "organizationId": "org-hq", "isActive": true },
+  { "id": "fa-boiler-old", "code": "FA-0198", "name": "مرجل بخار قديم (مستبعد)", "organizationId": "org-hq", "isActive": false }
+]

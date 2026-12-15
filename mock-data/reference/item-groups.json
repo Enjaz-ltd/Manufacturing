@@ -1,0 +1,8 @@
+[
+  { "id": "ig-juice", "name": "عصائر جاهزة" },
+  { "id": "ig-concentrate", "name": "مركّزات ونصف مصنّع" },
+  { "id": "ig-fruit", "name": "فواكه طازجة" },
+  { "id": "ig-ingredients", "name": "مكوّنات ومحليات" },
+  { "id": "ig-packaging", "name": "مواد تغليف" },
+  { "id": "ig-byproduct", "name": "منتجات ثانوية" }
+]

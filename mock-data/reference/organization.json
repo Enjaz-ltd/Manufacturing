@@ -1,0 +1,6 @@
+{
+  "id": "org-hq",
+  "name": "المقر الرئيسي",
+  "baseCurrency": "USD",
+  "defaultCostCenterId": "cc-plant"
+}

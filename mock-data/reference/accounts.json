@@ -1,0 +1,23 @@
+[
+  { "number": "1141", "name": "مخزون المواد الخام", "type": "asset", "isActive": true },
+  { "number": "1142", "name": "مخزون المنتج التام", "type": "asset", "isActive": true },
+  { "number": "1145", "name": "إنتاج تحت التشغيل (WIP)", "type": "asset", "isActive": true },
+  { "number": "1210", "name": "الآلات والمعدات", "type": "asset", "isActive": true },
+  { "number": "2110", "name": "الموردون", "type": "liability", "isActive": true },
+  { "number": "4110", "name": "إيرادات المبيعات", "type": "revenue", "isActive": true },
+  { "number": "4190", "name": "إيرادات أخرى", "type": "revenue", "isActive": true },
+  { "number": "5110", "name": "تكلفة المبيعات", "type": "expense", "isActive": true },
+  { "number": "5910", "name": "تحميل العمالة المباشرة", "type": "expense", "isActive": true },
+  { "number": "5920", "name": "تحميل الآلات", "type": "expense", "isActive": true },
+  { "number": "5930", "name": "تحميل الكهرباء", "type": "expense", "isActive": true },
+  { "number": "5940", "name": "تحميل إدارة المصنع", "type": "expense", "isActive": true },
+  { "number": "5951", "name": "انحراف كمية المواد", "type": "expense", "isActive": true },
+  { "number": "5952", "name": "انحراف سعر المواد", "type": "expense", "isActive": true },
+  { "number": "5953", "name": "انحراف الاستبدال", "type": "expense", "isActive": true },
+  { "number": "5954", "name": "انحراف الموارد", "type": "expense", "isActive": true },
+  { "number": "5955", "name": "انحراف التحميل", "type": "expense", "isActive": true },
+  { "number": "5956", "name": "انحرافات أخرى", "type": "expense", "isActive": true },
+  { "number": "5957", "name": "انحراف سعر الإنتاج", "type": "expense", "isActive": true },
+  { "number": "5960", "name": "الهالك غير الطبيعي", "type": "expense", "isActive": true },
+  { "number": "5990", "name": "مصروفات تشغيل متفرقة (موقوف)", "type": "expense", "isActive": false }
+]

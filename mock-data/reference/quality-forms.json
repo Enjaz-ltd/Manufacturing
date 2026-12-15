@@ -1,0 +1,26 @@
+[
+  {
+    "id": "qf-brix", "code": "QF-01", "name": "فحص الحلاوة (Brix)", "organizationId": "org-hq", "isActive": true,
+    "fields": [
+      { "key": "brix", "label": "قراءة Brix", "type": "number", "unit": "°Bx", "min": 10.5, "max": 12.5, "required": true },
+      { "key": "temp", "label": "درجة حرارة البسترة", "type": "number", "unit": "°C", "min": 85, "max": 95, "required": true },
+      { "key": "taste", "label": "التذوق", "type": "select", "options": ["مطابق", "غير مطابق"], "required": true },
+      { "key": "notes", "label": "ملاحظات", "type": "text", "required": false }
+    ]
+  },
+  {
+    "id": "qf-seal", "code": "QF-02", "name": "فحص إحكام الغلق", "organizationId": "org-hq", "isActive": true,
+    "fields": [
+      { "key": "samples", "label": "عدد العينات", "type": "number", "min": 5, "required": true },
+      { "key": "leaks", "label": "عدد التسريبات", "type": "number", "min": 0, "max": 0, "required": true },
+      { "key": "result", "label": "النتيجة", "type": "select", "options": ["مقبول", "مرفوض"], "required": true }
+    ]
+  },
+  {
+    "id": "qf-ph", "code": "QF-03", "name": "فحص الحموضة (pH)", "organizationId": "org-hq", "isActive": true,
+    "fields": [
+      { "key": "ph", "label": "قيمة pH", "type": "number", "min": 3.2, "max": 4.0, "required": true },
+      { "key": "notes", "label": "ملاحظات", "type": "text", "required": false }
+    ]
+  }
+]
