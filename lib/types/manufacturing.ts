@@ -195,3 +195,163 @@ export interface ManufacturingSettings {
   updatedAt: string;
   updatedBy: string;
 }
+
+// ---- Production orders (spec-production-orders §2) ----------------------
+
+export type OrderStatus = "draft" | "released" | "in_progress" | "produced" | "closed" | "cancelled";
+export type OrderPriority = "normal" | "urgent";
+export type OrderSource = "manual" | "sales_order" | "parent_order";
+export type LineAvailability = "available" | "available_substitute" | "partial" | "unavailable";
+export type WorkOrderStatus = "waiting" | "ready" | "in_progress" | "done";
+
+/** Rules fixed from the BOM at release (read only). */
+export interface OrderRules {
+  consumptionPolicy: ConsumptionPolicy;
+  issueTolerancePct: number;
+  overproductionPct: number;
+  readiness: Readiness;
+  productScrapPct: number;
+}
+
+export interface OrderComponent {
+  id: string;
+  /** BOM component the line came from (the phantom line for exploded children) */
+  bomComponentId: string;
+  seq: number;
+  itemId: string;
+  uomId: string;
+  /** Component unit → item base (stock) unit */
+  stockFactor: number;
+  plannedQty: number;
+  /** Currently reserved for the line (decreases on issue, RS-3) — in `uomId` */
+  reservedQty: number;
+  issuedQty: number;
+  returnedQty: number;
+  issueWarehouseId: string;
+  issueMethod: IssueMethod;
+  bomOperationSeq: number | null;
+  substitutes: BomSubstitute[];
+  substitutionStrategy: SubstitutionStrategy;
+  pinnedBatchId: string | null;
+  /** Phantom chain the line came from (BOM codes), outermost first */
+  fromPhantom: string[];
+  isUnplanned: boolean;
+  substituteForLineId: string | null;
+}
+
+export interface WorkOrderActual {
+  good: number;
+  scrap: number;
+  runH: number;
+  machineH: number;
+  setupH: number;
+  cleanupH: number;
+}
+
+export interface WorkOrder {
+  seq: number;
+  operationId: string | null;
+  name: string;
+  workCenterId: string;
+  plannedRunH: number;
+  plannedWaitH: number;
+  plannedMachineH: number;
+  /** Setup + cleanup, charged on the first work order of each center */
+  plannedSetupH: number;
+  workers: number;
+  qualityFormId: string | null;
+  status: WorkOrderStatus;
+  actual: WorkOrderActual;
+}
+
+export interface OrderByProduct {
+  itemId: string;
+  uomId: string;
+  plannedQty: number;
+  receivedQty: number;
+  costSharePct: number;
+}
+
+export interface PlannedMaterialCost {
+  lineId: string;
+  itemId: string;
+  qty: number;
+  uomId: string;
+  unitCost: number;
+  amount: number;
+}
+
+export interface PlannedResourceCost {
+  seq: number;
+  workCenterId: string;
+  runLabor: number;
+  runMachine: number;
+  setupLabor: number;
+  setupMachine: number;
+}
+
+export interface PlannedOverheadLine {
+  rateId: string;
+  code: string;
+  name: string;
+  basis: OverheadBasis;
+  rate: number;
+  absorptionAccount: string;
+  costCenterId: string | null;
+  baseAmount: number;
+  amount: number;
+}
+
+export interface PlannedCost {
+  materials: PlannedMaterialCost[];
+  resources: PlannedResourceCost[];
+  overheadLines: PlannedOverheadLine[];
+  byProducts: { itemId: string; qty: number; uomId: string; sharePct: number; amount: number; unitCost: number }[];
+  /** total = materials + labor + machine + overhead; net = total − by-product shares */
+  totals: { materials: number; labor: number; machine: number; overhead: number; total: number; byProducts: number; net: number };
+  /** net ÷ good order quantity */
+  unitCost: number;
+  /** Work-center rates at release */
+  plannedRates: { workCenterId: string; laborRatePerHour: number; machineRatePerHour: number }[];
+}
+
+export interface ProductionOrder {
+  id: string;
+  number: string;
+  date: string;
+  organizationId: string;
+  productItemId: string;
+  bomId: string;
+  qty: number;
+  uomId: string;
+  plannedStart: string;
+  plannedEnd: string;
+  priority: OrderPriority;
+  receiptWarehouseId: string;
+  source: OrderSource;
+  /** Display only (sales module placeholder) */
+  salesOrderRef: string | null;
+  parentOrderId: string | null;
+  parentComponentLineId: string | null;
+  status: OrderStatus;
+  noReservation: boolean;
+  noReservationBy: { user: string; at: string } | null;
+  notes: string;
+  // Snapshot fixed at release
+  rules: OrderRules | null;
+  components: OrderComponent[];
+  workOrders: WorkOrder[];
+  byProducts: OrderByProduct[];
+  plannedCost: PlannedCost | null;
+  plannedProductionQty: number;
+  receivedQty: number;
+  scrapQty: number;
+  releasedAt: string | null;
+  releasedBy: string | null;
+  producedAt: string | null;
+  closedAt: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  createdBy: string;
+  updatedAt: string;
+}
