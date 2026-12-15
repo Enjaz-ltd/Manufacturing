@@ -33,7 +33,10 @@ const operationSources: UsageSource[] = [
   (s, id) => s.boms.filter((b) => b.operations.some((o) => o.operationId === id)).map(bomUsage),
 ];
 
-/** Documents that pin a BOM (production orders — registered by module 4). */
+/** Documents whose fixed overhead lines used a rate (production orders, closings — registered later). */
+const overheadRateSources: UsageSource[] = [];
+
+/** Documents that pin a BOM (production orders — registered by module 5). */
 const bomSources: UsageSource[] = [];
 
 export function workCenterUsages(state: DataState, id: string): Usage[] {
@@ -52,4 +55,9 @@ export function bomUsages(state: DataState, id: string): Usage[] {
 /** BOMs that use an item as a component or substitute (where-used of a product). */
 export function bomsUsingItem(state: Pick<DataState, "boms">, itemId: string): Bom[] {
   return state.boms.filter((b) => b.components.some((c) => c.itemId === itemId || c.substitutes.some((s) => s.itemId === itemId)));
+}
+
+/** OH-4: documents a rate was applied to (blocks deletion). */
+export function overheadRateUsages(state: DataState, id: string): Usage[] {
+  return overheadRateSources.flatMap((src) => src(state, id));
 }

@@ -18,12 +18,14 @@ export default function AuditLog() {
   const centers = useData((s) => s.workCenters);
   const operations = useData((s) => s.operations);
   const boms = useData((s) => s.boms);
+  const rates = useData((s) => s.overheadRates);
   const load = useData((s) => s.load);
 
   const recordOf = useMemo(() => {
     const wc = new Map(centers.map((w) => [w.id, w]));
     const op = new Map(operations.map((o) => [o.id, o]));
     const bm = new Map(boms.map((b) => [b.id, b]));
+    const oh = new Map(rates.map((r) => [r.id, r]));
     // Deleted records keep their "code — name" in the delete entry.
     const deleted = new Map(audit.filter((e) => e.action === "delete" && e.details).map((e) => [`${e.entity}:${e.entityId}`, e.details!]));
     return (e: AuditEntry): { label: string; href?: string } => {
@@ -39,10 +41,15 @@ export default function AuditLog() {
         const b = bm.get(e.entityId);
         return b ? { label: `${b.code} v${b.version} — ${b.name}`, href: `/manufacturing/boms/${b.id}` } : { label: `${deleted.get(`bom:${e.entityId}`) ?? e.entityId} ${A.deletedRecord}` };
       }
+      if (e.entity === "overheadRate") {
+        const r = oh.get(e.entityId);
+        return r ? { label: `${r.code} — ${r.name}`, href: `/manufacturing/overhead-rates/${r.id}` } : { label: `${deleted.get(`overheadRate:${e.entityId}`) ?? e.entityId} ${A.deletedRecord}` };
+      }
+      if (e.entity === "settings") return { label: labels.mfgSettings.title, href: "/manufacturing/settings" };
       if (e.entity === "permission") return { label: e.entityId === "all" ? labels.common.all : labels.roles[e.entityId as RoleId] ?? e.entityId };
       return { label: e.entityId };
     };
-  }, [centers, operations, boms, audit]);
+  }, [centers, operations, boms, rates, audit]);
 
   const columns: Column<AuditEntry>[] = [
     { id: "at", header: A.at, fixed: true, value: (r) => r.at, cell: (r) => <span className="tabular-nums">{formatDateTime(r.at)}</span> },

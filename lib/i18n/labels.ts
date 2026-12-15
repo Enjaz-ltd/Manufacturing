@@ -107,6 +107,9 @@ export const labels = {
     notFound: "السجل غير موجود",
     notFoundBody: "ربما حُذف أو أُعيد ضبط البيانات.",
     backToList: "العودة إلى القائمة",
+    noChanges: "لا تغييرات للحفظ",
+    discardChanges: "تجاهل التغييرات",
+    readOnlyView: "عرض فقط: ليست لديك صلاحية التعديل",
   },
 
   validation: {
