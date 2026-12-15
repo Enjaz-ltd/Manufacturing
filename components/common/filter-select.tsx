@@ -74,7 +74,7 @@ export function FilterSelect({
       </PopoverTrigger>
       <PopoverContent className="w-60 p-0" align="start">
         <Command>
-          {searchable && <CommandInput placeholder={labels.common.searchPlaceholder} />}
+          {searchable && <CommandInput autoFocus placeholder={labels.common.searchPlaceholder} />}
           <CommandList className="max-h-64">
             <CommandEmpty>{labels.common.noResults}</CommandEmpty>
             <CommandGroup>

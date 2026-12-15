@@ -68,7 +68,7 @@ export function SearchableSelect({
         disabled={disabled}
         aria-invalid={invalid || undefined}
         className={cn(
-          "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent px-2.5 text-start text-sm transition-colors outline-none hover:bg-accent/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-muted/50 disabled:opacity-70 aria-invalid:border-destructive dark:bg-input/30",
+          "flex h-8 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent px-2.5 text-start text-sm transition-colors outline-none hover:bg-accent/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 dark:disabled:bg-input/80 aria-invalid:border-destructive dark:bg-input/30",
           className,
         )}
       >
@@ -94,7 +94,7 @@ export function SearchableSelect({
       </PopoverTrigger>
       <PopoverContent className="w-(--anchor-width) min-w-64 p-0" align="start">
         <Command>
-          <CommandInput placeholder={searchPlaceholder} />
+          <CommandInput autoFocus placeholder={searchPlaceholder} />
           <CommandList className="max-h-72">
             <CommandEmpty>{labels.common.noResults}</CommandEmpty>
             {groups.map(([g, opts]) => (
