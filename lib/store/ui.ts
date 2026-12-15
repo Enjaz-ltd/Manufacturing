@@ -18,6 +18,6 @@ export const useUi = create<UiState>()(
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
       setGroupOpen: (key, open) => set((s) => ({ openGroups: { ...s.openGroups, [key]: open } })),
     }),
-    { name: "mfg-mock-ui" },
+    { name: "mfg-mock-ui", skipHydration: true },
   ),
 );
