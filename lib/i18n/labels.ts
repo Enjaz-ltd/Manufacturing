@@ -207,6 +207,23 @@ export const labels = {
     audit: { create: "إنشاء مركز العمل", edit: "تعديل مركز العمل", editRates: "تعديل أسعار مركز العمل", activate: "تنشيط مركز العمل", deactivate: "إلغاء تنشيط مركز العمل", delete: "حذف مركز العمل" },
   },
 
+  permissionsScreen: {
+    title: "صلاحيات التصنيع",
+    subtitle: "مصفوفة الأدوار × الصلاحيات. التغييرات شكلية في هذا النموذج: تُحفظ في المتصفح وتغيّر الأزرار المتاحة فوراً.",
+    permission: "الصلاحية",
+    restoreDefaults: "استعادة الافتراضي",
+    restoreTitle: "استعادة الصلاحيات الافتراضية؟",
+    restoreBody: "ستُلغى كل التعديلات على المصفوفة وتعود الأدوار إلى صلاحياتها الافتراضية.",
+    restored: "استُعيدت الصلاحيات الافتراضية",
+    changed: "عُدّلت صلاحية",
+    granted: "مُنحت",
+    revoked: "سُحبت",
+    customized: "معدَّلة عن الافتراضي",
+    superAdminLocked: "Super Admin يملك كل الصلاحيات دائماً",
+    readOnly: "عرض فقط — تعديل المصفوفة يتطلب صلاحية \"إدارة الصلاحيات\"",
+    overridesCount: (n: number) => `${n} تعديل عن الافتراضي`,
+  },
+
   roles: {
     super_admin: "Super Admin",
     production_engineer: "مهندس الإنتاج",
