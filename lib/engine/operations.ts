@@ -91,3 +91,8 @@ export function setUsesMachine(d: OperationDraft, on: boolean): OperationDraft {
 export function effectiveWorkers(op: Pick<Operation, "workers">, wc?: Pick<WorkCenter, "defaultWorkers">): number | null {
   return op.workers ?? wc?.defaultWorkers ?? null;
 }
+
+/** OP-7: a template used by a BOM/order/document cannot be deleted — deactivate it instead. */
+export function canDeleteOperation(usageCount: number): { ok: true } | { ok: false; reason: string } {
+  return usageCount === 0 ? { ok: true } : { ok: false, reason: OP_MSG.inUse };
+}

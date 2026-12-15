@@ -44,3 +44,11 @@ describe("validateOperation", () => {
     expect(effectiveWorkers({ workers: 0 }, { defaultWorkers: 3 })).toBe(0);
   });
 });
+
+describe("canDeleteOperation", () => {
+  it("OP-7 blocks deletion when used", async () => {
+    const { canDeleteOperation } = await import("./operations");
+    expect(canDeleteOperation(0).ok).toBe(true);
+    expect(canDeleteOperation(2)).toEqual({ ok: false, reason: OP_MSG.inUse });
+  });
+});
