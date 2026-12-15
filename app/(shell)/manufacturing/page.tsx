@@ -24,6 +24,7 @@ const d = labels.mfgHome.screens;
 
 export default function ManufacturingHome() {
   const activeCenters = useData((s) => s.workCenters.filter((w) => w.isActive).length);
+  const activeOperations = useData((s) => s.operations.filter((o) => o.isActive).length);
   const ready = useData((s) => s.status === "ready");
 
   return (
@@ -39,7 +40,7 @@ export default function ManufacturingHome() {
         <ModuleScreensGrid
           screens={[
             { href: "/manufacturing/work-centers", title: n.workCenters, description: d.workCenters, icon: Factory, metric: ready ? activeCenters : undefined },
-            { href: "/manufacturing/operations", title: n.operations, description: d.operations, icon: ListChecks },
+            { href: "/manufacturing/operations", title: n.operations, description: d.operations, icon: ListChecks, metric: ready ? activeOperations : undefined },
             { href: "/manufacturing/boms", title: n.boms, description: d.boms, icon: Layers },
             { href: "/manufacturing/overhead-rates", title: n.overheadRates, description: d.overheadRates, icon: Percent },
           ]}
