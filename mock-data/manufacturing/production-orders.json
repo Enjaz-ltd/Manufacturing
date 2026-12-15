@@ -1,0 +1,6015 @@
+[
+  {
+    "id": "po-n01",
+    "number": "MO-2026-000001",
+    "date": "2026-11-02",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 300,
+    "uomId": "uom-l",
+    "plannedStart": "2026-11-02",
+    "plannedEnd": "2026-11-02",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "closed",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n01-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 600,
+        "reservedQty": 0,
+        "issuedQty": 600,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 3,
+        "plannedWaitH": 0,
+        "plannedMachineH": 3,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 300,
+          "scrap": 0,
+          "runH": 3,
+          "machineH": 3,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 240,
+        "receivedQty": 240,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n01-c1",
+          "itemId": "itm-orange",
+          "qty": 600,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 1800
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 120,
+          "runMachine": 180,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 160,
+          "amount": 16
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 4,
+          "amount": 64
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 240,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 228,
+          "unitCost": 0.95
+        }
+      ],
+      "totals": {
+        "materials": 1800,
+        "labor": 160,
+        "machine": 240,
+        "overhead": 80,
+        "total": 2280,
+        "byProducts": 228,
+        "net": 2052
+      },
+      "unitCost": 6.84,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 300,
+    "receivedQty": 300,
+    "scrapQty": 0,
+    "releasedAt": "2026-11-02T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-11-02T16:00:00",
+    "closedAt": "2026-11-05T12:00:00",
+    "cancelledAt": null,
+    "createdAt": "2026-11-02T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-11-02T10:00:00"
+  },
+  {
+    "id": "po-n02",
+    "number": "MO-2026-000002",
+    "date": "2026-11-03",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 2000,
+    "uomId": "uom-can",
+    "plannedStart": "2026-11-04",
+    "plannedEnd": "2026-11-05",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "sales_order",
+    "salesOrderRef": "SO-2026-000271",
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "closed",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n02-c1",
+        "bomComponentId": "bc-006",
+        "seq": 10,
+        "itemId": "itm-oconc",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 400,
+        "reservedQty": 0,
+        "issuedQty": 400,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n02-c2",
+        "bomComponentId": "bc-007",
+        "seq": 20,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 40,
+        "reservedQty": 0,
+        "issuedQty": 40,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n02-c3",
+        "bomComponentId": "bc-008",
+        "seq": 30,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 2020,
+        "reservedQty": 0,
+        "issuedQty": 2020,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n02-c4",
+        "bomComponentId": "bc-008",
+        "seq": 40,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 2000,
+        "reservedQty": 0,
+        "issuedQty": 2000,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n02-c5",
+        "bomComponentId": "bc-009",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 10,
+        "plannedWaitH": 1,
+        "plannedMachineH": 10,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 2000,
+          "scrap": 0,
+          "runH": 10,
+          "machineH": 10,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 6,
+        "plannedWaitH": 0,
+        "plannedMachineH": 6,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 2000,
+          "scrap": 0,
+          "runH": 6,
+          "machineH": 6,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n02-c1",
+          "itemId": "itm-oconc",
+          "qty": 400,
+          "uomId": "uom-l",
+          "unitCost": 8,
+          "amount": 3200
+        },
+        {
+          "lineId": "po-n02-c2",
+          "itemId": "itm-sugar",
+          "qty": 40,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 120
+        },
+        {
+          "lineId": "po-n02-c3",
+          "itemId": "itm-can",
+          "qty": 2020,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 808
+        },
+        {
+          "lineId": "po-n02-c4",
+          "itemId": "itm-straw",
+          "qty": 2000,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 100
+        },
+        {
+          "lineId": "po-n02-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 200,
+          "runMachine": 400,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-filling",
+          "runLabor": 480,
+          "runMachine": 480,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 780,
+          "amount": 78
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 18,
+          "amount": 288
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 4229,
+        "labor": 780,
+        "machine": 1000,
+        "overhead": 366,
+        "total": 6375,
+        "byProducts": 0,
+        "net": 6375
+      },
+      "unitCost": 3.1875,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 2000,
+    "receivedQty": 2000,
+    "scrapQty": 0,
+    "releasedAt": "2026-11-03T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-11-05T16:00:00",
+    "closedAt": "2026-11-08T12:00:00",
+    "cancelledAt": null,
+    "createdAt": "2026-11-03T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-11-04T10:00:00"
+  },
+  {
+    "id": "po-n03",
+    "number": "MO-2026-000003",
+    "date": "2026-11-09",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 1500,
+    "uomId": "uom-can",
+    "plannedStart": "2026-11-10",
+    "plannedEnd": "2026-11-11",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "closed",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 3,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 3
+    },
+    "components": [
+      {
+        "id": "po-n03-c1",
+        "bomComponentId": "bc-024",
+        "seq": 10,
+        "itemId": "itm-mango-pulp",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 139.05,
+        "reservedQty": 0,
+        "issuedQty": 139.05,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c2",
+        "bomComponentId": "bc-025",
+        "seq": 20,
+        "itemId": "itm-water",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 231.75,
+        "reservedQty": 0,
+        "issuedQty": 231.75,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c3",
+        "bomComponentId": "bc-026",
+        "seq": 30,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 23.175,
+        "reservedQty": 0,
+        "issuedQty": 23.175,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c4",
+        "bomComponentId": "bc-027",
+        "seq": 40,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1.545,
+        "reservedQty": 0,
+        "issuedQty": 1.545,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c5",
+        "bomComponentId": "bc-028",
+        "seq": 50,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1561,
+        "reservedQty": 0,
+        "issuedQty": 1561,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c6",
+        "bomComponentId": "bc-028",
+        "seq": 60,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1545,
+        "reservedQty": 0,
+        "issuedQty": 1545,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n03-c7",
+        "bomComponentId": "bc-029",
+        "seq": 70,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 7.725,
+        "plannedWaitH": 1,
+        "plannedMachineH": 7.725,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 1500,
+          "scrap": 0,
+          "runH": 7.725,
+          "machineH": 7.725,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-acidity",
+        "name": "ضبط الحموضة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 3.8625,
+        "plannedWaitH": 0.166667,
+        "plannedMachineH": 3.8625,
+        "plannedSetupH": 0,
+        "workers": 1,
+        "qualityFormId": "qf-ph",
+        "status": "done",
+        "actual": {
+          "good": 1500,
+          "scrap": 0,
+          "runH": 3.8625,
+          "machineH": 3.8625,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 4.635,
+        "plannedWaitH": 0,
+        "plannedMachineH": 4.635,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 1488,
+          "scrap": 12,
+          "runH": 4.635,
+          "machineH": 4.635,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n03-c1",
+          "itemId": "itm-mango-pulp",
+          "qty": 139.05,
+          "uomId": "uom-kg",
+          "unitCost": 2.4,
+          "amount": 333.72
+        },
+        {
+          "lineId": "po-n03-c2",
+          "itemId": "itm-water",
+          "qty": 231.75,
+          "uomId": "uom-l",
+          "unitCost": 0.02,
+          "amount": 4.64
+        },
+        {
+          "lineId": "po-n03-c3",
+          "itemId": "itm-sugar",
+          "qty": 23.175,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 69.53
+        },
+        {
+          "lineId": "po-n03-c4",
+          "itemId": "itm-citric",
+          "qty": 1.545,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 6.95
+        },
+        {
+          "lineId": "po-n03-c5",
+          "itemId": "itm-can",
+          "qty": 1561,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 624.4
+        },
+        {
+          "lineId": "po-n03-c6",
+          "itemId": "itm-straw",
+          "qty": 1545,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 77.25
+        },
+        {
+          "lineId": "po-n03-c7",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 154.5,
+          "runMachine": 309,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-mixing",
+          "runLabor": 77.25,
+          "runMachine": 154.5,
+          "setupLabor": 0,
+          "setupMachine": 0
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-filling",
+          "runLabor": 370.8,
+          "runMachine": 370.8,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 702.55,
+          "amount": 70.26
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 18.2225,
+          "amount": 291.56
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 1117.48,
+        "labor": 702.55,
+        "machine": 954.3,
+        "overhead": 361.82,
+        "total": 3136.15,
+        "byProducts": 0,
+        "net": 3136.15
+      },
+      "unitCost": 2.090767,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 1545,
+    "receivedQty": 1488,
+    "scrapQty": 12,
+    "releasedAt": "2026-11-09T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-11-11T16:00:00",
+    "closedAt": "2026-11-14T12:00:00",
+    "cancelledAt": null,
+    "createdAt": "2026-11-09T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-11-10T10:00:00"
+  },
+  {
+    "id": "po-n04",
+    "number": "MO-2026-000004",
+    "date": "2026-11-16",
+    "organizationId": "org-hq",
+    "productItemId": "itm-aj1l",
+    "bomId": "bom-aj1l-1",
+    "qty": 800,
+    "uomId": "uom-bottle",
+    "plannedStart": "2026-11-17",
+    "plannedEnd": "2026-11-18",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "closed",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "flexible",
+      "issueTolerancePct": 0,
+      "overproductionPct": 5,
+      "readiness": "first_operation",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n04-c1",
+        "bomComponentId": "bc-046",
+        "seq": 10,
+        "itemId": "itm-apple",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1280,
+        "reservedQty": 0,
+        "issuedQty": 1280,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n04-c2",
+        "bomComponentId": "bc-047",
+        "seq": 20,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 2.4,
+        "reservedQty": 0,
+        "issuedQty": 2.4,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n04-c3",
+        "bomComponentId": "bc-048",
+        "seq": 30,
+        "itemId": "itm-pet1l",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 804,
+        "reservedQty": 0,
+        "issuedQty": 804,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n04-c4",
+        "bomComponentId": "bc-048",
+        "seq": 40,
+        "itemId": "itm-cap",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 808,
+        "reservedQty": 0,
+        "issuedQty": 808,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n04-c5",
+        "bomComponentId": "bc-048",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 8,
+        "reservedQty": 0,
+        "issuedQty": 8,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-washing",
+        "name": "فرز وغسيل",
+        "workCenterId": "wc-washing",
+        "plannedRunH": 5.333333,
+        "plannedWaitH": 0,
+        "plannedMachineH": 0,
+        "plannedSetupH": 0.583333,
+        "workers": 3,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 800,
+          "scrap": 0,
+          "runH": 5.333333,
+          "machineH": 0,
+          "setupH": 0.25,
+          "cleanupH": 0.333333
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-juicing",
+        "name": "عصر التفاح",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 9.333333,
+        "plannedWaitH": 0,
+        "plannedMachineH": 9.333333,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 800,
+          "scrap": 0,
+          "runH": 9.333333,
+          "machineH": 9.333333,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-pet-filling",
+        "name": "تعبئة قناني",
+        "workCenterId": "wc-pet",
+        "plannedRunH": 3.333333,
+        "plannedWaitH": 0,
+        "plannedMachineH": 3.333333,
+        "plannedSetupH": 1.25,
+        "workers": 3,
+        "qualityFormId": "qf-seal",
+        "status": "done",
+        "actual": {
+          "good": 800,
+          "scrap": 0,
+          "runH": 3.333333,
+          "machineH": 3.333333,
+          "setupH": 0.75,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-pomace",
+        "uomId": "uom-kg",
+        "plannedQty": 440,
+        "receivedQty": 440,
+        "costSharePct": 5
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n04-c1",
+          "itemId": "itm-apple",
+          "qty": 1280,
+          "uomId": "uom-kg",
+          "unitCost": 1.1,
+          "amount": 1408
+        },
+        {
+          "lineId": "po-n04-c2",
+          "itemId": "itm-citric",
+          "qty": 2.4,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 10.8
+        },
+        {
+          "lineId": "po-n04-c3",
+          "itemId": "itm-pet1l",
+          "qty": 804,
+          "uomId": "uom-pc",
+          "unitCost": 0.12,
+          "amount": 96.48
+        },
+        {
+          "lineId": "po-n04-c4",
+          "itemId": "itm-cap",
+          "qty": 808,
+          "uomId": "uom-pc",
+          "unitCost": 0.03,
+          "amount": 24.24
+        },
+        {
+          "lineId": "po-n04-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 8,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 8
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-washing",
+          "runLabor": 240,
+          "runMachine": 0,
+          "setupLabor": 26.25,
+          "setupMachine": 0
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-juicers",
+          "runLabor": 373.33,
+          "runMachine": 560,
+          "setupLabor": 40,
+          "setupMachine": 60
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-pet",
+          "runLabor": 180,
+          "runMachine": 233.33,
+          "setupLabor": 67.5,
+          "setupMachine": 87.5
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 927.0833,
+          "amount": 92.71
+        },
+        {
+          "rateId": "oh-washing-water",
+          "code": "OH-WATER",
+          "name": "مياه ومنظفات الغسيل",
+          "basis": "labor_hours",
+          "rate": 2.5,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-plant",
+          "baseAmount": 17.749998,
+          "amount": 44.37
+        },
+        {
+          "rateId": "oh-pet-power",
+          "code": "OH-ELEC-AJ",
+          "name": "كهرباء خط القناني — عصير التفاح",
+          "basis": "machine_hours",
+          "rate": 22,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-bottle",
+          "baseAmount": 14.916666,
+          "amount": 328.17
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-pomace",
+          "qty": 440,
+          "uomId": "uom-kg",
+          "sharePct": 5,
+          "amount": 194.03,
+          "unitCost": 0.440977
+        }
+      ],
+      "totals": {
+        "materials": 1547.52,
+        "labor": 927.08,
+        "machine": 940.83,
+        "overhead": 465.25,
+        "total": 3880.68,
+        "byProducts": 194.03,
+        "net": 3686.65
+      },
+      "unitCost": 4.608313,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-washing",
+          "laborRatePerHour": 15,
+          "machineRatePerHour": 0
+        },
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        },
+        {
+          "workCenterId": "wc-pet",
+          "laborRatePerHour": 18,
+          "machineRatePerHour": 70
+        }
+      ]
+    },
+    "plannedProductionQty": 800,
+    "receivedQty": 800,
+    "scrapQty": 0,
+    "releasedAt": "2026-11-16T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-11-18T16:00:00",
+    "closedAt": "2026-11-21T12:00:00",
+    "cancelledAt": null,
+    "createdAt": "2026-11-16T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-11-17T10:00:00"
+  },
+  {
+    "id": "po-n05",
+    "number": "MO-2026-000005",
+    "date": "2026-11-20",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 600,
+    "uomId": "uom-can",
+    "plannedStart": "2026-11-23",
+    "plannedEnd": "2026-11-24",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "cancelled",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "طلبية فندق الرشيد أُجّلت إلى كانون الثاني",
+    "rules": null,
+    "components": [],
+    "workOrders": [],
+    "byProducts": [],
+    "plannedCost": null,
+    "plannedProductionQty": 0,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": null,
+    "releasedBy": null,
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": "2026-11-20T15:00:00",
+    "createdAt": "2026-11-20T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-11-20T08:30:00"
+  },
+  {
+    "id": "po-n06",
+    "number": "MO-2026-000006",
+    "date": "2026-12-01",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 1500,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-02",
+    "plannedEnd": "2026-12-03",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "produced",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n06-c1",
+        "bomComponentId": "bc-006",
+        "seq": 10,
+        "itemId": "itm-oconc",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 300,
+        "reservedQty": 0,
+        "issuedQty": 300,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n06-c2",
+        "bomComponentId": "bc-007",
+        "seq": 20,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 30,
+        "reservedQty": 0,
+        "issuedQty": 30,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n06-c3",
+        "bomComponentId": "bc-008",
+        "seq": 30,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1515,
+        "reservedQty": 0,
+        "issuedQty": 1515,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n06-c4",
+        "bomComponentId": "bc-008",
+        "seq": 40,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1500,
+        "reservedQty": 0,
+        "issuedQty": 1500,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n06-c5",
+        "bomComponentId": "bc-009",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 7.5,
+        "plannedWaitH": 1,
+        "plannedMachineH": 7.5,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 1500,
+          "scrap": 0,
+          "runH": 7.5,
+          "machineH": 7.5,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 4.5,
+        "plannedWaitH": 0,
+        "plannedMachineH": 4.5,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 1492,
+          "scrap": 8,
+          "runH": 4.5,
+          "machineH": 4.5,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n06-c1",
+          "itemId": "itm-oconc",
+          "qty": 300,
+          "uomId": "uom-l",
+          "unitCost": 8,
+          "amount": 2400
+        },
+        {
+          "lineId": "po-n06-c2",
+          "itemId": "itm-sugar",
+          "qty": 30,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 90
+        },
+        {
+          "lineId": "po-n06-c3",
+          "itemId": "itm-can",
+          "qty": 1515,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 606
+        },
+        {
+          "lineId": "po-n06-c4",
+          "itemId": "itm-straw",
+          "qty": 1500,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 75
+        },
+        {
+          "lineId": "po-n06-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 150,
+          "runMachine": 300,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-filling",
+          "runLabor": 360,
+          "runMachine": 360,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 610,
+          "amount": 61
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 14,
+          "amount": 224
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 3172,
+        "labor": 610,
+        "machine": 780,
+        "overhead": 285,
+        "total": 4847,
+        "byProducts": 0,
+        "net": 4847
+      },
+      "unitCost": 3.231333,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 1500,
+    "receivedQty": 1492,
+    "scrapQty": 8,
+    "releasedAt": "2026-12-01T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-12-03T16:00:00",
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-01T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-02T10:00:00"
+  },
+  {
+    "id": "po-n06-sub6",
+    "number": "MO-2026-000007",
+    "date": "2026-12-01",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 150,
+    "uomId": "uom-l",
+    "plannedStart": "2026-12-01",
+    "plannedEnd": "2026-12-02",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "parent_order",
+    "salesOrderRef": null,
+    "parentOrderId": "po-n06",
+    "parentComponentLineId": "po-n06-c1",
+    "status": "produced",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n06-sub6-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 300,
+        "reservedQty": 0,
+        "issuedQty": 300,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 1.5,
+        "plannedWaitH": 0,
+        "plannedMachineH": 1.5,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 150,
+          "scrap": 0,
+          "runH": 1.5,
+          "machineH": 1.5,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 120,
+        "receivedQty": 120,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n06-sub6-c1",
+          "itemId": "itm-orange",
+          "qty": 300,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 900
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 60,
+          "runMachine": 90,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 100,
+          "amount": 10
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 2.5,
+          "amount": 40
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 120,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 120,
+          "unitCost": 1
+        }
+      ],
+      "totals": {
+        "materials": 900,
+        "labor": 100,
+        "machine": 150,
+        "overhead": 50,
+        "total": 1200,
+        "byProducts": 120,
+        "net": 1080
+      },
+      "unitCost": 7.2,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 150,
+    "receivedQty": 150,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-01T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-12-02T16:00:00",
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-01T09:00:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-01T10:00:00"
+  },
+  {
+    "id": "po-n07",
+    "number": "MO-2026-000008",
+    "date": "2026-12-03",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 1000,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-04",
+    "plannedEnd": "2026-12-05",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "produced",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 3,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 3
+    },
+    "components": [
+      {
+        "id": "po-n07-c1",
+        "bomComponentId": "bc-024",
+        "seq": 10,
+        "itemId": "itm-mango-pulp",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 92.7,
+        "reservedQty": 0,
+        "issuedQty": 92.7,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c2",
+        "bomComponentId": "bc-025",
+        "seq": 20,
+        "itemId": "itm-water",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 154.5,
+        "reservedQty": 0,
+        "issuedQty": 154.5,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c3",
+        "bomComponentId": "bc-026",
+        "seq": 30,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 15.45,
+        "reservedQty": 0,
+        "issuedQty": 15.45,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c4",
+        "bomComponentId": "bc-027",
+        "seq": 40,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1.03,
+        "reservedQty": 0,
+        "issuedQty": 1.03,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c5",
+        "bomComponentId": "bc-028",
+        "seq": 50,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1041,
+        "reservedQty": 0,
+        "issuedQty": 1041,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c6",
+        "bomComponentId": "bc-028",
+        "seq": 60,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1030,
+        "reservedQty": 0,
+        "issuedQty": 1030,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n07-c7",
+        "bomComponentId": "bc-029",
+        "seq": 70,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 5.15,
+        "plannedWaitH": 1,
+        "plannedMachineH": 5.15,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 1000,
+          "scrap": 0,
+          "runH": 5.15,
+          "machineH": 5.15,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-acidity",
+        "name": "ضبط الحموضة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 2.575,
+        "plannedWaitH": 0.166667,
+        "plannedMachineH": 2.575,
+        "plannedSetupH": 0,
+        "workers": 1,
+        "qualityFormId": "qf-ph",
+        "status": "done",
+        "actual": {
+          "good": 1000,
+          "scrap": 0,
+          "runH": 2.575,
+          "machineH": 2.575,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 3.09,
+        "plannedWaitH": 0,
+        "plannedMachineH": 3.09,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 1000,
+          "scrap": 0,
+          "runH": 3.09,
+          "machineH": 3.09,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n07-c1",
+          "itemId": "itm-mango-pulp",
+          "qty": 92.7,
+          "uomId": "uom-kg",
+          "unitCost": 2.4,
+          "amount": 222.48
+        },
+        {
+          "lineId": "po-n07-c2",
+          "itemId": "itm-water",
+          "qty": 154.5,
+          "uomId": "uom-l",
+          "unitCost": 0.02,
+          "amount": 3.09
+        },
+        {
+          "lineId": "po-n07-c3",
+          "itemId": "itm-sugar",
+          "qty": 15.45,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 46.35
+        },
+        {
+          "lineId": "po-n07-c4",
+          "itemId": "itm-citric",
+          "qty": 1.03,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 4.64
+        },
+        {
+          "lineId": "po-n07-c5",
+          "itemId": "itm-can",
+          "qty": 1041,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 416.4
+        },
+        {
+          "lineId": "po-n07-c6",
+          "itemId": "itm-straw",
+          "qty": 1030,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 51.5
+        },
+        {
+          "lineId": "po-n07-c7",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 103,
+          "runMachine": 206,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-mixing",
+          "runLabor": 51.5,
+          "runMachine": 103,
+          "setupLabor": 0,
+          "setupMachine": 0
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-filling",
+          "runLabor": 247.2,
+          "runMachine": 247.2,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 501.7,
+          "amount": 50.17
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 12.815,
+          "amount": 205.04
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 745.46,
+        "labor": 501.7,
+        "machine": 676.2,
+        "overhead": 255.21,
+        "total": 2178.57,
+        "byProducts": 0,
+        "net": 2178.57
+      },
+      "unitCost": 2.17857,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 1030,
+    "receivedQty": 1000,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-03T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-12-05T16:00:00",
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-03T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-04T10:00:00"
+  },
+  {
+    "id": "po-n08",
+    "number": "MO-2026-000009",
+    "date": "2026-12-05",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 800,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-08",
+    "plannedEnd": "2026-12-09",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "cancelled",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 3,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 3
+    },
+    "components": [
+      {
+        "id": "po-n08-c1",
+        "bomComponentId": "bc-024",
+        "seq": 10,
+        "itemId": "itm-mango-pulp",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 74.16,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c2",
+        "bomComponentId": "bc-025",
+        "seq": 20,
+        "itemId": "itm-water",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 123.6,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c3",
+        "bomComponentId": "bc-026",
+        "seq": 30,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 12.36,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c4",
+        "bomComponentId": "bc-027",
+        "seq": 40,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 0.824,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c5",
+        "bomComponentId": "bc-028",
+        "seq": 50,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 833,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c6",
+        "bomComponentId": "bc-028",
+        "seq": 60,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 824,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n08-c7",
+        "bomComponentId": "bc-029",
+        "seq": 70,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 4.12,
+        "plannedWaitH": 1,
+        "plannedMachineH": 4.12,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-acidity",
+        "name": "ضبط الحموضة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 2.06,
+        "plannedWaitH": 0.166667,
+        "plannedMachineH": 2.06,
+        "plannedSetupH": 0,
+        "workers": 1,
+        "qualityFormId": "qf-ph",
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 2.472,
+        "plannedWaitH": 0,
+        "plannedMachineH": 2.472,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n08-c1",
+          "itemId": "itm-mango-pulp",
+          "qty": 74.16,
+          "uomId": "uom-kg",
+          "unitCost": 2.4,
+          "amount": 177.98
+        },
+        {
+          "lineId": "po-n08-c2",
+          "itemId": "itm-water",
+          "qty": 123.6,
+          "uomId": "uom-l",
+          "unitCost": 0.02,
+          "amount": 2.47
+        },
+        {
+          "lineId": "po-n08-c3",
+          "itemId": "itm-sugar",
+          "qty": 12.36,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 37.08
+        },
+        {
+          "lineId": "po-n08-c4",
+          "itemId": "itm-citric",
+          "qty": 0.824,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 3.71
+        },
+        {
+          "lineId": "po-n08-c5",
+          "itemId": "itm-can",
+          "qty": 833,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 333.2
+        },
+        {
+          "lineId": "po-n08-c6",
+          "itemId": "itm-straw",
+          "qty": 824,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 41.2
+        },
+        {
+          "lineId": "po-n08-c7",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 82.4,
+          "runMachine": 164.8,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-mixing",
+          "runLabor": 41.2,
+          "runMachine": 82.4,
+          "setupLabor": 0,
+          "setupMachine": 0
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-filling",
+          "runLabor": 197.76,
+          "runMachine": 197.76,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 421.36,
+          "amount": 42.14
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 10.652,
+          "amount": 170.43
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 596.64,
+        "labor": 421.36,
+        "machine": 564.96,
+        "overhead": 212.57,
+        "total": 1795.53,
+        "byProducts": 0,
+        "net": 1795.53
+      },
+      "unitCost": 2.244413,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 824,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-05T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": "2026-12-09T14:00:00",
+    "createdAt": "2026-12-05T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-05T09:00:00"
+  },
+  {
+    "id": "po-n09",
+    "number": "MO-2026-000010",
+    "date": "2026-12-07",
+    "organizationId": "org-hq",
+    "productItemId": "itm-aj1l",
+    "bomId": "bom-aj1l-1",
+    "qty": 400,
+    "uomId": "uom-bottle",
+    "plannedStart": "2026-12-10",
+    "plannedEnd": "2026-12-11",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "متأخر: عطل في ماكنة نفخ القناني",
+    "rules": {
+      "consumptionPolicy": "flexible",
+      "issueTolerancePct": 0,
+      "overproductionPct": 5,
+      "readiness": "first_operation",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n09-c1",
+        "bomComponentId": "bc-046",
+        "seq": 10,
+        "itemId": "itm-apple",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 640,
+        "reservedQty": 640,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n09-c2",
+        "bomComponentId": "bc-047",
+        "seq": 20,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1.2,
+        "reservedQty": 1.2,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n09-c3",
+        "bomComponentId": "bc-048",
+        "seq": 30,
+        "itemId": "itm-pet1l",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 402,
+        "reservedQty": 402,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n09-c4",
+        "bomComponentId": "bc-048",
+        "seq": 40,
+        "itemId": "itm-cap",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 404,
+        "reservedQty": 404,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n09-c5",
+        "bomComponentId": "bc-048",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 4,
+        "reservedQty": 4,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-washing",
+        "name": "فرز وغسيل",
+        "workCenterId": "wc-washing",
+        "plannedRunH": 2.666667,
+        "plannedWaitH": 0,
+        "plannedMachineH": 0,
+        "plannedSetupH": 0.583333,
+        "workers": 3,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-juicing",
+        "name": "عصر التفاح",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 4.666667,
+        "plannedWaitH": 0,
+        "plannedMachineH": 4.666667,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-pet-filling",
+        "name": "تعبئة قناني",
+        "workCenterId": "wc-pet",
+        "plannedRunH": 1.666667,
+        "plannedWaitH": 0,
+        "plannedMachineH": 1.666667,
+        "plannedSetupH": 1.25,
+        "workers": 3,
+        "qualityFormId": "qf-seal",
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-pomace",
+        "uomId": "uom-kg",
+        "plannedQty": 220,
+        "receivedQty": 0,
+        "costSharePct": 5
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n09-c1",
+          "itemId": "itm-apple",
+          "qty": 640,
+          "uomId": "uom-kg",
+          "unitCost": 1.1,
+          "amount": 704
+        },
+        {
+          "lineId": "po-n09-c2",
+          "itemId": "itm-citric",
+          "qty": 1.2,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 5.4
+        },
+        {
+          "lineId": "po-n09-c3",
+          "itemId": "itm-pet1l",
+          "qty": 402,
+          "uomId": "uom-pc",
+          "unitCost": 0.12,
+          "amount": 48.24
+        },
+        {
+          "lineId": "po-n09-c4",
+          "itemId": "itm-cap",
+          "qty": 404,
+          "uomId": "uom-pc",
+          "unitCost": 0.03,
+          "amount": 12.12
+        },
+        {
+          "lineId": "po-n09-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 4,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 4
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-washing",
+          "runLabor": 120,
+          "runMachine": 0,
+          "setupLabor": 26.25,
+          "setupMachine": 0
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-juicers",
+          "runLabor": 186.67,
+          "runMachine": 280,
+          "setupLabor": 40,
+          "setupMachine": 60
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-pet",
+          "runLabor": 90,
+          "runMachine": 116.67,
+          "setupLabor": 67.5,
+          "setupMachine": 87.5
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 530.4167,
+          "amount": 53.04
+        },
+        {
+          "rateId": "oh-washing-water",
+          "code": "OH-WATER",
+          "name": "مياه ومنظفات الغسيل",
+          "basis": "labor_hours",
+          "rate": 2.5,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-plant",
+          "baseAmount": 9.75,
+          "amount": 24.38
+        },
+        {
+          "rateId": "oh-pet-power",
+          "code": "OH-ELEC-AJ",
+          "name": "كهرباء خط القناني — عصير التفاح",
+          "basis": "machine_hours",
+          "rate": 22,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-bottle",
+          "baseAmount": 8.583334,
+          "amount": 188.83
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-pomace",
+          "qty": 220,
+          "uomId": "uom-kg",
+          "sharePct": 5,
+          "amount": 105.73,
+          "unitCost": 0.480591
+        }
+      ],
+      "totals": {
+        "materials": 773.76,
+        "labor": 530.42,
+        "machine": 544.17,
+        "overhead": 266.25,
+        "total": 2114.6,
+        "byProducts": 105.73,
+        "net": 2008.87
+      },
+      "unitCost": 5.022175,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-washing",
+          "laborRatePerHour": 15,
+          "machineRatePerHour": 0
+        },
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        },
+        {
+          "workCenterId": "wc-pet",
+          "laborRatePerHour": 18,
+          "machineRatePerHour": 70
+        }
+      ]
+    },
+    "plannedProductionQty": 400,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-07T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-07T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-07T09:00:00"
+  },
+  {
+    "id": "po-n10",
+    "number": "MO-2026-000011",
+    "date": "2026-12-09",
+    "organizationId": "org-hq",
+    "productItemId": "itm-aj1l",
+    "bomId": "bom-aj1l-1",
+    "qty": 1200,
+    "uomId": "uom-bottle",
+    "plannedStart": "2026-12-10",
+    "plannedEnd": "2026-12-17",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "in_progress",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "flexible",
+      "issueTolerancePct": 0,
+      "overproductionPct": 5,
+      "readiness": "first_operation",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n10-c1",
+        "bomComponentId": "bc-046",
+        "seq": 10,
+        "itemId": "itm-apple",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1920,
+        "reservedQty": 0,
+        "issuedQty": 1920,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n10-c2",
+        "bomComponentId": "bc-047",
+        "seq": 20,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 3.6,
+        "reservedQty": 3.6,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n10-c3",
+        "bomComponentId": "bc-048",
+        "seq": 30,
+        "itemId": "itm-pet1l",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1206,
+        "reservedQty": 1206,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n10-c4",
+        "bomComponentId": "bc-048",
+        "seq": 40,
+        "itemId": "itm-cap",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1212,
+        "reservedQty": 1212,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n10-c5",
+        "bomComponentId": "bc-048",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 12,
+        "reservedQty": 12,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-washing",
+        "name": "فرز وغسيل",
+        "workCenterId": "wc-washing",
+        "plannedRunH": 8,
+        "plannedWaitH": 0,
+        "plannedMachineH": 0,
+        "plannedSetupH": 0.583333,
+        "workers": 3,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 1200,
+          "scrap": 0,
+          "runH": 8,
+          "machineH": 0,
+          "setupH": 0.25,
+          "cleanupH": 0.333333
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-juicing",
+        "name": "عصر التفاح",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 14,
+        "plannedWaitH": 0,
+        "plannedMachineH": 14,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-pet-filling",
+        "name": "تعبئة قناني",
+        "workCenterId": "wc-pet",
+        "plannedRunH": 5,
+        "plannedWaitH": 0,
+        "plannedMachineH": 5,
+        "plannedSetupH": 1.25,
+        "workers": 3,
+        "qualityFormId": "qf-seal",
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-pomace",
+        "uomId": "uom-kg",
+        "plannedQty": 660,
+        "receivedQty": 264,
+        "costSharePct": 5
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n10-c1",
+          "itemId": "itm-apple",
+          "qty": 1920,
+          "uomId": "uom-kg",
+          "unitCost": 1.1,
+          "amount": 2112
+        },
+        {
+          "lineId": "po-n10-c2",
+          "itemId": "itm-citric",
+          "qty": 3.6,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 16.2
+        },
+        {
+          "lineId": "po-n10-c3",
+          "itemId": "itm-pet1l",
+          "qty": 1206,
+          "uomId": "uom-pc",
+          "unitCost": 0.12,
+          "amount": 144.72
+        },
+        {
+          "lineId": "po-n10-c4",
+          "itemId": "itm-cap",
+          "qty": 1212,
+          "uomId": "uom-pc",
+          "unitCost": 0.03,
+          "amount": 36.36
+        },
+        {
+          "lineId": "po-n10-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 12,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 12
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-washing",
+          "runLabor": 360,
+          "runMachine": 0,
+          "setupLabor": 26.25,
+          "setupMachine": 0
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-juicers",
+          "runLabor": 560,
+          "runMachine": 840,
+          "setupLabor": 40,
+          "setupMachine": 60
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-pet",
+          "runLabor": 270,
+          "runMachine": 350,
+          "setupLabor": 67.5,
+          "setupMachine": 87.5
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 1323.75,
+          "amount": 132.38
+        },
+        {
+          "rateId": "oh-washing-water",
+          "code": "OH-WATER",
+          "name": "مياه ومنظفات الغسيل",
+          "basis": "labor_hours",
+          "rate": 2.5,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-plant",
+          "baseAmount": 25.749999,
+          "amount": 64.37
+        },
+        {
+          "rateId": "oh-pet-power",
+          "code": "OH-ELEC-AJ",
+          "name": "كهرباء خط القناني — عصير التفاح",
+          "basis": "machine_hours",
+          "rate": 22,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-bottle",
+          "baseAmount": 21.25,
+          "amount": 467.5
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-pomace",
+          "qty": 660,
+          "uomId": "uom-kg",
+          "sharePct": 5,
+          "amount": 282.34,
+          "unitCost": 0.427788
+        }
+      ],
+      "totals": {
+        "materials": 2321.28,
+        "labor": 1323.75,
+        "machine": 1337.5,
+        "overhead": 664.25,
+        "total": 5646.78,
+        "byProducts": 282.34,
+        "net": 5364.44
+      },
+      "unitCost": 4.470367,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-washing",
+          "laborRatePerHour": 15,
+          "machineRatePerHour": 0
+        },
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        },
+        {
+          "workCenterId": "wc-pet",
+          "laborRatePerHour": 18,
+          "machineRatePerHour": 70
+        }
+      ]
+    },
+    "plannedProductionQty": 1200,
+    "receivedQty": 480,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-09T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-09T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-10T10:00:00"
+  },
+  {
+    "id": "po-n11",
+    "number": "MO-2026-000012",
+    "date": "2026-12-11",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-2",
+    "qty": 1200,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-12",
+    "plannedEnd": "2026-12-15",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "in_progress",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "قائمة بديلة بلا سكر لطلبية المستشفى",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n11-c1",
+        "bomComponentId": "bc-012",
+        "seq": 10,
+        "itemId": "itm-oconc",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 264,
+        "reservedQty": 0,
+        "issuedQty": 264,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n11-c2",
+        "bomComponentId": "bc-013",
+        "seq": 20,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1212,
+        "reservedQty": 1212,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n11-c3",
+        "bomComponentId": "bc-013",
+        "seq": 30,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1200,
+        "reservedQty": 1200,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n11-c4",
+        "bomComponentId": "bc-014",
+        "seq": 40,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة بدون سكر",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 5,
+        "plannedWaitH": 1,
+        "plannedMachineH": 5,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 1200,
+          "scrap": 0,
+          "runH": 5,
+          "machineH": 5,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 3.6,
+        "plannedWaitH": 0,
+        "plannedMachineH": 3.6,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n11-c1",
+          "itemId": "itm-oconc",
+          "qty": 264,
+          "uomId": "uom-l",
+          "unitCost": 8,
+          "amount": 2112
+        },
+        {
+          "lineId": "po-n11-c2",
+          "itemId": "itm-can",
+          "qty": 1212,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 484.8
+        },
+        {
+          "lineId": "po-n11-c3",
+          "itemId": "itm-straw",
+          "qty": 1200,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 60
+        },
+        {
+          "lineId": "po-n11-c4",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 100,
+          "runMachine": 200,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-filling",
+          "runLabor": 288,
+          "runMachine": 288,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 488,
+          "amount": 48.8
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 10.6,
+          "amount": 169.6
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 2657.8,
+        "labor": 488,
+        "machine": 608,
+        "overhead": 218.4,
+        "total": 3972.2,
+        "byProducts": 0,
+        "net": 3972.2
+      },
+      "unitCost": 3.310167,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 1200,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-11T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-11T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-12T10:00:00"
+  },
+  {
+    "id": "po-n12",
+    "number": "MO-2026-000013",
+    "date": "2026-12-12",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 2000,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-13",
+    "plannedEnd": "2026-12-16",
+    "priority": "urgent",
+    "receiptWarehouseId": "wh-fg",
+    "source": "sales_order",
+    "salesOrderRef": "SO-2026-000318",
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "in_progress",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 3,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 3
+    },
+    "components": [
+      {
+        "id": "po-n12-c1",
+        "bomComponentId": "bc-024",
+        "seq": 10,
+        "itemId": "itm-mango-pulp",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 185.4,
+        "reservedQty": 0,
+        "issuedQty": 185.4,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c2",
+        "bomComponentId": "bc-025",
+        "seq": 20,
+        "itemId": "itm-water",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 309,
+        "reservedQty": 309,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c3",
+        "bomComponentId": "bc-026",
+        "seq": 30,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 30.9,
+        "reservedQty": 0,
+        "issuedQty": 30.9,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c4",
+        "bomComponentId": "bc-027",
+        "seq": 40,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 2.06,
+        "reservedQty": 2.06,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c5",
+        "bomComponentId": "bc-028",
+        "seq": 50,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 2081,
+        "reservedQty": 2081,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c6",
+        "bomComponentId": "bc-028",
+        "seq": 60,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 2060,
+        "reservedQty": 2060,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n12-c7",
+        "bomComponentId": "bc-029",
+        "seq": 70,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 0,
+        "issuedQty": 1,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 10.3,
+        "plannedWaitH": 1,
+        "plannedMachineH": 10.3,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "done",
+        "actual": {
+          "good": 2000,
+          "scrap": 0,
+          "runH": 10.3,
+          "machineH": 10.3,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-acidity",
+        "name": "ضبط الحموضة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 5.15,
+        "plannedWaitH": 0.166667,
+        "plannedMachineH": 5.15,
+        "plannedSetupH": 0,
+        "workers": 1,
+        "qualityFormId": "qf-ph",
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 6.18,
+        "plannedWaitH": 0,
+        "plannedMachineH": 6.18,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n12-c1",
+          "itemId": "itm-mango-pulp",
+          "qty": 185.4,
+          "uomId": "uom-kg",
+          "unitCost": 2.4,
+          "amount": 444.96
+        },
+        {
+          "lineId": "po-n12-c2",
+          "itemId": "itm-water",
+          "qty": 309,
+          "uomId": "uom-l",
+          "unitCost": 0.02,
+          "amount": 6.18
+        },
+        {
+          "lineId": "po-n12-c3",
+          "itemId": "itm-sugar",
+          "qty": 30.9,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 92.7
+        },
+        {
+          "lineId": "po-n12-c4",
+          "itemId": "itm-citric",
+          "qty": 2.06,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 9.27
+        },
+        {
+          "lineId": "po-n12-c5",
+          "itemId": "itm-can",
+          "qty": 2081,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 832.4
+        },
+        {
+          "lineId": "po-n12-c6",
+          "itemId": "itm-straw",
+          "qty": 2060,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 103
+        },
+        {
+          "lineId": "po-n12-c7",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 206,
+          "runMachine": 412,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-mixing",
+          "runLabor": 103,
+          "runMachine": 206,
+          "setupLabor": 0,
+          "setupMachine": 0
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-filling",
+          "runLabor": 494.4,
+          "runMachine": 494.4,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 903.4,
+          "amount": 90.34
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 23.63,
+          "amount": 378.08
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 1489.51,
+        "labor": 903.4,
+        "machine": 1232.4,
+        "overhead": 468.42,
+        "total": 4093.73,
+        "byProducts": 0,
+        "net": 4093.73
+      },
+      "unitCost": 2.046865,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 2060,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-12T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-12T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-13T10:00:00"
+  },
+  {
+    "id": "po-n13",
+    "number": "MO-2026-000014",
+    "date": "2026-12-12",
+    "organizationId": "org-hq",
+    "productItemId": "itm-aj1l",
+    "bomId": "bom-aj1l-1",
+    "qty": 600,
+    "uomId": "uom-bottle",
+    "plannedStart": "2026-12-20",
+    "plannedEnd": "2026-12-21",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": true,
+    "noReservationBy": {
+      "user": "مصطفى العبيدي",
+      "at": "2026-12-13T11:00:00"
+    },
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "flexible",
+      "issueTolerancePct": 0,
+      "overproductionPct": 5,
+      "readiness": "first_operation",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n13-c1",
+        "bomComponentId": "bc-046",
+        "seq": 10,
+        "itemId": "itm-apple",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 960,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n13-c2",
+        "bomComponentId": "bc-047",
+        "seq": 20,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1.8,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n13-c3",
+        "bomComponentId": "bc-048",
+        "seq": 30,
+        "itemId": "itm-pet1l",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 603,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n13-c4",
+        "bomComponentId": "bc-048",
+        "seq": 40,
+        "itemId": "itm-cap",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 606,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK",
+          "BOM-PT-KIT"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n13-c5",
+        "bomComponentId": "bc-048",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 6,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PT-PACK"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-washing",
+        "name": "فرز وغسيل",
+        "workCenterId": "wc-washing",
+        "plannedRunH": 4,
+        "plannedWaitH": 0,
+        "plannedMachineH": 0,
+        "plannedSetupH": 0.583333,
+        "workers": 3,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-juicing",
+        "name": "عصر التفاح",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 7,
+        "plannedWaitH": 0,
+        "plannedMachineH": 7,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-pet-filling",
+        "name": "تعبئة قناني",
+        "workCenterId": "wc-pet",
+        "plannedRunH": 2.5,
+        "plannedWaitH": 0,
+        "plannedMachineH": 2.5,
+        "plannedSetupH": 1.25,
+        "workers": 3,
+        "qualityFormId": "qf-seal",
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-pomace",
+        "uomId": "uom-kg",
+        "plannedQty": 330,
+        "receivedQty": 0,
+        "costSharePct": 5
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n13-c1",
+          "itemId": "itm-apple",
+          "qty": 960,
+          "uomId": "uom-kg",
+          "unitCost": 1.1,
+          "amount": 1056
+        },
+        {
+          "lineId": "po-n13-c2",
+          "itemId": "itm-citric",
+          "qty": 1.8,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 8.1
+        },
+        {
+          "lineId": "po-n13-c3",
+          "itemId": "itm-pet1l",
+          "qty": 603,
+          "uomId": "uom-pc",
+          "unitCost": 0.12,
+          "amount": 72.36
+        },
+        {
+          "lineId": "po-n13-c4",
+          "itemId": "itm-cap",
+          "qty": 606,
+          "uomId": "uom-pc",
+          "unitCost": 0.03,
+          "amount": 18.18
+        },
+        {
+          "lineId": "po-n13-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 6,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 6
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-washing",
+          "runLabor": 180,
+          "runMachine": 0,
+          "setupLabor": 26.25,
+          "setupMachine": 0
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-juicers",
+          "runLabor": 280,
+          "runMachine": 420,
+          "setupLabor": 40,
+          "setupMachine": 60
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-pet",
+          "runLabor": 135,
+          "runMachine": 175,
+          "setupLabor": 67.5,
+          "setupMachine": 87.5
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 728.75,
+          "amount": 72.88
+        },
+        {
+          "rateId": "oh-washing-water",
+          "code": "OH-WATER",
+          "name": "مياه ومنظفات الغسيل",
+          "basis": "labor_hours",
+          "rate": 2.5,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-plant",
+          "baseAmount": 13.749999,
+          "amount": 34.37
+        },
+        {
+          "rateId": "oh-pet-power",
+          "code": "OH-ELEC-AJ",
+          "name": "كهرباء خط القناني — عصير التفاح",
+          "basis": "machine_hours",
+          "rate": 22,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-bottle",
+          "baseAmount": 11.75,
+          "amount": 258.5
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-pomace",
+          "qty": 330,
+          "uomId": "uom-kg",
+          "sharePct": 5,
+          "amount": 149.88,
+          "unitCost": 0.454182
+        }
+      ],
+      "totals": {
+        "materials": 1160.64,
+        "labor": 728.75,
+        "machine": 742.5,
+        "overhead": 365.75,
+        "total": 2997.64,
+        "byProducts": 149.88,
+        "net": 2847.76
+      },
+      "unitCost": 4.746267,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-washing",
+          "laborRatePerHour": 15,
+          "machineRatePerHour": 0
+        },
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        },
+        {
+          "workCenterId": "wc-pet",
+          "laborRatePerHour": 18,
+          "machineRatePerHour": 70
+        }
+      ]
+    },
+    "plannedProductionQty": 600,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-12T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-12T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-12T09:00:00"
+  },
+  {
+    "id": "po-n14",
+    "number": "MO-2026-000015",
+    "date": "2026-12-13",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 3000,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-18",
+    "plannedEnd": "2026-12-20",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "sales_order",
+    "salesOrderRef": "SO-2026-000322",
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n14-c1",
+        "bomComponentId": "bc-006",
+        "seq": 10,
+        "itemId": "itm-oconc",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 600,
+        "reservedQty": 386,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n14-c2",
+        "bomComponentId": "bc-007",
+        "seq": 20,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 60,
+        "reservedQty": 60,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n14-c3",
+        "bomComponentId": "bc-008",
+        "seq": 30,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 3030,
+        "reservedQty": 3030,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n14-c4",
+        "bomComponentId": "bc-008",
+        "seq": 40,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 3000,
+        "reservedQty": 3000,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n14-c5",
+        "bomComponentId": "bc-009",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 1,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 15,
+        "plannedWaitH": 1,
+        "plannedMachineH": 15,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 9,
+        "plannedWaitH": 0,
+        "plannedMachineH": 9,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n14-c1",
+          "itemId": "itm-oconc",
+          "qty": 600,
+          "uomId": "uom-l",
+          "unitCost": 8,
+          "amount": 4800
+        },
+        {
+          "lineId": "po-n14-c2",
+          "itemId": "itm-sugar",
+          "qty": 60,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 180
+        },
+        {
+          "lineId": "po-n14-c3",
+          "itemId": "itm-can",
+          "qty": 3030,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 1212
+        },
+        {
+          "lineId": "po-n14-c4",
+          "itemId": "itm-straw",
+          "qty": 3000,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 150
+        },
+        {
+          "lineId": "po-n14-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 300,
+          "runMachine": 600,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-filling",
+          "runLabor": 720,
+          "runMachine": 720,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 1120,
+          "amount": 112
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 26,
+          "amount": 416
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 6343,
+        "labor": 1120,
+        "machine": 1440,
+        "overhead": 528,
+        "total": 9431,
+        "byProducts": 0,
+        "net": 9431
+      },
+      "unitCost": 3.143667,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 3000,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-13T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-13T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-13T09:00:00"
+  },
+  {
+    "id": "po-n14-sub15",
+    "number": "MO-2026-000016",
+    "date": "2026-12-13",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 214,
+    "uomId": "uom-l",
+    "plannedStart": "2026-12-13",
+    "plannedEnd": "2026-12-18",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "parent_order",
+    "salesOrderRef": null,
+    "parentOrderId": "po-n14",
+    "parentComponentLineId": "po-n14-c1",
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n14-sub15-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 428,
+        "reservedQty": 428,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 2.14,
+        "plannedWaitH": 0,
+        "plannedMachineH": 2.14,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 171.2,
+        "receivedQty": 0,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n14-sub15-c1",
+          "itemId": "itm-orange",
+          "qty": 428,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 1284
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 85.6,
+          "runMachine": 128.4,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 125.6,
+          "amount": 12.56
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 3.14,
+          "amount": 50.24
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 171.2,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 166.08,
+          "unitCost": 0.970093
+        }
+      ],
+      "totals": {
+        "materials": 1284,
+        "labor": 125.6,
+        "machine": 188.4,
+        "overhead": 62.8,
+        "total": 1660.8,
+        "byProducts": 166.08,
+        "net": 1494.72
+      },
+      "unitCost": 6.984673,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 214,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-13T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-13T09:00:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-13T09:00:00"
+  },
+  {
+    "id": "po-n15",
+    "number": "MO-2026-000017",
+    "date": "2026-12-14",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 1500,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-15",
+    "plannedEnd": "2026-12-16",
+    "priority": "urgent",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "بانتظار وصول لب المانجو من المورد",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 3,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 3
+    },
+    "components": [
+      {
+        "id": "po-n15-c1",
+        "bomComponentId": "bc-024",
+        "seq": 10,
+        "itemId": "itm-mango-pulp",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 139.05,
+        "reservedQty": 60,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-cold",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c2",
+        "bomComponentId": "bc-025",
+        "seq": 20,
+        "itemId": "itm-water",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 231.75,
+        "reservedQty": 231.75,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c3",
+        "bomComponentId": "bc-026",
+        "seq": 30,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 23.175,
+        "reservedQty": 23.175,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c4",
+        "bomComponentId": "bc-027",
+        "seq": 40,
+        "itemId": "itm-citric",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 1.545,
+        "reservedQty": 1.545,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c5",
+        "bomComponentId": "bc-028",
+        "seq": 50,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1561,
+        "reservedQty": 1561,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c6",
+        "bomComponentId": "bc-028",
+        "seq": 60,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1545,
+        "reservedQty": 1545,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 30,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n15-c7",
+        "bomComponentId": "bc-029",
+        "seq": 70,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 1,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 7.725,
+        "plannedWaitH": 1,
+        "plannedMachineH": 7.725,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-acidity",
+        "name": "ضبط الحموضة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 3.8625,
+        "plannedWaitH": 0.166667,
+        "plannedMachineH": 3.8625,
+        "plannedSetupH": 0,
+        "workers": 1,
+        "qualityFormId": "qf-ph",
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 30,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 4.635,
+        "plannedWaitH": 0,
+        "plannedMachineH": 4.635,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n15-c1",
+          "itemId": "itm-mango-pulp",
+          "qty": 139.05,
+          "uomId": "uom-kg",
+          "unitCost": 2.4,
+          "amount": 333.72
+        },
+        {
+          "lineId": "po-n15-c2",
+          "itemId": "itm-water",
+          "qty": 231.75,
+          "uomId": "uom-l",
+          "unitCost": 0.02,
+          "amount": 4.64
+        },
+        {
+          "lineId": "po-n15-c3",
+          "itemId": "itm-sugar",
+          "qty": 23.175,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 69.53
+        },
+        {
+          "lineId": "po-n15-c4",
+          "itemId": "itm-citric",
+          "qty": 1.545,
+          "uomId": "uom-kg",
+          "unitCost": 4.5,
+          "amount": 6.95
+        },
+        {
+          "lineId": "po-n15-c5",
+          "itemId": "itm-can",
+          "qty": 1561,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 624.4
+        },
+        {
+          "lineId": "po-n15-c6",
+          "itemId": "itm-straw",
+          "qty": 1545,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 77.25
+        },
+        {
+          "lineId": "po-n15-c7",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 154.5,
+          "runMachine": 309,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-mixing",
+          "runLabor": 77.25,
+          "runMachine": 154.5,
+          "setupLabor": 0,
+          "setupMachine": 0
+        },
+        {
+          "seq": 30,
+          "workCenterId": "wc-filling",
+          "runLabor": 370.8,
+          "runMachine": 370.8,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 702.55,
+          "amount": 70.26
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 18.2225,
+          "amount": 291.56
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 1117.48,
+        "labor": 702.55,
+        "machine": 954.3,
+        "overhead": 361.82,
+        "total": 3136.15,
+        "byProducts": 0,
+        "net": 3136.15
+      },
+      "unitCost": 2.090767,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 1545,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-14T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-14T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-14T09:00:00"
+  },
+  {
+    "id": "po-n16",
+    "number": "MO-2026-000018",
+    "date": "2026-12-14",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 400,
+    "uomId": "uom-l",
+    "plannedStart": "2026-12-22",
+    "plannedEnd": "2026-12-22",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n16-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 800,
+        "reservedQty": 800,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 4,
+        "plannedWaitH": 0,
+        "plannedMachineH": 4,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 320,
+        "receivedQty": 0,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n16-c1",
+          "itemId": "itm-orange",
+          "qty": 800,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 2400
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 160,
+          "runMachine": 240,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 200,
+          "amount": 20
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 5,
+          "amount": 80
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 320,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 300,
+          "unitCost": 0.9375
+        }
+      ],
+      "totals": {
+        "materials": 2400,
+        "labor": 200,
+        "machine": 300,
+        "overhead": 100,
+        "total": 3000,
+        "byProducts": 300,
+        "net": 2700
+      },
+      "unitCost": 6.75,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 400,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-14T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-14T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-14T09:00:00"
+  },
+  {
+    "id": "po-demo",
+    "number": "MO-2026-000019",
+    "date": "2026-12-14",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 1000,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-14",
+    "plannedEnd": "2026-12-16",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "draft",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "أمر مثال العصير — يُطلق مباشرة للعرض",
+    "rules": null,
+    "components": [],
+    "workOrders": [],
+    "byProducts": [],
+    "plannedCost": null,
+    "plannedProductionQty": 0,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": null,
+    "releasedBy": null,
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-14T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-14T08:30:00"
+  },
+  {
+    "id": "po-n18",
+    "number": "MO-2026-000020",
+    "date": "2026-12-15",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 800,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-16",
+    "plannedEnd": "2026-12-17",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 2,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n18-c1",
+        "bomComponentId": "bc-006",
+        "seq": 10,
+        "itemId": "itm-oconc",
+        "uomId": "uom-l",
+        "stockFactor": 1,
+        "plannedQty": 160,
+        "reservedQty": 0,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n18-c2",
+        "bomComponentId": "bc-007",
+        "seq": 20,
+        "itemId": "itm-sugar",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 16,
+        "reservedQty": 16,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n18-c3",
+        "bomComponentId": "bc-008",
+        "seq": 30,
+        "itemId": "itm-can",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 808,
+        "reservedQty": 808,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n18-c4",
+        "bomComponentId": "bc-008",
+        "seq": 40,
+        "itemId": "itm-straw",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 800,
+        "reservedQty": 800,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "backflush",
+        "bomOperationSeq": 20,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [
+          "BOM-PK-01"
+        ],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      },
+      {
+        "id": "po-n18-c5",
+        "bomComponentId": "bc-009",
+        "seq": 50,
+        "itemId": "itm-batchlabel",
+        "uomId": "uom-pc",
+        "stockFactor": 1,
+        "plannedQty": 1,
+        "reservedQty": 1,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-pack",
+        "issueMethod": "manual",
+        "bomOperationSeq": null,
+        "substitutes": [],
+        "substitutionStrategy": "manual",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-mixing",
+        "name": "خلط وبسترة",
+        "workCenterId": "wc-mixing",
+        "plannedRunH": 4,
+        "plannedWaitH": 1,
+        "plannedMachineH": 4,
+        "plannedSetupH": 1,
+        "workers": 1,
+        "qualityFormId": "qf-brix",
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      },
+      {
+        "seq": 20,
+        "operationId": "op-filling",
+        "name": "تعبئة",
+        "workCenterId": "wc-filling",
+        "plannedRunH": 2.4,
+        "plannedWaitH": 0,
+        "plannedMachineH": 2.4,
+        "plannedSetupH": 1,
+        "workers": 4,
+        "qualityFormId": null,
+        "status": "waiting",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n18-c1",
+          "itemId": "itm-oconc",
+          "qty": 160,
+          "uomId": "uom-l",
+          "unitCost": 8,
+          "amount": 1280
+        },
+        {
+          "lineId": "po-n18-c2",
+          "itemId": "itm-sugar",
+          "qty": 16,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 48
+        },
+        {
+          "lineId": "po-n18-c3",
+          "itemId": "itm-can",
+          "qty": 808,
+          "uomId": "uom-pc",
+          "unitCost": 0.4,
+          "amount": 323.2
+        },
+        {
+          "lineId": "po-n18-c4",
+          "itemId": "itm-straw",
+          "qty": 800,
+          "uomId": "uom-pc",
+          "unitCost": 0.05,
+          "amount": 40
+        },
+        {
+          "lineId": "po-n18-c5",
+          "itemId": "itm-batchlabel",
+          "qty": 1,
+          "uomId": "uom-pc",
+          "unitCost": 1,
+          "amount": 1
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-mixing",
+          "runLabor": 80,
+          "runMachine": 160,
+          "setupLabor": 20,
+          "setupMachine": 40
+        },
+        {
+          "seq": 20,
+          "workCenterId": "wc-filling",
+          "runLabor": 192,
+          "runMachine": 192,
+          "setupLabor": 80,
+          "setupMachine": 80
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 372,
+          "amount": 37.2
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 8.4,
+          "amount": 134.4
+        }
+      ],
+      "byProducts": [],
+      "totals": {
+        "materials": 1692.2,
+        "labor": 372,
+        "machine": 472,
+        "overhead": 171.6,
+        "total": 2707.8,
+        "byProducts": 0,
+        "net": 2707.8
+      },
+      "unitCost": 3.38475,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-mixing",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 40
+        },
+        {
+          "workCenterId": "wc-filling",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 80
+        }
+      ]
+    },
+    "plannedProductionQty": 800,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-15T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-15T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-15T09:00:00"
+  },
+  {
+    "id": "po-n18-sub20",
+    "number": "MO-2026-000021",
+    "date": "2026-12-15",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 160,
+    "uomId": "uom-l",
+    "plannedStart": "2026-12-15",
+    "plannedEnd": "2026-12-16",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "parent_order",
+    "salesOrderRef": null,
+    "parentOrderId": "po-n18",
+    "parentComponentLineId": "po-n18-c1",
+    "status": "released",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n18-sub20-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 320,
+        "reservedQty": 320,
+        "issuedQty": 0,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 1.6,
+        "plannedWaitH": 0,
+        "plannedMachineH": 1.6,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "ready",
+        "actual": {
+          "good": 0,
+          "scrap": 0,
+          "runH": 0,
+          "machineH": 0,
+          "setupH": 0,
+          "cleanupH": 0
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 128,
+        "receivedQty": 0,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n18-sub20-c1",
+          "itemId": "itm-orange",
+          "qty": 320,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 960
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 64,
+          "runMachine": 96,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 104,
+          "amount": 10.4
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 2.6,
+          "amount": 41.6
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 128,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 127.2,
+          "unitCost": 0.99375
+        }
+      ],
+      "totals": {
+        "materials": 960,
+        "labor": 104,
+        "machine": 156,
+        "overhead": 52,
+        "total": 1272,
+        "byProducts": 127.2,
+        "net": 1144.8
+      },
+      "unitCost": 7.155,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 160,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-15T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-15T09:00:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-15T09:00:00"
+  },
+  {
+    "id": "po-n19",
+    "number": "MO-2026-000022",
+    "date": "2026-12-15",
+    "organizationId": "org-hq",
+    "productItemId": "itm-mj250",
+    "bomId": "bom-mj250-2",
+    "qty": 1200,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-21",
+    "plannedEnd": "2026-12-22",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "draft",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": null,
+    "components": [],
+    "workOrders": [],
+    "byProducts": [],
+    "plannedCost": null,
+    "plannedProductionQty": 0,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": null,
+    "releasedBy": null,
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-15T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-15T08:30:00"
+  },
+  {
+    "id": "po-n20",
+    "number": "MO-2026-000023",
+    "date": "2026-12-15",
+    "organizationId": "org-hq",
+    "productItemId": "itm-aj1l",
+    "bomId": "bom-aj1l-1",
+    "qty": 900,
+    "uomId": "uom-bottle",
+    "plannedStart": "2026-12-23",
+    "plannedEnd": "2026-12-24",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "manual",
+    "salesOrderRef": null,
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "draft",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": null,
+    "components": [],
+    "workOrders": [],
+    "byProducts": [],
+    "plannedCost": null,
+    "plannedProductionQty": 0,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": null,
+    "releasedBy": null,
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-15T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-15T08:30:00"
+  },
+  {
+    "id": "po-n21",
+    "number": "MO-2026-000024",
+    "date": "2026-12-15",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oj250",
+    "bomId": "bom-oj250-1",
+    "qty": 500,
+    "uomId": "uom-can",
+    "plannedStart": "2026-12-28",
+    "plannedEnd": "2026-12-29",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-fg",
+    "source": "sales_order",
+    "salesOrderRef": "SO-2026-000330",
+    "parentOrderId": null,
+    "parentComponentLineId": null,
+    "status": "draft",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": null,
+    "components": [],
+    "workOrders": [],
+    "byProducts": [],
+    "plannedCost": null,
+    "plannedProductionQty": 0,
+    "receivedQty": 0,
+    "scrapQty": 0,
+    "releasedAt": null,
+    "releasedBy": null,
+    "producedAt": null,
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-15T08:30:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-15T08:30:00"
+  }
+]

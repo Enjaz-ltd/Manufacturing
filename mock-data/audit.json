@@ -456,6 +456,72 @@
     "details": "استُبدلت بالبسترة في خزانات الخلط."
   },
   {
+    "id": "aud-po-001",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-11-02T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-002",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-11-02T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-003",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-02T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-004",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-11-02T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-006",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-11-03T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-007",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-11-03T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
     "id": "aud-seed-008",
     "entity": "workCenter",
     "entityId": "wc-packing",
@@ -489,6 +555,160 @@
     "role": "super_admin"
   },
   {
+    "id": "aud-po-008",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-04T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-005",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "close",
+    "label": "إغلاق أمر الإنتاج",
+    "at": "2026-11-05T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-po-009",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-11-05T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-010",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "close",
+    "label": "إغلاق أمر الإنتاج",
+    "at": "2026-11-08T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-po-011",
+    "entity": "productionOrder",
+    "entityId": "po-n03",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-11-09T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-012",
+    "entity": "productionOrder",
+    "entityId": "po-n03",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-11-09T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-013",
+    "entity": "productionOrder",
+    "entityId": "po-n03",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-10T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-014",
+    "entity": "productionOrder",
+    "entityId": "po-n03",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-11-11T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-015",
+    "entity": "productionOrder",
+    "entityId": "po-n03",
+    "action": "close",
+    "label": "إغلاق أمر الإنتاج",
+    "at": "2026-11-14T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-po-016",
+    "entity": "productionOrder",
+    "entityId": "po-n04",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-11-16T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-017",
+    "entity": "productionOrder",
+    "entityId": "po-n04",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-11-16T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-018",
+    "entity": "productionOrder",
+    "entityId": "po-n04",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-17T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-019",
+    "entity": "productionOrder",
+    "entityId": "po-n04",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-11-18T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-021",
+    "entity": "productionOrder",
+    "entityId": "po-n05",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-11-20T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
     "id": "aud-seed-009",
     "entity": "workCenter",
     "entityId": "wc-pet",
@@ -505,6 +725,18 @@
         "to": 18
       }
     ]
+  },
+  {
+    "id": "aud-po-022",
+    "entity": "productionOrder",
+    "entityId": "po-n05",
+    "action": "cancel",
+    "label": "إلغاء أمر الإنتاج",
+    "at": "2026-11-20T15:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أُلغي قبل الإطلاق"
   },
   {
     "id": "aud-seed-110",
@@ -530,6 +762,240 @@
     ]
   },
   {
+    "id": "aud-po-020",
+    "entity": "productionOrder",
+    "entityId": "po-n04",
+    "action": "close",
+    "label": "إغلاق أمر الإنتاج",
+    "at": "2026-11-21T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-po-023",
+    "entity": "productionOrder",
+    "entityId": "po-n06",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-01T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-024",
+    "entity": "productionOrder",
+    "entityId": "po-n06",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-01T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أوامر فرعية: MO-2026-000007"
+  },
+  {
+    "id": "aud-po-025",
+    "entity": "productionOrder",
+    "entityId": "po-n06-sub6",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-01T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أمر فرعي من MO-2026-000006"
+  },
+  {
+    "id": "aud-po-026",
+    "entity": "productionOrder",
+    "entityId": "po-n06-sub6",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-01T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-027",
+    "entity": "productionOrder",
+    "entityId": "po-n06-sub6",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-01T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-029",
+    "entity": "productionOrder",
+    "entityId": "po-n06",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-02T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-028",
+    "entity": "productionOrder",
+    "entityId": "po-n06-sub6",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-12-02T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-031",
+    "entity": "productionOrder",
+    "entityId": "po-n07",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-03T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-032",
+    "entity": "productionOrder",
+    "entityId": "po-n07",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-03T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-030",
+    "entity": "productionOrder",
+    "entityId": "po-n06",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-12-03T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-033",
+    "entity": "productionOrder",
+    "entityId": "po-n07",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-04T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-035",
+    "entity": "productionOrder",
+    "entityId": "po-n08",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-05T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-036",
+    "entity": "productionOrder",
+    "entityId": "po-n08",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-05T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-034",
+    "entity": "productionOrder",
+    "entityId": "po-n07",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-12-05T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-po-038",
+    "entity": "productionOrder",
+    "entityId": "po-n09",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-07T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-039",
+    "entity": "productionOrder",
+    "entityId": "po-n09",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-07T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-040",
+    "entity": "productionOrder",
+    "entityId": "po-n10",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-09T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-041",
+    "entity": "productionOrder",
+    "entityId": "po-n10",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-09T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-037",
+    "entity": "productionOrder",
+    "entityId": "po-n08",
+    "action": "cancel",
+    "label": "إلغاء أمر الإنتاج",
+    "at": "2026-12-09T14:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أُلغي بلا حركات: تغيّرت خطة المبيعات"
+  },
+  {
+    "id": "aud-po-042",
+    "entity": "productionOrder",
+    "entityId": "po-n10",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-10T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
     "id": "aud-seed-212",
     "entity": "bom",
     "entityId": "bom-mj250-3",
@@ -540,6 +1006,72 @@
     "userName": "م. كرار الجبوري",
     "role": "production_engineer",
     "details": "من الإصدار 2"
+  },
+  {
+    "id": "aud-po-043",
+    "entity": "productionOrder",
+    "entityId": "po-n11",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-11T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-044",
+    "entity": "productionOrder",
+    "entityId": "po-n11",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-11T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-046",
+    "entity": "productionOrder",
+    "entityId": "po-n12",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-12T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-049",
+    "entity": "productionOrder",
+    "entityId": "po-n13",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-12T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-047",
+    "entity": "productionOrder",
+    "entityId": "po-n12",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-12T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-050",
+    "entity": "productionOrder",
+    "entityId": "po-n13",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-12T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
   },
   {
     "id": "aud-seed-221",
@@ -558,6 +1090,141 @@
         "to": 1.2
       }
     ]
+  },
+  {
+    "id": "aud-po-045",
+    "entity": "productionOrder",
+    "entityId": "po-n11",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-12T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-052",
+    "entity": "productionOrder",
+    "entityId": "po-n14",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-13T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-053",
+    "entity": "productionOrder",
+    "entityId": "po-n14",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-13T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أوامر فرعية: MO-2026-000016"
+  },
+  {
+    "id": "aud-po-054",
+    "entity": "productionOrder",
+    "entityId": "po-n14-sub15",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-13T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أمر فرعي من MO-2026-000015"
+  },
+  {
+    "id": "aud-po-055",
+    "entity": "productionOrder",
+    "entityId": "po-n14-sub15",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-13T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-048",
+    "entity": "productionOrder",
+    "entityId": "po-n12",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-13T10:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-051",
+    "entity": "productionOrder",
+    "entityId": "po-n13",
+    "action": "unreserve",
+    "label": "إلغاء حجز الأمر",
+    "at": "2026-12-13T11:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "حُرِّر المحجوز للأوامر العاجلة"
+  },
+  {
+    "id": "aud-po-056",
+    "entity": "productionOrder",
+    "entityId": "po-n15",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-14T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-058",
+    "entity": "productionOrder",
+    "entityId": "po-n16",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-14T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-060",
+    "entity": "productionOrder",
+    "entityId": "po-demo",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-14T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-057",
+    "entity": "productionOrder",
+    "entityId": "po-n15",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-14T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-059",
+    "entity": "productionOrder",
+    "entityId": "po-n16",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-14T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
   },
   {
     "id": "aud-seed-219",
@@ -580,5 +1247,84 @@
     "userId": "u-acc",
     "userName": "زينب الربيعي",
     "role": "accountant"
+  },
+  {
+    "id": "aud-po-061",
+    "entity": "productionOrder",
+    "entityId": "po-n18",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-065",
+    "entity": "productionOrder",
+    "entityId": "po-n19",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-066",
+    "entity": "productionOrder",
+    "entityId": "po-n20",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-067",
+    "entity": "productionOrder",
+    "entityId": "po-n21",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-062",
+    "entity": "productionOrder",
+    "entityId": "po-n18",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-15T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أوامر فرعية: MO-2026-000021"
+  },
+  {
+    "id": "aud-po-063",
+    "entity": "productionOrder",
+    "entityId": "po-n18-sub20",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أمر فرعي من MO-2026-000020"
+  },
+  {
+    "id": "aud-po-064",
+    "entity": "productionOrder",
+    "entityId": "po-n18-sub20",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-15T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
   }
 ]

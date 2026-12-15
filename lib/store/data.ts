@@ -10,10 +10,11 @@ import { cloneLines, nextVersion, type BomDraft } from "@/lib/engine/boms";
 import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
 import { labels } from "@/lib/i18n/labels";
-import { nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
+import { maxSequence, nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
-import type { Bom, ManufacturingSettings, Operation, OverheadRate, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { InventoryBalance } from "@/lib/types/inventory";
 import type { OverheadRateDraft } from "@/lib/engine/overhead";
 import type { Item, ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
@@ -38,6 +39,9 @@ export interface DataState {
   boms: Bom[];
   overheadRates: OverheadRate[];
   settings: ManufacturingSettings | null;
+  productionOrders: ProductionOrder[];
+  /** Inventory balances (minimal until the inventory module) */
+  balances: InventoryBalance[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -140,6 +144,8 @@ export const useData = create<DataState>()(
       boms: [],
       overheadRates: [],
       settings: null,
+      productionOrders: [],
+      balances: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -147,13 +153,15 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, boms, overheadRates, settings, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
             apiGet<Bom[]>("manufacturing/boms"),
             apiGet<OverheadRate[]>("manufacturing/overhead-rates"),
             apiGet<ManufacturingSettings>("manufacturing/settings"),
+            apiGet<ProductionOrder[]>("manufacturing/production-orders"),
+            apiGet<InventoryBalance[]>("inventory/balances"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
@@ -163,8 +171,10 @@ export const useData = create<DataState>()(
             s.boms = boms;
             s.overheadRates = overheadRates;
             s.settings = settings;
+            s.productionOrders = productionOrders;
+            s.balances = balances;
             s.audit = audit;
-            s.counters = {};
+            s.counters = { productionOrder: maxSequence(productionOrders.map((o) => o.number), "productionOrder") };
             s.status = "ready";
           });
         } catch {
@@ -182,6 +192,8 @@ export const useData = create<DataState>()(
           s.boms = [];
           s.overheadRates = [];
           s.settings = null;
+          s.productionOrders = [];
+          s.balances = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -533,7 +545,7 @@ export const useData = create<DataState>()(
     })),
     {
       name: "mfg-mock-data",
-      version: 5,
+      version: 6,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -546,6 +558,8 @@ export const useData = create<DataState>()(
         boms: s.boms.map((b) => ({ ...b, attachments: stripBlobUrls(b.attachments) })),
         overheadRates: s.overheadRates,
         settings: s.settings,
+        productionOrders: s.productionOrders,
+        balances: s.balances,
       }),
     },
   ),

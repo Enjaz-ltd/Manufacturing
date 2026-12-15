@@ -18,10 +18,13 @@ import auditSeed from "@/mock-data/audit.json";
 import boms from "@/mock-data/manufacturing/boms.json";
 import overheadRates from "@/mock-data/manufacturing/overhead-rates.json";
 import settings from "@/mock-data/manufacturing/settings.json";
+import productionOrders from "@/mock-data/manufacturing/production-orders.json";
+import balances from "@/mock-data/inventory/balances.json";
 import operations from "@/mock-data/manufacturing/operations.json";
 import workCenters from "@/mock-data/manufacturing/work-centers.json";
 import type { AuditEntry } from "@/lib/types/common";
-import type { Bom, ManufacturingSettings, Operation, OverheadRate, WorkCenter } from "@/lib/types/manufacturing";
+import type { InventoryBalance } from "@/lib/types/inventory";
+import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 
 export const reference = {
@@ -48,6 +51,11 @@ export const manufacturing = {
   boms: boms as Bom[],
   overheadRates: overheadRates as OverheadRate[],
   settings: settings as ManufacturingSettings,
+  productionOrders: productionOrders as unknown as ProductionOrder[],
+};
+
+export const inventory = {
+  balances: balances as InventoryBalance[],
 };
 
 export const audit = auditSeed as AuditEntry[];
