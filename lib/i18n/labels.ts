@@ -89,6 +89,7 @@ export const labels = {
     dropFiles: "اسحب الملفات هنا أو اضغط للاختيار",
     preview: "معاينة",
     remove: "إزالة",
+    done: "تم",
     auditTrail: "سجل التدقيق",
     timeline: "السجل",
     accounting: "المحاسبة",
