@@ -207,6 +207,20 @@ export const labels = {
     audit: { create: "إنشاء مركز العمل", edit: "تعديل مركز العمل", editRates: "تعديل أسعار مركز العمل", activate: "تنشيط مركز العمل", deactivate: "إلغاء تنشيط مركز العمل", delete: "حذف مركز العمل" },
   },
 
+  auditScreen: {
+    title: "سجل التدقيق",
+    searchPlaceholder: "ابحث بالسجل أو الإجراء أو المستخدم...",
+    at: "الوقت",
+    entity: "الكيان",
+    record: "السجل",
+    action: "الإجراء",
+    user: "المستخدم",
+    role: "الدور",
+    changes: "التفاصيل",
+    entities: { workCenter: "مركز عمل", permission: "الصلاحيات" } as Record<string, string>,
+    deletedRecord: "(محذوف)",
+  },
+
   permissionsScreen: {
     title: "صلاحيات التصنيع",
     subtitle: "مصفوفة الأدوار × الصلاحيات. التغييرات شكلية في هذا النموذج: تُحفظ في المتصفح وتغيّر الأزرار المتاحة فوراً.",
