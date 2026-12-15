@@ -85,10 +85,17 @@ export interface ReservationMove {
  * RS-1 / RS-2: hand what is available for an item in a warehouse to the waiting lines.
  * `preferLineId` (the parent line of a sub-order being received) goes first.
  */
-export function autoReserve(orders: ProductionOrder[], balances: InventoryBalance[], itemId: string, warehouseId: string, preferLineId?: string): ReservationMove[] {
+export function autoReserve(
+  orders: ProductionOrder[],
+  balances: InventoryBalance[],
+  itemId: string,
+  warehouseId: string,
+  preferLineId?: string,
+  excludeOrderId?: string,
+): ReservationMove[] {
   const waiting: { o: ProductionOrder; l: OrderComponent }[] = [];
   for (const o of orders)
-    if (reserving(o)) for (const l of o.components) if (l.itemId === itemId && l.issueWarehouseId === warehouseId && !l.substituteForLineId && toReserve(l) > EPS) waiting.push({ o, l });
+    if (reserving(o) && o.id !== excludeOrderId) for (const l of o.components) if (l.itemId === itemId && l.issueWarehouseId === warehouseId && !l.substituteForLineId && toReserve(l) > EPS) waiting.push({ o, l });
   waiting.sort((a, b) => (a.l.id === preferLineId ? -1 : b.l.id === preferLineId ? 1 : queueOrder(a.o, b.o)));
   const moves: ReservationMove[] = [];
   for (const { o, l } of waiting) {
@@ -107,7 +114,8 @@ export function releaseReservations(orders: ProductionOrder[], balances: Invento
     if (l.reservedQty > EPS) keys.set(`${l.itemId}|${l.issueWarehouseId}`, [l.itemId, l.issueWarehouseId]);
     l.reservedQty = 0;
   }
-  return [...keys.values()].flatMap(([i, w]) => autoReserve(orders, balances, i, w));
+  // The released order is about to leave (produced / cancelled) — it does not take the stock back.
+  return [...keys.values()].flatMap(([i, w]) => autoReserve(orders, balances, i, w, undefined, orderId));
 }
 
 /** RS-6: unreserve → "no reservation"; the freed stock goes straight to the waiting orders. Returns who benefits. */

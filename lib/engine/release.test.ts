@@ -159,3 +159,16 @@ describe("reservation after release (RS-1…RS-7)", () => {
     expect(availableQty(ctx.balances, orders, "itm-oconc", W)).toBe(150);
   });
 });
+
+describe("releaseReservations (RS-5)", () => {
+  it("frees the order's stock to waiting orders, not back to itself", async () => {
+    const { releaseReservations } = await import("./reservation");
+    orders = [draft("a"), draft("b", { plannedStart: "2026-12-20", plannedEnd: "2026-12-21" })];
+    releaseOrder(orders, "a", ctx, meta, { "a-c1": 0 });
+    releaseOrder(orders, "b", ctx, meta, { "b-c1": 0 });
+    expect(line(orders[1], "itm-oconc").reservedQty).toBe(0);
+    releaseReservations(orders, ctx.balances, "a");
+    expect(line(orders[0], "itm-oconc").reservedQty).toBe(0);
+    expect(line(orders[1], "itm-oconc").reservedQty).toBe(50);
+  });
+});
