@@ -6,14 +6,15 @@ import { immer } from "zustand/middleware/immer";
 import { apiGet } from "@/lib/api-client";
 import { diffChanges } from "@/lib/audit";
 import { CURRENT_YEAR, nowIso } from "@/lib/clock";
+import { cloneLines, nextVersion, type BomDraft } from "@/lib/engine/boms";
 import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
 import { labels } from "@/lib/i18n/labels";
 import { nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
-import type { AuditEntry } from "@/lib/types/common";
+import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
 import type { Bom, Operation, WorkCenter } from "@/lib/types/manufacturing";
-import type { ReferenceData } from "@/lib/types/reference";
+import type { Item, ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
 
 export type LoadStatus = "idle" | "loading" | "ready" | "error";
@@ -50,6 +51,16 @@ export interface DataState {
   saveOperation: (draft: OperationDraft) => string;
   setOperationActive: (id: string, active: boolean) => void;
   deleteOperation: (id: string) => void;
+
+  // BOMs
+  saveBom: (draft: BomDraft) => string;
+  activateBom: (id: string) => void;
+  archiveBom: (id: string) => void;
+  setBomDefault: (id: string) => void;
+  newBomVersion: (id: string) => string;
+  copyBom: (id: string, productItemId: string) => string;
+  updateStandardCost: (bomId: string, itemId: string, cost: number) => void;
+  deleteBom: (id: string) => void;
 }
 
 let seq = 0;
@@ -62,6 +73,41 @@ function auditEntry(e: NewAudit): AuditEntry {
 
 const WC_LABELS = labels.workCenters;
 const OP_LABELS = labels.operations;
+const BOM_LABELS = labels.boms;
+
+/** Header fields diffed field by field; lines are summarised by bomLineChanges. */
+const BOM_DIFF_LABELS: Partial<Record<keyof Bom, string>> = Object.fromEntries(
+  Object.entries(BOM_LABELS.fields).filter(([k]) => !["notes", "attachments", "status", "isDefault", "activatedBy", "activatedAt", "version"].includes(k)),
+);
+
+const plain = (v: unknown): string | number | null => (typeof v === "boolean" ? (v ? labels.common.yes : labels.common.no) : (v as string | number | null));
+
+/** Per-line changes for the audit trail ("سكر — الكمية: 1.5 → 1.2", added/removed lines). */
+function bomLineChanges(a: Bom, b: Bom, items: Item[]): AuditChange[] {
+  const name = (id: string) => items.find((i) => i.id === id)?.name ?? id;
+  const out: AuditChange[] = [];
+  const C = BOM_LABELS.comp;
+  const byItemA = new Map(a.components.map((c) => [c.id, c]));
+  const idsB = new Set(b.components.map((c) => c.id));
+  for (const c of b.components) {
+    const old = byItemA.get(c.id);
+    if (!old) {
+      out.push({ field: `${BOM_LABELS.tabs.components}: ${name(c.itemId)}`, from: null, to: `${c.qty}` });
+      continue;
+    }
+    for (const k of ["itemId", "qty", "scrapPct", "isFixedQty", "bomOperationSeq", "issueMethod", "issueWarehouseId"] as const)
+      if (JSON.stringify(old[k]) !== JSON.stringify(c[k]))
+        out.push({ field: `${name(c.itemId)} — ${C[k]}`, from: k === "itemId" ? name(old.itemId) : plain(old[k]), to: k === "itemId" ? name(c.itemId) : plain(c[k]) });
+    if (JSON.stringify(old.substitutes) !== JSON.stringify(c.substitutes) || old.substitutionStrategy !== c.substitutionStrategy)
+      out.push({ field: `${name(c.itemId)} — ${C.substitutes}`, from: old.substitutes.length, to: c.substitutes.length });
+  }
+  for (const c of a.components) if (!idsB.has(c.id)) out.push({ field: `${BOM_LABELS.tabs.components}: ${name(c.itemId)}`, from: `${c.qty}`, to: null });
+  if (JSON.stringify(a.operations) !== JSON.stringify(b.operations)) out.push({ field: BOM_LABELS.tabs.operations, from: a.operations.length, to: b.operations.length });
+  if (JSON.stringify(a.byProducts) !== JSON.stringify(b.byProducts)) out.push({ field: BOM_LABELS.tabs.byProducts, from: a.byProducts.length, to: b.byProducts.length });
+  if (a.notes !== b.notes) out.push({ field: BOM_LABELS.fields.notes, from: null, to: "عُدّلت" });
+  if (JSON.stringify(a.attachments) !== JSON.stringify(b.attachments)) out.push({ field: BOM_LABELS.fields.attachments, from: a.attachments.length, to: b.attachments.length });
+  return out;
+}
 
 /** Field labels for field-level diffs (rich text and attachments are summarised separately). */
 const OP_DIFF_LABELS: Partial<Record<keyof Operation, string>> = Object.fromEntries(
@@ -249,6 +295,163 @@ export const useData = create<DataState>()(
           if (!op) return;
           s.operations = s.operations.filter((o) => o.id !== id);
           s.audit.push(auditEntry({ entity: "operation", entityId: id, action: "delete", label: OP_LABELS.audit.delete, details: `${op.code} — ${op.name}` }));
+        });
+      },
+
+      // ---- BOMs ---------------------------------------------------------
+      saveBom: (draft) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const clean = { ...draft, code: draft.code.trim(), name: draft.name.trim(), issueTolerancePct: draft.consumptionPolicy === "strict" ? draft.issueTolerancePct : 0 };
+        if (!draft.id) {
+          const id = uid("bom");
+          set((s) => {
+            s.boms.push({ ...clean, id, status: "draft", isDefault: false, activatedBy: null, activatedAt: null, createdAt: now, createdBy: user.name, updatedAt: now });
+            s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "create", label: BOM_LABELS.audit.create, at: now }));
+          });
+          return id;
+        }
+        const before = get().boms.find((b) => b.id === draft.id);
+        if (!before || before.status !== "draft") return draft.id; // BOM-7
+        const after: Bom = { ...before, ...clean, id: before.id, status: "draft", updatedAt: now };
+        const changes = diffChanges(before, after, BOM_DIFF_LABELS);
+        const items = get().reference?.items ?? [];
+        changes.push(...bomLineChanges(before, after, items));
+        set((s) => {
+          const i = s.boms.findIndex((b) => b.id === before.id);
+          s.boms[i] = after;
+          if (changes.length) s.audit.push(auditEntry({ entity: "bom", entityId: before.id, action: "edit", label: BOM_LABELS.audit.edit, changes, at: now }));
+        });
+        return before.id;
+      },
+
+      activateBom: (id) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        set((s) => {
+          const b = s.boms.find((x) => x.id === id);
+          if (!b || b.status !== "draft") return;
+          b.status = "active";
+          b.activatedBy = user.name;
+          b.activatedAt = now;
+          b.updatedAt = now;
+          s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "activate", label: BOM_LABELS.audit.activate, at: now }));
+          // A new version replaces the version it came from.
+          const src = b.sourceBomId ? s.boms.find((x) => x.id === b.sourceBomId && x.status === "active") : undefined;
+          if (src) {
+            if (src.isDefault) b.isDefault = true;
+            src.status = "archived";
+            src.isDefault = false;
+            src.updatedAt = now;
+            s.audit.push(auditEntry({ entity: "bom", entityId: src.id, action: "archive", label: BOM_LABELS.audit.archive, details: BOM_LABELS.audit.autoArchive(b.version), at: now }));
+          }
+          // BOM-2: the first active BOM of a product becomes its default.
+          if (!s.boms.some((x) => x.id !== b.id && x.productItemId === b.productItemId && x.status === "active" && x.isDefault)) b.isDefault = true;
+        });
+      },
+
+      archiveBom: (id) => {
+        set((s) => {
+          const b = s.boms.find((x) => x.id === id);
+          if (!b || b.status !== "active") return;
+          b.status = "archived";
+          b.isDefault = false;
+          b.updatedAt = nowIso();
+          s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "archive", label: BOM_LABELS.audit.archive }));
+        });
+      },
+
+      setBomDefault: (id) => {
+        set((s) => {
+          const b = s.boms.find((x) => x.id === id);
+          if (!b || b.status !== "active" || b.isDefault) return;
+          for (const o of s.boms.filter((x) => x.productItemId === b.productItemId && x.isDefault)) {
+            o.isDefault = false;
+            s.audit.push(auditEntry({ entity: "bom", entityId: o.id, action: "unsetDefault", label: BOM_LABELS.audit.setDefault, details: BOM_LABELS.audit.unsetDefault(`${b.code} v${b.version}`) }));
+          }
+          b.isDefault = true;
+          b.updatedAt = nowIso();
+          s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "setDefault", label: BOM_LABELS.audit.setDefault }));
+        });
+      },
+
+      newBomVersion: (id) => {
+        const src = get().boms.find((b) => b.id === id);
+        if (!src) return id;
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const newId = uid("bom");
+        const version = nextVersion(get().boms, src.productItemId);
+        set((s) => {
+          s.boms.push({
+            ...structuredClone(src),
+            ...cloneLines(src, uid),
+            id: newId,
+            version,
+            status: "draft",
+            isDefault: false,
+            sourceBomId: src.id,
+            activatedBy: null,
+            activatedAt: null,
+            createdAt: now,
+            createdBy: user.name,
+            updatedAt: now,
+          });
+          s.audit.push(auditEntry({ entity: "bom", entityId: newId, action: "create", label: BOM_LABELS.audit.newVersion, details: BOM_LABELS.audit.fromVersion(src.version), at: now }));
+        });
+        return newId;
+      },
+
+      copyBom: (id, productItemId) => {
+        const src = get().boms.find((b) => b.id === id);
+        const product = get().reference?.items.find((i) => i.id === productItemId);
+        if (!src || !product) return id;
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const newId = uid("bom");
+        const sameProduct = productItemId === src.productItemId;
+        set((s) => {
+          s.boms.push({
+            ...structuredClone(src),
+            ...cloneLines(src, uid),
+            id: newId,
+            code: sameProduct ? `${src.code}-COPY` : `BOM-${product.code}`,
+            name: sameProduct ? src.name : product.name,
+            productItemId,
+            uomId: sameProduct ? src.uomId : product.baseUomId,
+            version: nextVersion(s.boms, productItemId),
+            status: "draft",
+            isDefault: false,
+            sourceBomId: null,
+            activatedBy: null,
+            activatedAt: null,
+            createdAt: now,
+            createdBy: user.name,
+            updatedAt: now,
+          });
+          s.audit.push(auditEntry({ entity: "bom", entityId: newId, action: "create", label: BOM_LABELS.audit.copy, details: BOM_LABELS.audit.copyFrom(`${src.code} v${src.version}`), at: now }));
+        });
+        return newId;
+      },
+
+      updateStandardCost: (bomId, itemId, cost) => {
+        set((s) => {
+          const item = s.reference?.items.find((i) => i.id === itemId);
+          if (!item) return;
+          const from = item.standardCost ?? null;
+          item.standardCost = cost;
+          s.audit.push(
+            auditEntry({ entity: "bom", entityId: bomId, action: "computeCost", label: BOM_LABELS.audit.computeCost, changes: [{ field: `${item.name} — التكلفة المعيارية`, from, to: cost }] }),
+          );
+        });
+      },
+
+      deleteBom: (id) => {
+        set((s) => {
+          const b = s.boms.find((x) => x.id === id);
+          if (!b || b.status !== "draft") return;
+          s.boms = s.boms.filter((x) => x.id !== id);
+          s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "delete", label: BOM_LABELS.audit.delete, details: `${b.code} v${b.version} — ${b.name}` }));
         });
       },
     })),

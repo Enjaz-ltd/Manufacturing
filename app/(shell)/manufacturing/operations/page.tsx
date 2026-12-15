@@ -24,6 +24,7 @@ export default function OperationsList() {
   const status = useData((s) => s.status);
   const operations = useData((s) => s.operations);
   const centers = useData((s) => s.workCenters);
+  const boms = useData((s) => s.boms);
   const load = useData((s) => s.load);
   const lk = useLookups();
   const wc = useMemo(() => new Map(centers.map((w) => [w.id, w])), [centers]);
@@ -114,7 +115,7 @@ export default function OperationsList() {
           <KPICard label={L.kpi.active} value={ready ? active.length : "—"} hint={ready ? `${labels.common.of} ${operations.length}` : undefined} icon={ListChecks} tone="success" />
           <KPICard label={L.kpi.withForm} value={ready ? active.filter((o) => o.qualityFormId).length : "—"} icon={ClipboardCheck} tone="info" />
           <KPICard label={L.kpi.withMachine} value={ready ? active.filter((o) => o.usesMachine).length : "—"} icon={Cog} tone="violet" />
-          <KPICard label={L.kpi.bomUses} value={ready ? 0 : "—"} icon={Layers} tone="neutral" />
+          <KPICard label={L.kpi.bomUses} value={ready ? boms.filter((b) => b.status === "active").reduce((n, b) => n + b.operations.filter((o) => o.operationId).length, 0) : "—"} icon={Layers} tone="neutral" />
         </KPIGrid>
       }
     />

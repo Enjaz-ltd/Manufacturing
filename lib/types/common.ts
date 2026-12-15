@@ -13,7 +13,13 @@ export interface AuditEntry {
   userName: string;
   role: RoleId;
   details?: string;
-  changes?: { field: string; from?: string | number | null; to?: string | number | null }[];
+  changes?: AuditChange[];
+}
+
+export interface AuditChange {
+  field: string;
+  from?: string | number | null;
+  to?: string | number | null;
 }
 
 export interface JournalLine {
