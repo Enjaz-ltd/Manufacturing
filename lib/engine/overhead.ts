@@ -86,7 +86,7 @@ export function canDeleteOverheadRate(usageCount: number): { ok: true } | { ok: 
 }
 
 export function emptyOverheadRate(organizationId: string): OverheadRateDraft {
-  return { code: "", name: "", organizationId, description: "", isActive: true, basis: "machine_hours", rate: 0, scope: "all", scopeRefId: null, absorptionAccount: "", costCenterId: null };
+  return { code: "", name: "", organizationId, description: "", isActive: true, basis: "produced_qty", rate: 0, scope: "all", scopeRefId: null, absorptionAccount: "", costCenterId: null };
 }
 
 export interface RuleContext {
