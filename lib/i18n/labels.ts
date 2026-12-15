@@ -103,6 +103,9 @@ export const labels = {
     reference: "المرجع",
     print: "طباعة",
     moduleScreens: "شاشات الموديول",
+    notFound: "السجل غير موجود",
+    notFoundBody: "ربما حُذف أو أُعيد ضبط البيانات.",
+    backToList: "العودة إلى القائمة",
   },
 
   validation: {
