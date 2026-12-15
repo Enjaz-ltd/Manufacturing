@@ -1,0 +1,21 @@
+{
+  "organizationId": "org-hq",
+  "defaultIssueWarehouseId": "wh-raw",
+  "defaultReceiptWarehouseId": "wh-fg",
+  "wipAccount": "1145",
+  "laborAbsorptionAccount": "5910",
+  "machineAbsorptionAccount": "5920",
+  "variance": {
+    "materialQty": "5951",
+    "materialPrice": "5952",
+    "substitution": "5953",
+    "resourceUsage": "5954",
+    "resourcePrice": "5954",
+    "overhead": "5955",
+    "outputPrice": "5957",
+    "other": "5956"
+  },
+  "scrapAccount": "5960",
+  "updatedAt": "2026-03-20T08:30:00",
+  "updatedBy": "زينب الربيعي"
+}

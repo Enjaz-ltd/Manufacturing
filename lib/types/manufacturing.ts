@@ -148,3 +148,50 @@ export interface Bom {
   createdBy: string;
   updatedAt: string;
 }
+
+// ---- Overhead rates & settings (spec-overhead-settings §2) --------------
+
+export type OverheadBasis = "material_cost" | "labor_cost" | "machine_cost" | "labor_hours" | "machine_hours" | "produced_qty" | "per_document";
+export type OverheadScope = "all" | "work_center" | "item_category" | "product";
+
+export interface OverheadRate {
+  id: string;
+  code: string;
+  name: string;
+  organizationId: string;
+  description: string;
+  isActive: boolean;
+  basis: OverheadBasis;
+  /** % for cost bases; amount per hour/unit/document otherwise */
+  rate: number;
+  scope: OverheadScope;
+  /** Work center / item group / item id depending on scope */
+  scopeRefId: string | null;
+  absorptionAccount: string;
+  costCenterId: string | null;
+  createdAt: string;
+  createdBy: string;
+  updatedAt: string;
+}
+
+export interface ManufacturingSettings {
+  organizationId: string;
+  defaultIssueWarehouseId: string;
+  defaultReceiptWarehouseId: string;
+  wipAccount: string;
+  laborAbsorptionAccount: string;
+  machineAbsorptionAccount: string;
+  variance: {
+    materialQty: string;
+    materialPrice: string;
+    substitution: string;
+    resourceUsage: string;
+    resourcePrice: string;
+    overhead: string;
+    outputPrice: string;
+    other: string;
+  };
+  scrapAccount: string;
+  updatedAt: string;
+  updatedBy: string;
+}

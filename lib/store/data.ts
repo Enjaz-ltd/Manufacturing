@@ -13,7 +13,8 @@ import { labels } from "@/lib/i18n/labels";
 import { nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
-import type { Bom, Operation, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OverheadRate, WorkCenter } from "@/lib/types/manufacturing";
+import type { OverheadRateDraft } from "@/lib/engine/overhead";
 import type { Item, ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
 
@@ -35,6 +36,8 @@ export interface DataState {
   workCenters: WorkCenter[];
   operations: Operation[];
   boms: Bom[];
+  overheadRates: OverheadRate[];
+  settings: ManufacturingSettings | null;
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -61,6 +64,12 @@ export interface DataState {
   copyBom: (id: string, productItemId: string) => string;
   updateStandardCost: (bomId: string, itemId: string, cost: number) => void;
   deleteBom: (id: string) => void;
+
+  // Overhead rates & settings
+  saveOverheadRate: (draft: OverheadRateDraft) => string;
+  setOverheadRateActive: (id: string, active: boolean) => void;
+  deleteOverheadRate: (id: string) => void;
+  saveSettings: (next: ManufacturingSettings) => void;
 }
 
 let seq = 0;
@@ -74,6 +83,8 @@ function auditEntry(e: NewAudit): AuditEntry {
 const WC_LABELS = labels.workCenters;
 const OP_LABELS = labels.operations;
 const BOM_LABELS = labels.boms;
+const OH_LABELS = labels.overheadRates;
+const SETTINGS_LABELS = labels.mfgSettings;
 
 /** Header fields diffed field by field; lines are summarised by bomLineChanges. */
 const BOM_DIFF_LABELS: Partial<Record<keyof Bom, string>> = Object.fromEntries(
@@ -127,6 +138,8 @@ export const useData = create<DataState>()(
       workCenters: [],
       operations: [],
       boms: [],
+      overheadRates: [],
+      settings: null,
 
       load: async () => {
         if (get().status === "loading") return;
@@ -134,11 +147,13 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, boms, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, overheadRates, settings, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
             apiGet<Bom[]>("manufacturing/boms"),
+            apiGet<OverheadRate[]>("manufacturing/overhead-rates"),
+            apiGet<ManufacturingSettings>("manufacturing/settings"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
@@ -146,6 +161,8 @@ export const useData = create<DataState>()(
             s.workCenters = workCenters;
             s.operations = operations;
             s.boms = boms;
+            s.overheadRates = overheadRates;
+            s.settings = settings;
             s.audit = audit;
             s.counters = {};
             s.status = "ready";
@@ -163,6 +180,8 @@ export const useData = create<DataState>()(
           s.workCenters = [];
           s.operations = [];
           s.boms = [];
+          s.overheadRates = [];
+          s.settings = null;
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -454,10 +473,67 @@ export const useData = create<DataState>()(
           s.audit.push(auditEntry({ entity: "bom", entityId: id, action: "delete", label: BOM_LABELS.audit.delete, details: `${b.code} v${b.version} — ${b.name}` }));
         });
       },
+
+      // ---- Overhead rates ----------------------------------------------
+      saveOverheadRate: (draft) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const clean = { ...draft, code: draft.code.trim(), name: draft.name.trim(), scopeRefId: draft.scope === "all" ? null : draft.scopeRefId };
+        if (!draft.id) {
+          const id = uid("oh");
+          set((s) => {
+            s.overheadRates.push({ ...clean, id, createdAt: now, createdBy: user.name, updatedAt: now });
+            s.audit.push(auditEntry({ entity: "overheadRate", entityId: id, action: "create", label: OH_LABELS.audit.create, at: now }));
+          });
+          return id;
+        }
+        const before = get().overheadRates.find((r) => r.id === draft.id);
+        if (!before) return draft.id;
+        const after: OverheadRate = { ...before, ...clean, id: before.id, updatedAt: now };
+        const changes = diffChanges(before, after, OH_LABELS.fields);
+        set((s) => {
+          const i = s.overheadRates.findIndex((r) => r.id === before.id);
+          s.overheadRates[i] = after;
+          if (changes.length) s.audit.push(auditEntry({ entity: "overheadRate", entityId: before.id, action: "edit", label: OH_LABELS.audit.edit, changes, at: now }));
+        });
+        return before.id;
+      },
+
+      setOverheadRateActive: (id, active) => {
+        set((s) => {
+          const r = s.overheadRates.find((x) => x.id === id);
+          if (!r || r.isActive === active) return;
+          r.isActive = active;
+          r.updatedAt = nowIso();
+          s.audit.push(auditEntry({ entity: "overheadRate", entityId: id, action: active ? "activate" : "deactivate", label: active ? OH_LABELS.audit.activate : OH_LABELS.audit.deactivate }));
+        });
+      },
+
+      deleteOverheadRate: (id) => {
+        set((s) => {
+          const r = s.overheadRates.find((x) => x.id === id);
+          if (!r) return;
+          s.overheadRates = s.overheadRates.filter((x) => x.id !== id);
+          s.audit.push(auditEntry({ entity: "overheadRate", entityId: id, action: "delete", label: OH_LABELS.audit.delete, details: `${r.code} — ${r.name}` }));
+        });
+      },
+
+      saveSettings: (next) => {
+        const before = get().settings;
+        if (!before) return;
+        const user = useSession.getState().user;
+        const now = nowIso();
+        const flat = (x: ManufacturingSettings) => ({ ...x, ...Object.fromEntries(Object.entries(x.variance).map(([k, v]) => [`variance.${k}`, v])) });
+        const changes = diffChanges(flat(before), flat(next), SETTINGS_LABELS.fields as Record<string, string>);
+        set((s) => {
+          s.settings = { ...next, updatedAt: now, updatedBy: user.name };
+          if (changes.length) s.audit.push(auditEntry({ entity: "settings", entityId: next.organizationId, action: "edit", label: SETTINGS_LABELS.audit.edit, changes, at: now }));
+        });
+      },
     })),
     {
       name: "mfg-mock-data",
-      version: 4,
+      version: 5,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -468,6 +544,8 @@ export const useData = create<DataState>()(
         workCenters: s.workCenters,
         operations: s.operations.map((o) => ({ ...o, attachments: stripBlobUrls(o.attachments) })),
         boms: s.boms.map((b) => ({ ...b, attachments: stripBlobUrls(b.attachments) })),
+        overheadRates: s.overheadRates,
+        settings: s.settings,
       }),
     },
   ),

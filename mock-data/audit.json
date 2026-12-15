@@ -22,6 +22,51 @@
     "role": "super_admin"
   },
   {
+    "id": "aud-seed-307",
+    "entity": "settings",
+    "entityId": "org-hq",
+    "action": "edit",
+    "label": "تعديل إعدادات التصنيع",
+    "at": "2026-03-20T08:30:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "details": "الإعداد الأولي: م-خام، م-تام، WIP 1145"
+  },
+  {
+    "id": "aud-seed-300",
+    "entity": "overheadRate",
+    "entityId": "oh-electricity",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-03-20T09:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-seed-301",
+    "entity": "overheadRate",
+    "entityId": "oh-admin",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-03-20T09:05:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-seed-305",
+    "entity": "overheadRate",
+    "entityId": "oh-steam",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-03-20T09:10:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
     "id": "aud-seed-200",
     "entity": "bom",
     "entityId": "bom-oconc-1",
@@ -86,6 +131,17 @@
     "userId": "u-eng",
     "userName": "م. كرار الجبوري",
     "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-306",
+    "entity": "overheadRate",
+    "entityId": "oh-steam",
+    "action": "deactivate",
+    "label": "إلغاء تنشيط نسبة التحميل",
+    "at": "2026-05-02T11:30:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
   },
   {
     "id": "aud-seed-208",
@@ -174,6 +230,28 @@
     "userId": "u-admin",
     "userName": "Super Admin",
     "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-302",
+    "entity": "overheadRate",
+    "entityId": "oh-pet-power",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-06-05T10:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
+  },
+  {
+    "id": "aud-seed-303",
+    "entity": "overheadRate",
+    "entityId": "oh-washing-water",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-06-05T10:15:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
   },
   {
     "id": "aud-seed-210",
@@ -491,5 +569,16 @@
     "userId": "u-eng",
     "userName": "م. كرار الجبوري",
     "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-304",
+    "entity": "overheadRate",
+    "entityId": "oh-gift-pack",
+    "action": "create",
+    "label": "إنشاء نسبة التحميل",
+    "at": "2026-12-14T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant"
   }
 ]
