@@ -1,0 +1,11 @@
+[
+  { "id": "aud-seed-001", "entity": "workCenter", "entityId": "wc-boiler", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-03-14T08:00:00", "userId": "u-admin", "userName": "Super Admin", "role": "super_admin" },
+  { "id": "aud-seed-002", "entity": "workCenter", "entityId": "wc-juicers", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T09:15:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
+  { "id": "aud-seed-003", "entity": "workCenter", "entityId": "wc-mixing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T09:40:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
+  { "id": "aud-seed-004", "entity": "workCenter", "entityId": "wc-filling", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T10:05:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
+  { "id": "aud-seed-005", "entity": "workCenter", "entityId": "wc-pet", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-10-11T08:30:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
+  { "id": "aud-seed-006", "entity": "workCenter", "entityId": "wc-washing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-10-11T09:00:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
+  { "id": "aud-seed-007", "entity": "workCenter", "entityId": "wc-boiler", "action": "deactivate", "label": "إلغاء تنشيط مركز العمل", "at": "2026-10-28T10:45:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer", "details": "استُبعد المرجل القديم من الأصول." },
+  { "id": "aud-seed-008", "entity": "workCenter", "entityId": "wc-packing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-11-03T11:20:00", "userId": "u-admin", "userName": "Super Admin", "role": "super_admin" },
+  { "id": "aud-seed-009", "entity": "workCenter", "entityId": "wc-pet", "action": "editRates", "label": "تعديل أسعار مركز العمل", "at": "2026-11-20T13:10:00", "userId": "u-acc", "userName": "زينب الربيعي", "role": "accountant", "changes": [{ "field": "تكلفة ساعة العامل", "from": 17, "to": 18 }] }
+]

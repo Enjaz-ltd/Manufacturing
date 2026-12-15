@@ -1,0 +1,72 @@
+[
+  {
+    "id": "wc-juicers", "code": "WC-JUICE", "name": "العصّارات", "organizationId": "org-hq", "type": "machine",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": "u-sup", "isActive": true,
+    "notes": "عصّارتان صناعيتان تعملان بالتوازي على البرتقال والتفاح.",
+    "costCenterId": "cc-juice", "defaultWorkers": 2, "setupMinutes": 30, "cleanupMinutes": 30,
+    "laborRatePerHour": 20, "machineRatePerHour": 60,
+    "equipment": [{ "assetId": "fa-juicer-1" }, { "assetId": "fa-juicer-2" }],
+    "allowedEmployees": [{ "employeeId": "emp-ahmed" }, { "employeeId": "emp-ali" }],
+    "createdAt": "2026-09-02T09:15:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-02T09:15:00"
+  },
+  {
+    "id": "wc-mixing", "code": "WC-MIX", "name": "خزانات الخلط", "organizationId": "org-hq", "type": "machine",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": "u-sup", "isActive": true,
+    "notes": "خلط المركّز بالسكر والماء ثم البسترة والتبريد.",
+    "costCenterId": "cc-mix", "defaultWorkers": 1, "setupMinutes": 30, "cleanupMinutes": 30,
+    "laborRatePerHour": 20, "machineRatePerHour": 40,
+    "equipment": [{ "assetId": "fa-mixtank" }],
+    "allowedEmployees": [],
+    "createdAt": "2026-09-02T09:40:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-02T09:40:00"
+  },
+  {
+    "id": "wc-filling", "code": "WC-FILL", "name": "خط التعبئة", "organizationId": "org-hq", "type": "line",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": "u-sup", "isActive": true,
+    "notes": "تعبئة العلب 250 مل وغلقها وتركيب الشفاطات.",
+    "costCenterId": "cc-fill", "defaultWorkers": 4, "setupMinutes": 30, "cleanupMinutes": 30,
+    "laborRatePerHour": 20, "machineRatePerHour": 80,
+    "equipment": [{ "assetId": "fa-filler" }, { "assetId": "fa-sealer" }],
+    "allowedEmployees": [{ "employeeId": "emp-ahmed" }, { "employeeId": "emp-ali" }, { "employeeId": "emp-saad" }, { "employeeId": "emp-huda" }],
+    "createdAt": "2026-09-02T10:05:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-02T10:05:00"
+  },
+  {
+    "id": "wc-pet", "code": "WC-PET", "name": "خط قناني PET", "organizationId": "org-hq", "type": "line",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": "u-sup", "isActive": true,
+    "notes": "نفخ القناني وتعبئة عصير التفاح 1 لتر.",
+    "costCenterId": "cc-bottle", "defaultWorkers": 3, "setupMinutes": 45, "cleanupMinutes": 30,
+    "laborRatePerHour": 18, "machineRatePerHour": 70,
+    "equipment": [{ "assetId": "fa-blower" }],
+    "allowedEmployees": [{ "employeeId": "emp-zahraa" }, { "employeeId": "emp-yasir" }, { "employeeId": "emp-saad" }],
+    "createdAt": "2026-10-11T08:30:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-11-20T13:10:00"
+  },
+  {
+    "id": "wc-washing", "code": "WC-WASH", "name": "محطة الفرز والغسيل", "organizationId": "org-hq", "type": "manual",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": null, "isActive": true,
+    "notes": "فرز الفاكهة يدوياً واستبعاد التالف قبل العصر.",
+    "costCenterId": "cc-juice", "defaultWorkers": 3, "setupMinutes": 15, "cleanupMinutes": 20,
+    "laborRatePerHour": 15, "machineRatePerHour": 0,
+    "equipment": [],
+    "allowedEmployees": [],
+    "createdAt": "2026-10-11T09:00:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-10-11T09:00:00"
+  },
+  {
+    "id": "wc-packing", "code": "WC-PACK", "name": "التغليف الحراري", "organizationId": "org-hq", "type": "manual",
+    "zoneId": "zone-abugharib", "responsibleUserId": null, "isActive": true,
+    "notes": "تجميع العلب في كراتين 24 وتغليفها بالنايلون الحراري.",
+    "costCenterId": "cc-fill", "defaultWorkers": 2, "setupMinutes": 10, "cleanupMinutes": 10,
+    "laborRatePerHour": 16, "machineRatePerHour": 12,
+    "equipment": [],
+    "allowedEmployees": [],
+    "createdAt": "2026-11-03T11:20:00", "createdBy": "Super Admin", "updatedAt": "2026-11-03T11:20:00"
+  },
+  {
+    "id": "wc-boiler", "code": "WC-BOIL-OLD", "name": "محطة البخار القديمة", "organizationId": "org-hq", "type": "machine",
+    "zoneId": "zone-zafaraniya", "responsibleUserId": null, "isActive": false,
+    "notes": "أوقفت بعد استبعاد المرجل القديم؛ البسترة الآن في خزانات الخلط.",
+    "costCenterId": "cc-maint", "defaultWorkers": 1, "setupMinutes": 60, "cleanupMinutes": 30,
+    "laborRatePerHour": 15, "machineRatePerHour": 35,
+    "equipment": [],
+    "allowedEmployees": [],
+    "createdAt": "2026-03-14T08:00:00", "createdBy": "Super Admin", "updatedAt": "2026-10-28T10:45:00"
+  }
+]
