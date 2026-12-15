@@ -4,18 +4,12 @@ import { ArchiveRestore, Ban, CheckCheck, ClipboardCheck, GitBranchPlus, Lock, L
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import type { DocAction } from "@/components/documents/document-layout";
+import { hasManualToIssue, hasMovements } from "@/lib/engine/orders";
 import { isOpen } from "@/lib/engine/reservation";
 import { labels } from "@/lib/i18n/labels";
 import type { ProductionOrder } from "@/lib/types/manufacturing";
 
 const A = labels.productionOrders.actions;
-
-/** Any execution movement on the order (issues, receipts, confirmations) — PO-14/PO-15. */
-export const hasMovements = (o: ProductionOrder) =>
-  o.receivedQty > 0 || o.components.some((l) => l.issuedQty > 0) || o.workOrders.some((w) => w.status === "done" || w.actual.runH > 0);
-
-/** PO-18: manual lines not fully issued */
-export const hasManualToIssue = (o: ProductionOrder) => o.components.some((l) => l.issueMethod === "manual" && l.issuedQty < l.plannedQty);
 
 export interface OrderActionHandlers {
   release?: () => void;

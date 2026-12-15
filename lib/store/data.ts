@@ -5,7 +5,10 @@ import { persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 import { apiGet } from "@/lib/api-client";
 import { diffChanges } from "@/lib/audit";
-import { CURRENT_YEAR, nowIso } from "@/lib/clock";
+import { CURRENT_YEAR, nowIso, TODAY } from "@/lib/clock";
+import { cancelOrder as engineCancel, type CancelResult, type OrderDraft } from "@/lib/engine/orders";
+import { createSubOrder as engineSubOrder, emptyOrder, releaseOrder as engineRelease, type ReleaseContext, type ReleaseMeta } from "@/lib/engine/release";
+import { reserveAgain as engineReserveAgain, unreserveOrder as engineUnreserve, type ReservationMove } from "@/lib/engine/reservation";
 import { cloneLines, nextVersion, type BomDraft } from "@/lib/engine/boms";
 import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
@@ -74,6 +77,16 @@ export interface DataState {
   setOverheadRateActive: (id: string, active: boolean) => void;
   deleteOverheadRate: (id: string) => void;
   saveSettings: (next: ManufacturingSettings) => void;
+
+  // Production orders
+  saveOrder: (draft: OrderDraft) => string;
+  deleteOrder: (id: string) => void;
+  /** Returns the ids of the sub-orders created */
+  releaseProductionOrder: (id: string, subQtys: Record<string, number>) => string[];
+  cancelProductionOrder: (id: string) => CancelResult;
+  unreserveProductionOrder: (id: string) => ReservationMove[];
+  reserveProductionOrder: (id: string) => void;
+  createShortageSubOrder: (orderId: string, lineId: string, qty: number) => string[];
 }
 
 let seq = 0;
@@ -89,6 +102,34 @@ const OP_LABELS = labels.operations;
 const BOM_LABELS = labels.boms;
 const OH_LABELS = labels.overheadRates;
 const SETTINGS_LABELS = labels.mfgSettings;
+const PO_LABELS = labels.productionOrders;
+const PO_DIFF_LABELS: Partial<Record<keyof ProductionOrder, string>> = {
+  productItemId: PO_LABELS.fields.product,
+  bomId: PO_LABELS.fields.bom,
+  qty: PO_LABELS.fields.qty,
+  uomId: PO_LABELS.fields.uom,
+  plannedStart: PO_LABELS.fields.plannedStart,
+  plannedEnd: PO_LABELS.fields.plannedEnd,
+  priority: PO_LABELS.fields.priority,
+  receiptWarehouseId: PO_LABELS.fields.receiptWarehouse,
+  source: PO_LABELS.fields.source,
+  salesOrderRef: PO_LABELS.fields.salesOrderRef,
+  notes: PO_LABELS.fields.notes,
+};
+
+/** The engine context from the store state (inside set: immer drafts are read as plain data). */
+function releaseContextOf(s: Pick<DataState, "boms" | "reference" | "workCenters" | "overheadRates" | "settings" | "balances">): ReleaseContext {
+  return {
+    boms: s.boms,
+    items: s.reference!.items,
+    uoms: s.reference!.uoms,
+    workCenters: s.workCenters,
+    rates: s.overheadRates,
+    settings: s.settings!,
+    balances: s.balances,
+    organizationId: s.reference!.organization.id,
+  };
+}
 
 /** Header fields diffed field by field; lines are summarised by bomLineChanges. */
 const BOM_DIFF_LABELS: Partial<Record<keyof Bom, string>> = Object.fromEntries(
@@ -541,6 +582,129 @@ export const useData = create<DataState>()(
           s.settings = { ...next, updatedAt: now, updatedBy: user.name };
           if (changes.length) s.audit.push(auditEntry({ entity: "settings", entityId: next.organizationId, action: "edit", label: SETTINGS_LABELS.audit.edit, changes, at: now }));
         });
+      },
+
+      // ---- Production orders --------------------------------------------
+      saveOrder: (draft) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const clean = { ...draft, salesOrderRef: draft.source === "sales_order" ? draft.salesOrderRef?.trim() || null : null, notes: draft.notes };
+        if (!draft.id) {
+          const id = uid("po");
+          set((s) => {
+            const r = nextDocNumber(s.counters, "productionOrder", CURRENT_YEAR);
+            s.counters = r.counters;
+            const base = emptyOrder(id, r.number, s.reference!.organization.id, { date: TODAY, at: now, by: user.name });
+            s.productionOrders.push({ ...base, ...clean, id });
+            s.audit.push(auditEntry({ entity: "productionOrder", entityId: id, action: "create", label: PO_LABELS.audit.create, at: now }));
+          });
+          return id;
+        }
+        const before = get().productionOrders.find((o) => o.id === draft.id);
+        if (!before || before.status !== "draft") return draft.id;
+        const after: ProductionOrder = { ...before, ...clean, id: before.id, updatedAt: now };
+        const changes = diffChanges(before, after, PO_DIFF_LABELS);
+        set((s) => {
+          const i = s.productionOrders.findIndex((o) => o.id === before.id);
+          s.productionOrders[i] = after;
+          if (changes.length) s.audit.push(auditEntry({ entity: "productionOrder", entityId: before.id, action: "edit", label: PO_LABELS.audit.edit, changes, at: now }));
+        });
+        return before.id;
+      },
+
+      deleteOrder: (id) => {
+        set((s) => {
+          const o = s.productionOrders.find((x) => x.id === id);
+          if (!o || o.status !== "draft") return;
+          s.productionOrders = s.productionOrders.filter((x) => x.id !== id);
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: id, action: "delete", label: PO_LABELS.audit.delete, details: o.number }));
+        });
+      },
+
+      releaseProductionOrder: (id, subQtys) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        let created: string[] = [];
+        set((s) => {
+          const ctx = releaseContextOf(s);
+          const meta: ReleaseMeta = {
+            date: TODAY,
+            at: now,
+            by: user.name,
+            newId: () => uid("po"),
+            nextNumber: () => {
+              const r = nextDocNumber(s.counters, "productionOrder", CURRENT_YEAR);
+              s.counters = r.counters;
+              return r.number;
+            },
+          };
+          created = engineRelease(s.productionOrders, id, ctx, meta, subQtys);
+          const numbers = created.map((c) => s.productionOrders.find((o) => o.id === c)!.number);
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: id, action: "release", label: PO_LABELS.audit.release, details: numbers.length ? PO_LABELS.subOrdersCreated(numbers.join("، ")) : undefined, at: now }));
+          for (const c of created) {
+            const parent = s.productionOrders.find((o) => o.id === s.productionOrders.find((x) => x.id === c)!.parentOrderId);
+            s.audit.push(auditEntry({ entity: "productionOrder", entityId: c, action: "release", label: PO_LABELS.audit.release, details: PO_LABELS.sub.parentNote(parent?.number ?? ""), at: now }));
+          }
+        });
+        return created;
+      },
+
+      cancelProductionOrder: (id) => {
+        const now = nowIso();
+        let result: CancelResult = { cancelled: [], detached: [] };
+        set((s) => {
+          result = engineCancel(s.productionOrders, s.balances, id, now);
+          const num = s.productionOrders.find((o) => o.id === id)!.number;
+          for (const c of result.cancelled)
+            s.audit.push(auditEntry({ entity: "productionOrder", entityId: c, action: "cancel", label: PO_LABELS.audit.cancel, details: c === id ? undefined : PO_LABELS.cancelledWithParent(num), at: now }));
+          for (const c of result.detached) s.audit.push(auditEntry({ entity: "productionOrder", entityId: c, action: "edit", label: PO_LABELS.detachedAudit(num), at: now }));
+        });
+        return result;
+      },
+
+      unreserveProductionOrder: (id) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        let moves: ReservationMove[] = [];
+        set((s) => {
+          moves = engineUnreserve(s.productionOrders, s.balances, id, { user: user.name, at: now });
+          const nums = [...new Set(moves.map((m) => s.productionOrders.find((o) => o.id === m.orderId)!.number))];
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: id, action: "unreserve", label: PO_LABELS.audit.unreserve, details: nums.length ? PO_LABELS.benefited(nums.join("، ")) : undefined, at: now }));
+        });
+        return moves;
+      },
+
+      reserveProductionOrder: (id) => {
+        set((s) => {
+          engineReserveAgain(s.productionOrders, s.balances, id);
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: id, action: "reserve", label: PO_LABELS.audit.reserve }));
+        });
+      },
+
+      createShortageSubOrder: (orderId, lineId, qty) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        let created: string[] = [];
+        set((s) => {
+          const ctx = releaseContextOf(s);
+          const meta: ReleaseMeta = {
+            date: TODAY,
+            at: now,
+            by: user.name,
+            newId: () => uid("po"),
+            nextNumber: () => {
+              const r = nextDocNumber(s.counters, "productionOrder", CURRENT_YEAR);
+              s.counters = r.counters;
+              return r.number;
+            },
+          };
+          created = engineSubOrder(s.productionOrders, orderId, lineId, qty, ctx, meta);
+          const parent = s.productionOrders.find((o) => o.id === orderId)!;
+          const child = s.productionOrders.find((o) => o.id === created[0])!;
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: orderId, action: "shortageSub", label: PO_LABELS.audit.shortageSub, details: child.number, at: now }));
+          for (const c of created) s.audit.push(auditEntry({ entity: "productionOrder", entityId: c, action: "release", label: PO_LABELS.audit.release, details: PO_LABELS.sub.parentNote(parent.number), at: now }));
+        });
+        return created;
       },
     })),
     {
