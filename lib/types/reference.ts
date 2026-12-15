@@ -51,6 +51,8 @@ export interface Item {
   itemGroupId: string;
   costMethod: CostMethod;
   standardCost?: number;
+  /** Current inventory cost per base unit (moving average / latest FIFO layer); null = no stock history */
+  currentCost: number | null;
   tracking: Tracking;
   /** Batches carry expiry dates → FEFO; otherwise FIFO */
   hasExpiry?: boolean;

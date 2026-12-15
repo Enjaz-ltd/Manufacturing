@@ -17,11 +17,13 @@ export default function AuditLog() {
   const audit = useData((s) => s.audit);
   const centers = useData((s) => s.workCenters);
   const operations = useData((s) => s.operations);
+  const boms = useData((s) => s.boms);
   const load = useData((s) => s.load);
 
   const recordOf = useMemo(() => {
     const wc = new Map(centers.map((w) => [w.id, w]));
     const op = new Map(operations.map((o) => [o.id, o]));
+    const bm = new Map(boms.map((b) => [b.id, b]));
     // Deleted records keep their "code — name" in the delete entry.
     const deleted = new Map(audit.filter((e) => e.action === "delete" && e.details).map((e) => [`${e.entity}:${e.entityId}`, e.details!]));
     return (e: AuditEntry): { label: string; href?: string } => {
@@ -33,10 +35,14 @@ export default function AuditLog() {
         const o = op.get(e.entityId);
         return o ? { label: `${o.code} — ${o.name}`, href: `/manufacturing/operations/${o.id}` } : { label: `${deleted.get(`operation:${e.entityId}`) ?? e.entityId} ${A.deletedRecord}` };
       }
+      if (e.entity === "bom") {
+        const b = bm.get(e.entityId);
+        return b ? { label: `${b.code} v${b.version} — ${b.name}`, href: `/manufacturing/boms/${b.id}` } : { label: `${deleted.get(`bom:${e.entityId}`) ?? e.entityId} ${A.deletedRecord}` };
+      }
       if (e.entity === "permission") return { label: e.entityId === "all" ? labels.common.all : labels.roles[e.entityId as RoleId] ?? e.entityId };
       return { label: e.entityId };
     };
-  }, [centers, operations, audit]);
+  }, [centers, operations, boms, audit]);
 
   const columns: Column<AuditEntry>[] = [
     { id: "at", header: A.at, fixed: true, value: (r) => r.at, cell: (r) => <span className="tabular-nums">{formatDateTime(r.at)}</span> },

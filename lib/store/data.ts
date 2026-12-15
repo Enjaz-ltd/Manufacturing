@@ -12,7 +12,7 @@ import { labels } from "@/lib/i18n/labels";
 import { nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
-import type { Operation, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, Operation, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
 
@@ -33,6 +33,7 @@ export interface DataState {
   audit: AuditEntry[];
   workCenters: WorkCenter[];
   operations: Operation[];
+  boms: Bom[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -79,6 +80,7 @@ export const useData = create<DataState>()(
       audit: [],
       workCenters: [],
       operations: [],
+      boms: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -86,16 +88,18 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
+            apiGet<Bom[]>("manufacturing/boms"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
             s.reference = reference;
             s.workCenters = workCenters;
             s.operations = operations;
+            s.boms = boms;
             s.audit = audit;
             s.counters = {};
             s.status = "ready";
@@ -112,6 +116,7 @@ export const useData = create<DataState>()(
           s.reference = null;
           s.workCenters = [];
           s.operations = [];
+          s.boms = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -249,7 +254,7 @@ export const useData = create<DataState>()(
     })),
     {
       name: "mfg-mock-data",
-      version: 3,
+      version: 4,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -259,6 +264,7 @@ export const useData = create<DataState>()(
         audit: s.audit,
         workCenters: s.workCenters,
         operations: s.operations.map((o) => ({ ...o, attachments: stripBlobUrls(o.attachments) })),
+        boms: s.boms.map((b) => ({ ...b, attachments: stripBlobUrls(b.attachments) })),
       }),
     },
   ),
