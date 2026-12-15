@@ -9,6 +9,8 @@ import { BomCycleError, convert, defaultActiveBom, explodeBom, round6, type BomC
 
 export interface CostContext extends BomContext {
   workCenters: WorkCenter[];
+  /** "current" mode: cost per base unit of an item in a warehouse (PO-11), null = fall back to the item */
+  unitCostOf?: (itemId: string, warehouseId: string | null) => number | null;
 }
 
 /**
@@ -110,7 +112,8 @@ export function estimateBomCost(
   let missingCosts = 0;
   const materials: MaterialCostLine[] = ex.lines.map((l) => {
     const item = items.get(l.itemId);
-    const { cost, source } = itemUnitCost(l.itemId, ctx, mode, stack);
+    const whCost = mode === "current" && ctx.unitCostOf ? ctx.unitCostOf(l.itemId, l.issueWarehouseId) : null;
+    const { cost, source } = whCost != null ? { cost: whCost, source: "current" as CostSource } : itemUnitCost(l.itemId, ctx, mode, stack);
     if (source === "none") missingCosts++;
     const perUom = cost * (convert(item, 1, l.uomId, item?.baseUomId ?? l.uomId) || 1);
     return { ...l, unitCost: round6(perUom), source, amount: money(l.qty * perUom) };

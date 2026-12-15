@@ -200,7 +200,7 @@
         "isFixedQty": false,
         "scrapPct": 0,
         "bomOperationSeq": 10,
-        "issueWarehouseId": "wh-cold",
+        "issueWarehouseId": "wh-raw",
         "issueMethod": "manual",
         "substitutionStrategy": "manual",
         "substitutes": []
@@ -316,7 +316,7 @@
         "isFixedQty": false,
         "scrapPct": 0,
         "bomOperationSeq": 10,
-        "issueWarehouseId": "wh-cold",
+        "issueWarehouseId": "wh-raw",
         "issueMethod": "manual",
         "substitutionStrategy": "manual",
         "substitutes": []
