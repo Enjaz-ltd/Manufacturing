@@ -4,6 +4,7 @@
  * Pure functions, no React.
  */
 import type { Bom, WorkCenter } from "@/lib/types/manufacturing";
+import type { OverheadWorkOrderBase } from "./overhead";
 import { BomCycleError, convert, defaultActiveBom, explodeBom, round6, type BomContext, type ExplodedLine } from "./explode";
 
 export interface CostContext extends BomContext {
@@ -180,4 +181,24 @@ export function tryUnitCost(bom: Bom, ctx: CostContext): number | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Per-work-order bases for overhead (OH-6): run + setup/cleanup of each center.
+ * Setup and cleanup are charged once per center, on its first operation.
+ */
+export function overheadBasesOf(cost: BomCost): OverheadWorkOrderBase[] {
+  const charged = new Set<string>();
+  return cost.operations.map((o) => {
+    const setup = charged.has(o.workCenterId) ? undefined : cost.setups.find((s) => s.workCenterId === o.workCenterId);
+    charged.add(o.workCenterId);
+    return {
+      seq: o.seq,
+      workCenterId: o.workCenterId,
+      laborCost: money(o.labor + (setup?.labor ?? 0)),
+      machineCost: money(o.machine + (setup?.machine ?? 0)),
+      laborHours: round6(o.runHours * o.workers + (setup ? setup.hours * setup.workers : 0)),
+      machineHours: round6(o.machineHours + (setup && setup.machine > 0 ? setup.hours : 0)),
+    };
+  });
 }
