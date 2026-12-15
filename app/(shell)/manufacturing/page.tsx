@@ -27,6 +27,7 @@ export default function ManufacturingHome() {
   const activeOperations = useData((s) => s.operations.filter((o) => o.isActive).length);
   const activeBoms = useData((s) => s.boms.filter((b) => b.status === "active").length);
   const activeRates = useData((s) => s.overheadRates.filter((r) => r.isActive).length);
+  const openOrders = useData((s) => s.productionOrders.filter((o) => o.status === "released" || o.status === "in_progress").length);
   const ready = useData((s) => s.status === "ready");
 
   return (
@@ -53,7 +54,7 @@ export default function ManufacturingHome() {
         <h2 className="text-sm font-semibold text-muted-foreground">{labels.mfgHome.execution}</h2>
         <ModuleScreensGrid
           screens={[
-            { href: "/manufacturing/production-orders", title: n.productionOrders, description: d.productionOrders, icon: Boxes, tone: "brand" },
+            { href: "/manufacturing/production-orders", title: n.productionOrders, description: d.productionOrders, icon: Boxes, tone: "brand", metric: ready ? openOrders : undefined },
             { href: "/manufacturing/work-orders", title: n.workOrders, description: d.workOrders, icon: Cog, tone: "warning" },
             { href: "/manufacturing/confirmations", title: n.confirmations, description: d.confirmations, icon: ClipboardCheck, tone: "success" },
             { href: "/manufacturing/closings", title: n.closings, description: d.closings, icon: Lock, tone: "violet" },

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Clock, Cog, Percent, Wallet } from "lucide-react";
+import { Clock, Cog, Factory, Percent, Wallet } from "lucide-react";
 import { useMemo, useState } from "react";
 import { KPICard, KPIGrid } from "@/components/common/kpi-card";
 import { Section } from "@/components/documents/document-layout";
@@ -9,6 +9,8 @@ import { ListPage } from "@/components/data-table/list-page";
 import type { Column, ListFilter, StatusTab } from "@/components/data-table/types";
 import { OverheadSimulator, RateValue, ScopeLabel, useScopeRefName } from "@/components/manufacturing/overhead-parts";
 import { ActiveBadge } from "@/components/manufacturing/work-center-badges";
+import { TODAY } from "@/lib/clock";
+import { formatAmount } from "@/lib/format";
 import { labels } from "@/lib/i18n/labels";
 import { useData } from "@/lib/store/data";
 import { useLookups } from "@/lib/store/lookups";
@@ -20,6 +22,7 @@ const F = L.fields;
 export default function OverheadRatesList() {
   const status = useData((s) => s.status);
   const rates = useData((s) => s.overheadRates);
+  const orders = useData((s) => s.productionOrders);
   const load = useData((s) => s.load);
   const lk = useLookups();
   const refName = useScopeRefName();
@@ -72,6 +75,8 @@ export default function OverheadRatesList() {
   const ready = status === "ready";
   const active = rates.filter((r) => r.isActive);
   const count = (b: string[]) => active.filter((r) => b.includes(r.basis)).length;
+  // Overhead is fixed in the planned cost at release (PO-5); the actual one comes with closings.
+  const plannedMonth = orders.filter((o) => o.status !== "cancelled" && o.releasedAt?.startsWith(TODAY.slice(0, 7))).reduce((sum, o) => sum + (o.plannedCost?.totals.overhead ?? 0), 0);
 
   return (
     <div className="space-y-4 pb-4">
@@ -92,11 +97,12 @@ export default function OverheadRatesList() {
         defaultSort={{ id: "code", dir: "asc" }}
         rowClassName={(r) => (r.isActive ? undefined : "text-muted-foreground")}
         kpis={
-          <KPIGrid className="xl:grid-cols-4">
+          <KPIGrid>
             <KPICard label={L.kpi.active} value={ready ? active.length : "—"} hint={ready ? `${labels.common.of} ${rates.length}` : undefined} icon={Percent} tone="success" />
             <KPICard label={L.kpi.byBasis(L.bases.machine_hours)} value={ready ? count(["machine_hours"]) : "—"} icon={Cog} tone="violet" />
             <KPICard label={L.kpi.byBasis(`${L.bases.labor_hours} / ${L.bases.labor_cost}`)} value={ready ? count(["labor_hours", "labor_cost"]) : "—"} icon={Clock} tone="info" />
             <KPICard label={L.kpi.byBasis(`${L.bases.material_cost} / ${L.bases.produced_qty} / ${L.bases.per_document}`)} value={ready ? count(["material_cost", "produced_qty", "per_document", "machine_cost"]) : "—"} icon={Wallet} tone="neutral" />
+            <KPICard label={L.kpi.plannedMonth} value={ready ? formatAmount(plannedMonth) : "—"} hint={ready ? L.kpi.plannedMonthHint : undefined} icon={Factory} tone="brand" />
           </KPIGrid>
         }
       />

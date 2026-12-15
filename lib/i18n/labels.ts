@@ -537,7 +537,7 @@ export const labels = {
       levels: { product: "منتج", item_category: "فئة صنف", work_center: "مركز عمل", all: "الكل" } as Record<string, string>,
       skipped: "تجاوزتها",
     },
-    kpi: { active: "قواعد نشطة", byBasis: (b: string) => `على ${b}`, plannedMonth: "التحميل المخطط هذا الشهر", actualMonth: "التحميل الفعلي هذا الشهر" },
+    kpi: { active: "قواعد نشطة", byBasis: (b: string) => `على ${b}`, plannedMonth: "التحميل المخطط هذا الشهر", plannedMonthHint: "أوامر أُطلقت هذا الشهر (غير الملغاة)", actualMonth: "التحميل الفعلي هذا الشهر" },
     filters: { basis: "الأساس", scope: "النطاق" },
     audit: { create: "إنشاء نسبة التحميل", edit: "تعديل نسبة التحميل", activate: "تنشيط نسبة التحميل", deactivate: "إلغاء تنشيط نسبة التحميل", delete: "حذف نسبة التحميل" },
   },

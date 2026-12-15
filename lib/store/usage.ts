@@ -5,7 +5,7 @@
  */
 import type { WorkCenterUsage } from "@/lib/engine/work-centers";
 import { labels } from "@/lib/i18n/labels";
-import type { Bom } from "@/lib/types/manufacturing";
+import type { Bom, ProductionOrder } from "@/lib/types/manufacturing";
 import type { DataState } from "./data";
 
 export type Usage = WorkCenterUsage;
@@ -18,6 +18,13 @@ const bomUsage = (b: Bom): Usage => ({
   href: `/manufacturing/boms/${b.id}`,
 });
 
+const orderUsage = (o: ProductionOrder): Usage => ({
+  kind: `${labels.productionOrders.single} (${labels.productionOrders.statuses[o.status]})`,
+  id: o.id,
+  label: o.number,
+  href: `/manufacturing/production-orders/${o.id}`,
+});
+
 const workCenterSources: UsageSource[] = [
   // Operation templates that propose this center as their default.
   (s, id) =>
@@ -26,18 +33,27 @@ const workCenterSources: UsageSource[] = [
       .map((o) => ({ kind: labels.operations.single, id: o.id, label: `${o.code} — ${o.name}`, href: `/manufacturing/operations/${o.id}` })),
   // BOM operations routed to this center.
   (s, id) => s.boms.filter((b) => b.operations.some((o) => o.workCenterId === id)).map(bomUsage),
+  // Work orders of production orders (copied at release).
+  (s, id) => s.productionOrders.filter((o) => o.workOrders.some((w) => w.workCenterId === id)).map(orderUsage),
 ];
 
 const operationSources: UsageSource[] = [
   // BOM operations copied from this template.
   (s, id) => s.boms.filter((b) => b.operations.some((o) => o.operationId === id)).map(bomUsage),
+  (s, id) => s.productionOrders.filter((o) => o.workOrders.some((w) => w.operationId === id)).map(orderUsage),
 ];
 
-/** Documents whose fixed overhead lines used a rate (production orders, closings — registered later). */
-const overheadRateSources: UsageSource[] = [];
+/** Documents whose fixed overhead lines used a rate (production orders; closings are registered later). */
+const overheadRateSources: UsageSource[] = [
+  // Overhead lines fixed in the planned cost at release.
+  (s, id) => s.productionOrders.filter((o) => o.plannedCost?.overheadLines.some((l) => l.rateId === id)).map(orderUsage),
+];
 
-/** Documents that pin a BOM (production orders — registered by module 5). */
-const bomSources: UsageSource[] = [];
+/** Documents that pin a BOM. */
+const bomSources: UsageSource[] = [
+  // Every production order pins its BOM, drafts included.
+  (s, id) => s.productionOrders.filter((o) => o.bomId === id).map(orderUsage),
+];
 
 export function workCenterUsages(state: DataState, id: string): Usage[] {
   return workCenterSources.flatMap((src) => src(state, id));
