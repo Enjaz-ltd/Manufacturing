@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Client-side mock: every screen reads URL params and a browser store.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {
