@@ -172,3 +172,38 @@ describe("releaseReservations (RS-5)", () => {
     expect(line(orders[1], "itm-oconc").reservedQty).toBe(50);
   });
 });
+
+describe("cancel (PO-14, PO-15) and shortage sub-order (PO-16)", () => {
+  it("cancels the order and its sub-orders not started, frees reservations and expected receipts", async () => {
+    const { cancelOrder, cancelBlocker } = await import("./orders");
+    const [childId] = releaseOrder(orders, "po-oj", ctx, meta);
+    expect(cancelBlocker(orders[0])).toBeNull();
+    const r = cancelOrder(orders, ctx.balances, "po-oj", "2026-12-15T10:00:00");
+    expect(r).toEqual({ cancelled: ["po-oj", childId], detached: [] });
+    expect(orders.every((o) => o.status === "cancelled")).toBe(true);
+    expect(orders.flatMap((o) => o.components).every((l) => l.reservedQty === 0)).toBe(true);
+    expect(expectedQty(orders, ctx.items, "itm-oj250", "wh-fg")).toBe(0);
+    expect(availableQty(ctx.balances, orders, "itm-oconc", W)).toBe(50);
+  });
+
+  it("a started sub-order is kept and detached; an order with movements cannot be cancelled", async () => {
+    const { cancelOrder, cancelBlocker, ORDER_MSG } = await import("./orders");
+    const [childId] = releaseOrder(orders, "po-oj", ctx, meta);
+    const child = orders.find((o) => o.id === childId)!;
+    child.components[0].issuedQty = 250;
+    child.status = "in_progress";
+    expect(cancelBlocker(child)).toBe(ORDER_MSG.hasMovements);
+    expect(cancelOrder(orders, ctx.balances, "po-oj", "t")).toEqual({ cancelled: ["po-oj"], detached: [childId] });
+    expect([child.status, child.parentOrderId]).toEqual(["in_progress", null]);
+  });
+
+  it("shortage after release: suggests remaining − reserved − open sub-orders, creates a released sub-order", async () => {
+    const { createSubOrder } = await import("./release");
+    releaseOrder(orders, "po-oj", ctx, meta, { "po-oj-c1": 0 });
+    const l = line(orders[0], "itm-oconc");
+    expect(lineShortage(orders[0], l, orders, ctx.items)).toBe(150);
+    const [id] = createSubOrder(orders, "po-oj", l.id, 150, ctx, meta);
+    expect(orders.find((o) => o.id === id)).toMatchObject({ status: "released", qty: 150, parentComponentLineId: l.id, receiptWarehouseId: W });
+    expect(lineShortage(orders[0], l, orders, ctx.items)).toBe(0);
+  });
+});

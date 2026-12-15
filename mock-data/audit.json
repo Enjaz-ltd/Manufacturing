@@ -1052,6 +1052,17 @@
     "role": "production_planner"
   },
   {
+    "id": "aud-po-052",
+    "entity": "productionOrder",
+    "entityId": "po-n13b",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-12T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
     "id": "aud-po-047",
     "entity": "productionOrder",
     "entityId": "po-n12",
@@ -1066,6 +1077,17 @@
     "id": "aud-po-050",
     "entity": "productionOrder",
     "entityId": "po-n13",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-12T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-053",
+    "entity": "productionOrder",
+    "entityId": "po-n13b",
     "action": "release",
     "label": "إطلاق أمر الإنتاج",
     "at": "2026-12-12T09:00:00",
@@ -1103,7 +1125,7 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-po-052",
+    "id": "aud-po-054",
     "entity": "productionOrder",
     "entityId": "po-n14",
     "action": "create",
@@ -1114,7 +1136,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-053",
+    "id": "aud-po-055",
     "entity": "productionOrder",
     "entityId": "po-n14",
     "action": "release",
@@ -1123,24 +1145,24 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أوامر فرعية: MO-2026-000016"
+    "details": "أوامر فرعية: MO-2026-000017"
   },
   {
-    "id": "aud-po-054",
+    "id": "aud-po-056",
     "entity": "productionOrder",
-    "entityId": "po-n14-sub15",
+    "entityId": "po-n14-sub16",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-13T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أمر فرعي من MO-2026-000015"
+    "details": "أمر فرعي من MO-2026-000016"
   },
   {
-    "id": "aud-po-055",
+    "id": "aud-po-057",
     "entity": "productionOrder",
-    "entityId": "po-n14-sub15",
+    "entityId": "po-n14-sub16",
     "action": "release",
     "label": "إطلاق أمر الإنتاج",
     "at": "2026-12-13T09:00:00",
@@ -1172,20 +1194,9 @@
     "details": "حُرِّر المحجوز للأوامر العاجلة"
   },
   {
-    "id": "aud-po-056",
-    "entity": "productionOrder",
-    "entityId": "po-n15",
-    "action": "create",
-    "label": "إنشاء أمر الإنتاج",
-    "at": "2026-12-14T08:30:00",
-    "userId": "u-plan",
-    "userName": "مصطفى العبيدي",
-    "role": "production_planner"
-  },
-  {
     "id": "aud-po-058",
     "entity": "productionOrder",
-    "entityId": "po-n16",
+    "entityId": "po-n15",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-14T08:30:00",
@@ -1196,6 +1207,17 @@
   {
     "id": "aud-po-060",
     "entity": "productionOrder",
+    "entityId": "po-n16",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-14T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-062",
+    "entity": "productionOrder",
     "entityId": "po-demo",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
@@ -1205,7 +1227,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-057",
+    "id": "aud-po-059",
     "entity": "productionOrder",
     "entityId": "po-n15",
     "action": "release",
@@ -1216,7 +1238,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-059",
+    "id": "aud-po-061",
     "entity": "productionOrder",
     "entityId": "po-n16",
     "action": "release",
@@ -1249,31 +1271,9 @@
     "role": "accountant"
   },
   {
-    "id": "aud-po-061",
+    "id": "aud-po-063",
     "entity": "productionOrder",
     "entityId": "po-n18",
-    "action": "create",
-    "label": "إنشاء أمر الإنتاج",
-    "at": "2026-12-15T08:30:00",
-    "userId": "u-plan",
-    "userName": "مصطفى العبيدي",
-    "role": "production_planner"
-  },
-  {
-    "id": "aud-po-065",
-    "entity": "productionOrder",
-    "entityId": "po-n19",
-    "action": "create",
-    "label": "إنشاء أمر الإنتاج",
-    "at": "2026-12-15T08:30:00",
-    "userId": "u-plan",
-    "userName": "مصطفى العبيدي",
-    "role": "production_planner"
-  },
-  {
-    "id": "aud-po-066",
-    "entity": "productionOrder",
-    "entityId": "po-n20",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-15T08:30:00",
@@ -1284,6 +1284,28 @@
   {
     "id": "aud-po-067",
     "entity": "productionOrder",
+    "entityId": "po-n19",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-068",
+    "entity": "productionOrder",
+    "entityId": "po-n20",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-15T08:30:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-po-069",
+    "entity": "productionOrder",
     "entityId": "po-n21",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
@@ -1293,7 +1315,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-062",
+    "id": "aud-po-064",
     "entity": "productionOrder",
     "entityId": "po-n18",
     "action": "release",
@@ -1302,24 +1324,24 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أوامر فرعية: MO-2026-000021"
+    "details": "أوامر فرعية: MO-2026-000022"
   },
   {
-    "id": "aud-po-063",
+    "id": "aud-po-065",
     "entity": "productionOrder",
-    "entityId": "po-n18-sub20",
+    "entityId": "po-n18-sub21",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-15T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أمر فرعي من MO-2026-000020"
+    "details": "أمر فرعي من MO-2026-000021"
   },
   {
-    "id": "aud-po-064",
+    "id": "aud-po-066",
     "entity": "productionOrder",
-    "entityId": "po-n18-sub20",
+    "entityId": "po-n18-sub21",
     "action": "release",
     "label": "إطلاق أمر الإنتاج",
     "at": "2026-12-15T09:00:00",

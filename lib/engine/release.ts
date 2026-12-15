@@ -51,7 +51,7 @@ export function qtyInBomUom(order: Pick<ProductionOrder, "qty" | "uomId">, bom: 
   return round6(convert(product, order.qty, order.uomId, bom.uomId));
 }
 
-export interface Snapshot extends Pick<ProductionOrder, "rules" | "components" | "workOrders" | "byProducts" | "plannedCost" | "plannedProductionQty"> {}
+export type Snapshot = Pick<ProductionOrder, "rules" | "components" | "workOrders" | "byProducts" | "plannedCost" | "plannedProductionQty">;
 
 /** Everything fixed at release, without reservation. */
 export function buildSnapshot(order: ProductionOrder, bom: Bom, ctx: ReleaseContext): Snapshot {
@@ -179,33 +179,42 @@ export function releaseOrder(orders: ProductionOrder[], orderId: string, ctx: Re
 
   // PO-6: sub-orders, released straight away (recursive).
   const created: string[] = [];
-  for (const s of semis) {
-    const q = chosen[s.lineId];
-    if (!q) continue;
-    const line = order.components.find((l) => l.id === s.lineId)!;
-    const childBom = ctx.boms.find((b) => b.id === s.bomId)!;
-    const id = meta.newId();
-    const start = meta.date < order.plannedStart ? meta.date : order.plannedStart;
-    const child: ProductionOrder = {
-      ...emptyOrder(id, meta.nextNumber(), order.organizationId, meta),
-      date: meta.date,
-      productItemId: line.itemId,
-      bomId: childBom.id,
-      qty: q,
-      uomId: line.uomId,
-      plannedStart: start,
-      plannedEnd: order.plannedStart,
-      priority: order.priority,
-      receiptWarehouseId: line.issueWarehouseId,
-      source: "parent_order",
-      parentOrderId: order.id,
-      parentComponentLineId: line.id,
-      notes: "",
-    };
-    orders.push(child);
-    created.push(id, ...releaseOrder(orders, id, ctx, meta));
-  }
+  for (const s of semis) if (chosen[s.lineId]) created.push(...createSubOrder(orders, order.id, s.lineId, chosen[s.lineId], ctx, meta));
   return created;
+}
+
+/**
+ * PO-6 / PO-16: a released sub-order for a semi-finished line of `parentId` (receipt = the line's issue
+ * warehouse, end ≤ the parent's start, the parent's priority), released recursively.
+ * Returns the ids of the sub-order and of its own sub-orders.
+ */
+export function createSubOrder(orders: ProductionOrder[], parentId: string, lineId: string, qty: number, ctx: ReleaseContext, meta: ReleaseMeta): string[] {
+  const order = orders.find((o) => o.id === parentId)!;
+  const line = order.components.find((l) => l.id === lineId)!;
+  const childBom = defaultActiveBom(ctx.boms, line.itemId);
+  if (!childBom || childBom.type !== "manufacture") throw new Error(RELEASE_MSG.bomInactive);
+  const precision = ctx.uoms.find((u) => u.id === line.uomId)?.roundingPrecision ?? 0;
+  const id = meta.newId();
+  // End ≤ the parent's start, but never before the release date (a parent whose start has passed).
+  const start = meta.date;
+  const end = order.plannedStart < meta.date ? meta.date : order.plannedStart;
+  const child: ProductionOrder = {
+    ...emptyOrder(id, meta.nextNumber(), order.organizationId, meta),
+    date: meta.date,
+    productItemId: line.itemId,
+    bomId: childBom.id,
+    qty: roundUp(qty, precision),
+    uomId: line.uomId,
+    plannedStart: start,
+    plannedEnd: end,
+    priority: order.priority,
+    receiptWarehouseId: line.issueWarehouseId,
+    source: "parent_order",
+    parentOrderId: order.id,
+    parentComponentLineId: line.id,
+  };
+  orders.push(child);
+  return [id, ...releaseOrder(orders, id, ctx, meta)];
 }
 
 export function emptyOrder(id: string, number: string, organizationId: string, meta: Pick<ReleaseMeta, "date" | "at" | "by">): ProductionOrder {

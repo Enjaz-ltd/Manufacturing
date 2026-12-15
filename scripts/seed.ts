@@ -171,7 +171,7 @@ function execute(o: ProductionOrder, when: string, doneAll: boolean) {
   log(o.id, "start", at(when, "10:00"), "mstore");
 }
 
-function receive(o: ProductionOrder, qty: number, when: string) {
+function receive(o: ProductionOrder, qty: number) {
   o.receivedQty = qty;
   const b = balances.find((x) => x.itemId === o.productItemId && x.warehouseId === o.receiptWarehouseId);
   if (b) b.onHand = round6(b.onHand + qty);
@@ -220,7 +220,7 @@ function run(s: Step) {
   if (s.to === "released") return o;
   if (s.to === "in_progress") {
     execute(o, s.start, false);
-    if (s.received) receive(o, Math.round(o.qty * s.received), s.start);
+    if (s.received) receive(o, Math.round(o.qty * s.received));
     return o;
   }
   finish(o, s.date, s.to, s.scrap);
@@ -239,7 +239,7 @@ function finish(o: ProductionOrder, from: string, to: "produced" | "closed", scr
   const last = o.workOrders[o.workOrders.length - 1];
   if (last) last.actual = { ...last.actual, good: o.qty - scrap, scrap };
   o.scrapQty = scrap;
-  receive(o, o.qty - scrap, o.plannedEnd);
+  receive(o, o.qty - scrap);
   releaseReservations(orders, balances, o.id);
   o.status = "produced";
   o.producedAt = at(o.plannedEnd, "16:00");
@@ -273,6 +273,7 @@ const steps: Step[] = [
   { key: "n11", bom: OJ2, qty: 1200, date: "2026-12-11", start: "2026-12-12", end: "2026-12-15", sub: { "itm-oconc": 0 }, to: "in_progress", notes: "قائمة بديلة بلا سكر لطلبية المستشفى" },
   { key: "n12", bom: MJ, qty: 2000, date: "2026-12-12", start: "2026-12-13", end: "2026-12-16", priority: "urgent", salesOrderRef: "SO-2026-000318", to: "in_progress" },
   { key: "n13", bom: AJ, qty: 600, date: "2026-12-12", start: "2026-12-20", end: "2026-12-21", to: "released", unreserve: "2026-12-13" },
+  { key: "n13b", bom: MJ, qty: 600, date: "2026-12-12", start: "2026-12-22", end: "2026-12-23", to: "released", notes: "مخزون أمان لموسم الأعياد" },
   { key: "n14", bom: OJ, qty: 3000, date: "2026-12-13", start: "2026-12-18", end: "2026-12-20", to: "released", salesOrderRef: "SO-2026-000322" },
   { key: "n15", bom: MJ, qty: 1500, date: "2026-12-14", start: "2026-12-15", end: "2026-12-16", priority: "urgent", to: "released", notes: "بانتظار وصول لب المانجو من المورد" },
   { key: "n16", bom: OC, receipt: RAW, qty: 400, date: "2026-12-14", start: "2026-12-22", end: "2026-12-22", to: "released" },
@@ -294,7 +295,8 @@ for (const b of balances) {
   else b.onHand = Math.max(round6(b.onHand), held);
   b.avgCost = costOf(b.itemId) || b.avgCost;
 }
-// Mango pulp: only 60 kg left, held by the urgent n15, which waits for the supplier for the rest.
+// Mango pulp: the older n13b holds its share and only 60 kg are left for the urgent n15, which waits
+// for the supplier (or for n13b to be unreserved).
 const n15 = orders.find((o) => o.id === "po-n15")!;
 n15.components.find((l) => l.itemId === "itm-mango-pulp")!.reservedQty = 60;
 balances.find((b) => b.itemId === "itm-mango-pulp")!.onHand = committed(orders, "itm-mango-pulp", COLD);
