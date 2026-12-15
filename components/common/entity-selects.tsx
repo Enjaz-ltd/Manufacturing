@@ -6,7 +6,8 @@
  * production order) are added with their modules.
  */
 import { useMemo } from "react";
-import { useReference } from "@/lib/store/data";
+import { labels } from "@/lib/i18n/labels";
+import { useData, useReference } from "@/lib/store/data";
 import type { Item, ItemCategory } from "@/lib/types/reference";
 import { SearchableSelect, type SelectOption } from "./searchable-select";
 
@@ -160,5 +161,25 @@ export function UomSelect({ itemId, ...p }: PickerProps & { itemId?: string | nu
       return { value: u.id, label: u.name, description: f && f !== 1 ? `= ${f} ${ref.uoms.find((x) => x.id === item!.baseUomId)?.name}` : undefined };
     });
   }, [ref, itemId]);
+  return <SearchableSelect {...p} options={options} />;
+}
+
+/**
+ * Work center picker (WC-11): inactive centers are listed but cannot be picked
+ * for new records; a record that already holds one keeps showing it.
+ */
+export function WorkCenterSelect(p: PickerProps) {
+  const centers = useData((s) => s.workCenters);
+  const options = useMemo<SelectOption[]>(
+    () =>
+      centers.map((w) => ({
+        value: w.id,
+        label: w.name + (w.isActive ? "" : INACTIVE),
+        description: `${w.code} · ${labels.workCenters.types[w.type]}`,
+        keywords: [w.code],
+        disabled: !w.isActive && w.id !== p.value,
+      })),
+    [centers, p.value],
+  );
   return <SearchableSelect {...p} options={options} />;
 }

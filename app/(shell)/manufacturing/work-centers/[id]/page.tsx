@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { CircleDollarSign, ClipboardList, Cog, History, Info, Network, Pencil, Users } from "lucide-react";
-import { useMemo } from "react";
+import { CircleDollarSign, ClipboardList, Cog, History, Info, Network, Pencil, Power, PowerOff, Trash2, Users } from "lucide-react";
+import { useMemo, useState } from "react";
+import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/common/modal";
 import { FieldGrid, ReadField } from "@/components/common/form-field";
 import { SimpleTable, TabCount } from "@/components/common/simple-table";
 import { EmptyState, LoadingSkeleton } from "@/components/common/states";
@@ -12,6 +14,7 @@ import { DocumentLayout } from "@/components/documents/document-layout";
 import { RecordNotFound } from "@/components/manufacturing/not-found-state";
 import { ActiveBadge, WorkCenterTypeLabel } from "@/components/manufacturing/work-center-badges";
 import { auditFor } from "@/lib/audit";
+import { canDeleteWorkCenter } from "@/lib/engine/work-centers";
 import { formatAmount, formatDateTime, formatInt } from "@/lib/format";
 import { labels } from "@/lib/i18n/labels";
 import { useData } from "@/lib/store/data";
@@ -36,12 +39,16 @@ export default function WorkCenterDetail() {
   const canEditRates = useCan("Manufacturing.WorkCenters.EditRates");
   const canOpenEdit = canEdit || canEditRates;
   const entries = useMemo(() => auditFor(audit, "workCenter", id), [audit, id]);
+  const setActive = useData((s) => s.setWorkCenterActive);
+  const remove = useData((s) => s.deleteWorkCenter);
+  const [confirm, setConfirm] = useState<null | "delete" | "deactivate">(null);
 
   if (status !== "ready") return <div className="p-4"><LoadingSkeleton variant="document" /></div>;
   if (!wc) return <RecordNotFound backHref="/manufacturing/work-centers" backLabel={labels.common.backToList} />;
 
   const zone = wc.zoneId ? lk.zones.get(wc.zoneId) : undefined;
   const cc = lk.costCenters.get(wc.costCenterId);
+  const del = canDeleteWorkCenter(usages);
 
   return (
     <DocumentLayout
@@ -61,6 +68,30 @@ export default function WorkCenterDetail() {
         perm: canOpenEdit ? undefined : "Manufacturing.WorkCenters.Edit",
         onClick: () => router.push(`/manufacturing/work-centers/${wc.id}/edit`),
       }}
+      actions={[
+        wc.isActive
+          ? { key: "deactivate", label: L.deactivate, icon: PowerOff, perm: "Manufacturing.WorkCenters.Activate", onClick: () => setConfirm("deactivate") }
+          : {
+              key: "activate",
+              label: L.activate,
+              icon: Power,
+              perm: "Manufacturing.WorkCenters.Activate",
+              onClick: () => {
+                setActive(wc.id, true);
+                toast.success(L.activated);
+              },
+            },
+        {
+          key: "delete",
+          label: labels.common.delete,
+          icon: Trash2,
+          perm: "Manufacturing.WorkCenters.Delete",
+          destructive: true,
+          separatorBefore: true,
+          disabledReason: del.ok ? null : del.reason,
+          onClick: () => setConfirm("delete"),
+        },
+      ]}
       banner={
         !wc.isActive ? (
           <div className="rounded-xl border border-warning/30 bg-warning-soft px-4 py-2.5 text-sm text-warning">{L.inactiveBanner}</div>
@@ -183,7 +214,32 @@ export default function WorkCenterDetail() {
           ),
         },
       ]}
-    />
+    >
+      <ConfirmDialog
+        open={confirm === "deactivate"}
+        onOpenChange={(o) => !o && setConfirm(null)}
+        title={`${L.deactivate}: ${wc.name}؟`}
+        description={L.inactiveBanner}
+        confirmLabel={L.deactivate}
+        onConfirm={() => {
+          setActive(wc.id, false);
+          toast.success(L.deactivated);
+        }}
+      />
+      <ConfirmDialog
+        open={confirm === "delete"}
+        onOpenChange={(o) => !o && setConfirm(null)}
+        title={L.deleteTitle}
+        description={L.deleteBody}
+        confirmLabel={labels.common.delete}
+        destructive
+        onConfirm={() => {
+          remove(wc.id);
+          toast.success(L.deleted);
+          router.push("/manufacturing/work-centers");
+        }}
+      />
+    </DocumentLayout>
   );
 }
 
