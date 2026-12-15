@@ -183,3 +183,20 @@ export function WorkCenterSelect(p: PickerProps) {
   );
   return <SearchableSelect {...p} options={options} />;
 }
+
+/** Operation template picker (OP-8): inactive templates cannot be added to new BOMs. */
+export function OperationSelect(p: PickerProps) {
+  const operations = useData((s) => s.operations);
+  const options = useMemo<SelectOption[]>(
+    () =>
+      operations.map((o) => ({
+        value: o.id,
+        label: o.name + (o.isActive ? "" : INACTIVE),
+        description: o.code,
+        keywords: [o.code],
+        disabled: !o.isActive && o.id !== p.value,
+      })),
+    [operations, p.value],
+  );
+  return <SearchableSelect {...p} options={options} />;
+}

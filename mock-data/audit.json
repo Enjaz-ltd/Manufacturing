@@ -1,11 +1,243 @@
 [
-  { "id": "aud-seed-001", "entity": "workCenter", "entityId": "wc-boiler", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-03-14T08:00:00", "userId": "u-admin", "userName": "Super Admin", "role": "super_admin" },
-  { "id": "aud-seed-002", "entity": "workCenter", "entityId": "wc-juicers", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T09:15:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
-  { "id": "aud-seed-003", "entity": "workCenter", "entityId": "wc-mixing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T09:40:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
-  { "id": "aud-seed-004", "entity": "workCenter", "entityId": "wc-filling", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-09-02T10:05:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
-  { "id": "aud-seed-005", "entity": "workCenter", "entityId": "wc-pet", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-10-11T08:30:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
-  { "id": "aud-seed-006", "entity": "workCenter", "entityId": "wc-washing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-10-11T09:00:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer" },
-  { "id": "aud-seed-007", "entity": "workCenter", "entityId": "wc-boiler", "action": "deactivate", "label": "إلغاء تنشيط مركز العمل", "at": "2026-10-28T10:45:00", "userId": "u-eng", "userName": "م. كرار الجبوري", "role": "production_engineer", "details": "استُبعد المرجل القديم من الأصول." },
-  { "id": "aud-seed-008", "entity": "workCenter", "entityId": "wc-packing", "action": "create", "label": "إنشاء مركز العمل", "at": "2026-11-03T11:20:00", "userId": "u-admin", "userName": "Super Admin", "role": "super_admin" },
-  { "id": "aud-seed-009", "entity": "workCenter", "entityId": "wc-pet", "action": "editRates", "label": "تعديل أسعار مركز العمل", "at": "2026-11-20T13:10:00", "userId": "u-acc", "userName": "زينب الربيعي", "role": "accountant", "changes": [{ "field": "تكلفة ساعة العامل", "from": 17, "to": 18 }] }
+  {
+    "id": "aud-seed-001",
+    "entity": "workCenter",
+    "entityId": "wc-boiler",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-03-14T08:00:00",
+    "userId": "u-admin",
+    "userName": "Super Admin",
+    "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-108",
+    "entity": "operation",
+    "entityId": "op-steam",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-03-15T09:00:00",
+    "userId": "u-admin",
+    "userName": "Super Admin",
+    "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-002",
+    "entity": "workCenter",
+    "entityId": "wc-juicers",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-09-02T09:15:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-003",
+    "entity": "workCenter",
+    "entityId": "wc-mixing",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-09-02T09:40:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-004",
+    "entity": "workCenter",
+    "entityId": "wc-filling",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-09-02T10:05:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-100",
+    "entity": "operation",
+    "entityId": "op-juicing",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-09-03T08:00:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-101",
+    "entity": "operation",
+    "entityId": "op-mixing",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-09-03T08:20:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-102",
+    "entity": "operation",
+    "entityId": "op-filling",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-09-03T08:40:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-005",
+    "entity": "workCenter",
+    "entityId": "wc-pet",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-10-11T08:30:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-006",
+    "entity": "workCenter",
+    "entityId": "wc-washing",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-10-11T09:00:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-103",
+    "entity": "operation",
+    "entityId": "op-washing",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-10-12T09:00:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-104",
+    "entity": "operation",
+    "entityId": "op-pet-filling",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-10-12T09:30:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-105",
+    "entity": "operation",
+    "entityId": "op-acidity",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-10-20T11:00:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer"
+  },
+  {
+    "id": "aud-seed-007",
+    "entity": "workCenter",
+    "entityId": "wc-boiler",
+    "action": "deactivate",
+    "label": "إلغاء تنشيط مركز العمل",
+    "at": "2026-10-28T10:45:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer",
+    "details": "استُبعد المرجل القديم من الأصول."
+  },
+  {
+    "id": "aud-seed-109",
+    "entity": "operation",
+    "entityId": "op-steam",
+    "action": "deactivate",
+    "label": "إلغاء تنشيط العملية",
+    "at": "2026-10-28T10:50:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer",
+    "details": "استُبدلت بالبسترة في خزانات الخلط."
+  },
+  {
+    "id": "aud-seed-008",
+    "entity": "workCenter",
+    "entityId": "wc-packing",
+    "action": "create",
+    "label": "إنشاء مركز العمل",
+    "at": "2026-11-03T11:20:00",
+    "userId": "u-admin",
+    "userName": "Super Admin",
+    "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-106",
+    "entity": "operation",
+    "entityId": "op-drying",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-11-04T08:15:00",
+    "userId": "u-admin",
+    "userName": "Super Admin",
+    "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-107",
+    "entity": "operation",
+    "entityId": "op-shrink",
+    "action": "create",
+    "label": "إنشاء العملية",
+    "at": "2026-11-04T08:30:00",
+    "userId": "u-admin",
+    "userName": "Super Admin",
+    "role": "super_admin"
+  },
+  {
+    "id": "aud-seed-009",
+    "entity": "workCenter",
+    "entityId": "wc-pet",
+    "action": "editRates",
+    "label": "تعديل أسعار مركز العمل",
+    "at": "2026-11-20T13:10:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "changes": [
+      {
+        "field": "تكلفة ساعة العامل",
+        "from": 17,
+        "to": 18
+      }
+    ]
+  },
+  {
+    "id": "aud-seed-110",
+    "entity": "operation",
+    "entityId": "op-pet-filling",
+    "action": "edit",
+    "label": "تعديل العملية",
+    "at": "2026-11-21T10:15:00",
+    "userId": "u-eng",
+    "userName": "م. كرار الجبوري",
+    "role": "production_engineer",
+    "changes": [
+      {
+        "field": "وقت التشغيل",
+        "from": 30,
+        "to": 25
+      },
+      {
+        "field": "وقت الآلة",
+        "from": 30,
+        "to": 25
+      }
+    ]
+  }
 ]

@@ -6,11 +6,13 @@ import { immer } from "zustand/middleware/immer";
 import { apiGet } from "@/lib/api-client";
 import { diffChanges } from "@/lib/audit";
 import { CURRENT_YEAR, nowIso } from "@/lib/clock";
+import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
 import { labels } from "@/lib/i18n/labels";
 import { nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditEntry } from "@/lib/types/common";
-import type { WorkCenter } from "@/lib/types/manufacturing";
+import type { Attachment } from "@/lib/types/common";
+import type { Operation, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
 
@@ -30,6 +32,7 @@ export interface DataState {
   counters: Counters;
   audit: AuditEntry[];
   workCenters: WorkCenter[];
+  operations: Operation[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -41,6 +44,11 @@ export interface DataState {
   saveWorkCenter: (draft: WorkCenterDraft) => string;
   setWorkCenterActive: (id: string, active: boolean) => void;
   deleteWorkCenter: (id: string) => void;
+
+  // Operations (templates)
+  saveOperation: (draft: OperationDraft) => string;
+  setOperationActive: (id: string, active: boolean) => void;
+  deleteOperation: (id: string) => void;
 }
 
 let seq = 0;
@@ -52,6 +60,15 @@ function auditEntry(e: NewAudit): AuditEntry {
 }
 
 const WC_LABELS = labels.workCenters;
+const OP_LABELS = labels.operations;
+
+/** Field labels for field-level diffs (rich text and attachments are summarised separately). */
+const OP_DIFF_LABELS: Partial<Record<keyof Operation, string>> = Object.fromEntries(
+  Object.entries(OP_LABELS.fields).filter(([k]) => k !== "instructions" && k !== "attachments"),
+);
+
+/** Object URLs die with the page; persisted attachments keep metadata only. */
+const stripBlobUrls = (list: Attachment[]) => list.map((a) => (a.url?.startsWith("blob:") ? { ...a, url: undefined } : a));
 
 export const useData = create<DataState>()(
   persist(
@@ -61,6 +78,7 @@ export const useData = create<DataState>()(
       counters: {},
       audit: [],
       workCenters: [],
+      operations: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -68,14 +86,16 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, audit] = await Promise.all([
+          const [reference, workCenters, operations, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
+            apiGet<Operation[]>("manufacturing/operations"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
             s.reference = reference;
             s.workCenters = workCenters;
+            s.operations = operations;
             s.audit = audit;
             s.counters = {};
             s.status = "ready";
@@ -91,6 +111,7 @@ export const useData = create<DataState>()(
         set((s) => {
           s.reference = null;
           s.workCenters = [];
+          s.operations = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -176,14 +197,69 @@ export const useData = create<DataState>()(
           s.audit.push(auditEntry({ entity: "workCenter", entityId: id, action: "delete", label: WC_LABELS.audit.delete, details: `${wc.code} — ${wc.name}` }));
         });
       },
+
+      // ---- Operations ---------------------------------------------------
+      saveOperation: (draft) => {
+        const now = nowIso();
+        const user = useSession.getState().user;
+        const clean: OperationDraft = { ...draft, code: draft.code.trim(), name: draft.name.trim(), machineMinutes: draft.usesMachine ? draft.machineMinutes : 0 };
+        if (!draft.id) {
+          const id = uid("op");
+          set((s) => {
+            s.operations.push({ ...clean, id, createdAt: now, createdBy: user.name, updatedAt: now });
+            s.audit.push(auditEntry({ entity: "operation", entityId: id, action: "create", label: OP_LABELS.audit.create, at: now }));
+          });
+          return id;
+        }
+        const before = get().operations.find((o) => o.id === draft.id);
+        if (!before) return draft.id;
+        const after: Operation = { ...before, ...clean, id: before.id, updatedAt: now };
+        const changes = diffChanges(before, after, OP_DIFF_LABELS);
+        if (before.instructions !== after.instructions) changes.push({ field: OP_LABELS.fields.instructions, from: null, to: "عُدّلت" });
+        if (JSON.stringify(before.attachments) !== JSON.stringify(after.attachments))
+          changes.push({ field: OP_LABELS.fields.attachments, from: before.attachments.length, to: after.attachments.length });
+        set((s) => {
+          const i = s.operations.findIndex((o) => o.id === before.id);
+          s.operations[i] = after;
+          if (changes.length) s.audit.push(auditEntry({ entity: "operation", entityId: before.id, action: "edit", label: OP_LABELS.audit.edit, changes, at: now }));
+        });
+        return before.id;
+      },
+
+      setOperationActive: (id, active) => {
+        set((s) => {
+          const op = s.operations.find((o) => o.id === id);
+          if (!op || op.isActive === active) return;
+          op.isActive = active;
+          op.updatedAt = nowIso();
+          s.audit.push(
+            auditEntry({ entity: "operation", entityId: id, action: active ? "activate" : "deactivate", label: active ? OP_LABELS.audit.activate : OP_LABELS.audit.deactivate }),
+          );
+        });
+      },
+
+      deleteOperation: (id) => {
+        set((s) => {
+          const op = s.operations.find((o) => o.id === id);
+          if (!op) return;
+          s.operations = s.operations.filter((o) => o.id !== id);
+          s.audit.push(auditEntry({ entity: "operation", entityId: id, action: "delete", label: OP_LABELS.audit.delete, details: `${op.code} — ${op.name}` }));
+        });
+      },
     })),
     {
       name: "mfg-mock-data",
-      version: 2,
+      version: 3,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
-      partialize: (s) => ({ reference: s.reference, counters: s.counters, audit: s.audit, workCenters: s.workCenters }),
+      partialize: (s) => ({
+        reference: s.reference,
+        counters: s.counters,
+        audit: s.audit,
+        workCenters: s.workCenters,
+        operations: s.operations.map((o) => ({ ...o, attachments: stripBlobUrls(o.attachments) })),
+      }),
     },
   ),
 );

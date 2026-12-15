@@ -3,6 +3,7 @@
  */
 import type { WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
+import { codeError, nameError } from "./master-data";
 
 export type WorkCenterDraft = Omit<WorkCenter, "id" | "createdAt" | "createdBy" | "updatedAt"> & { id?: string };
 export type WorkCenterErrors = Partial<Record<keyof WorkCenterDraft, string>> & {
@@ -30,8 +31,6 @@ export const WC_MSG = {
   inUse: "المركز مستخدم؛ يمكنك إلغاء تنشيطه",
 } as const;
 
-// Letters (any script) + digits + - _
-const CODE_RE = /^[\p{L}\p{N}_-]+$/u;
 
 /** WC-1…WC-8 (+ WC-9 when `usageCount` > 0 and the organization changed). */
 export function validateWorkCenter(
@@ -39,19 +38,11 @@ export function validateWorkCenter(
   ctx: { others: WorkCenter[]; reference: ReferenceData; original?: WorkCenter; usageCount?: number },
 ): WorkCenterErrors {
   const e: WorkCenterErrors = {};
-  const others = ctx.others.filter((w) => w.id !== draft.id && w.organizationId === draft.organizationId);
-  const code = draft.code.trim();
-  const name = draft.name.trim();
-
   // WC-1, WC-2
-  if (!code) e.code = WC_MSG.required;
-  else if (code.length > 50) e.code = WC_MSG.codeLength;
-  else if (!CODE_RE.test(code)) e.code = WC_MSG.codeFormat;
-  else if (others.some((w) => w.code.trim().toLowerCase() === code.toLowerCase())) e.code = WC_MSG.codeTaken;
-
-  if (!name) e.name = WC_MSG.required;
-  else if (name.length > 200) e.name = WC_MSG.nameLength;
-  else if (others.some((w) => w.name.trim() === name)) e.name = WC_MSG.nameTaken;
+  const ce = codeError(draft.code, draft.id, draft.organizationId, ctx.others);
+  if (ce) e.code = ce;
+  const ne = nameError(draft.name, draft.id, draft.organizationId, ctx.others);
+  if (ne) e.name = ne;
 
   if (!draft.organizationId) e.organizationId = WC_MSG.required;
   // WC-9

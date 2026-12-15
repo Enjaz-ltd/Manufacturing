@@ -15,9 +15,10 @@ import uoms from "@/mock-data/reference/uoms.json";
 import warehouses from "@/mock-data/reference/warehouses.json";
 import zones from "@/mock-data/reference/zones.json";
 import auditSeed from "@/mock-data/audit.json";
+import operations from "@/mock-data/manufacturing/operations.json";
 import workCenters from "@/mock-data/manufacturing/work-centers.json";
 import type { AuditEntry } from "@/lib/types/common";
-import type { WorkCenter } from "@/lib/types/manufacturing";
+import type { Operation, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 
 export const reference = {
@@ -40,6 +41,7 @@ export const REFERENCE_KEYS = Object.keys(reference) as ReferenceKey[];
 
 export const manufacturing = {
   workCenters: workCenters as WorkCenter[],
+  operations: operations as Operation[],
 };
 
 export const audit = auditSeed as AuditEntry[];

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "op-juicing", "code": "OP-JUICE", "name": "عصر", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-juicers", "runMinutes": 60, "workers": 2, "waitMinutes": 0,
+    "usesMachine": true, "machineMinutes": 60,
+    "instructions": "<p>تُغذّى العصّارتان بالبرتقال المغسول بالتناوب.</p><ul><li>افحص المصافي كل ساعة.</li><li>اعزل القشر في الحاوية المخصصة (منتج ثانوي).</li></ul>",
+    "attachments": [{ "id": "att-op-1", "name": "تعليمات تشغيل العصّارة FMC.pdf", "size": 482113, "type": "application/pdf", "uploadedAt": "2026-09-03T08:00:00", "uploadedBy": "م. كرار الجبوري" }],
+    "qualityFormId": null, "isActive": true,
+    "createdAt": "2026-09-03T08:00:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-03T08:00:00"
+  },
+  {
+    "id": "op-mixing", "code": "OP-MIX", "name": "خلط وبسترة", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-mixing", "runMinutes": 30, "workers": 1, "waitMinutes": 60,
+    "usesMachine": true, "machineMinutes": 30,
+    "instructions": "<p>يُخلط المركّز بالسكر والماء المعالج ثم يُبستر على <b>90°C</b>.</p><p>الانتظار 60 دقيقة للتبريد قبل التعبئة (لا يُكلَّف).</p><p>عبّئ نموذج فحص الحلاوة (Brix) قبل إنهاء العملية.</p>",
+    "attachments": [],
+    "qualityFormId": "qf-brix", "isActive": true,
+    "createdAt": "2026-09-03T08:20:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-03T08:20:00"
+  },
+  {
+    "id": "op-filling", "code": "OP-FILL", "name": "تعبئة", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-filling", "runMinutes": 18, "workers": 4, "waitMinutes": 0,
+    "usesMachine": true, "machineMinutes": 18,
+    "instructions": "<p>تعبئة العلب 250 مل وغلقها وتركيب الشفاط.</p><ul><li>سجّل العلب التالفة كهالك في التأكيد.</li></ul>",
+    "attachments": [{ "id": "att-op-2", "name": "مخطط خط التعبئة.png", "size": 215004, "type": "image/png", "uploadedAt": "2026-09-03T08:40:00", "uploadedBy": "م. كرار الجبوري" }],
+    "qualityFormId": null, "isActive": true,
+    "createdAt": "2026-09-03T08:40:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-09-03T08:40:00"
+  },
+  {
+    "id": "op-washing", "code": "OP-WASH", "name": "فرز وغسيل", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-washing", "runMinutes": 40, "workers": null, "waitMinutes": 0,
+    "usesMachine": false, "machineMinutes": 0,
+    "instructions": "<p>استبعد الثمار التالفة يدوياً ثم اغسل بالماء المعالج.</p>",
+    "attachments": [],
+    "qualityFormId": null, "isActive": true,
+    "createdAt": "2026-10-12T09:00:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-10-12T09:00:00"
+  },
+  {
+    "id": "op-pet-filling", "code": "OP-PET", "name": "تعبئة قناني", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-pet", "runMinutes": 25, "workers": 3, "waitMinutes": 0,
+    "usesMachine": true, "machineMinutes": 25,
+    "instructions": "<p>نفخ القناني ثم التعبئة والغلق بغطاء 38 مم.</p>",
+    "attachments": [],
+    "qualityFormId": "qf-seal", "isActive": true,
+    "createdAt": "2026-10-12T09:30:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-11-21T10:15:00"
+  },
+  {
+    "id": "op-acidity", "code": "OP-PH", "name": "ضبط الحموضة", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-mixing", "runMinutes": 15, "workers": 1, "waitMinutes": 10,
+    "usesMachine": true, "machineMinutes": 15,
+    "instructions": "<p>أضف حامض الستريك تدريجياً حتى تستقر قراءة pH ضمن الحدود.</p>",
+    "attachments": [],
+    "qualityFormId": "qf-ph", "isActive": true,
+    "createdAt": "2026-10-20T11:00:00", "createdBy": "م. كرار الجبوري", "updatedAt": "2026-10-20T11:00:00"
+  },
+  {
+    "id": "op-drying", "code": "OP-DRY", "name": "تجفيف آلي", "organizationId": "org-hq",
+    "defaultWorkCenterId": null, "runMinutes": 0, "workers": 0, "waitMinutes": 120,
+    "usesMachine": true, "machineMinutes": 45,
+    "instructions": "<p>تجفيف تفل التفاح آلياً دون عمالة مباشرة؛ الانتظار للتبريد بعد التجفيف.</p>",
+    "attachments": [],
+    "qualityFormId": null, "isActive": true,
+    "createdAt": "2026-11-04T08:15:00", "createdBy": "Super Admin", "updatedAt": "2026-11-04T08:15:00"
+  },
+  {
+    "id": "op-shrink", "code": "OP-SHRINK", "name": "تغليف حراري", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-packing", "runMinutes": 12, "workers": 2, "waitMinutes": 0,
+    "usesMachine": true, "machineMinutes": 12,
+    "instructions": "<p>24 علبة في كل كرتونة ثم التغليف بالنايلون الحراري.</p>",
+    "attachments": [],
+    "qualityFormId": null, "isActive": true,
+    "createdAt": "2026-11-04T08:30:00", "createdBy": "Super Admin", "updatedAt": "2026-11-04T08:30:00"
+  },
+  {
+    "id": "op-steam", "code": "OP-STEAM", "name": "بسترة بالبخار", "organizationId": "org-hq",
+    "defaultWorkCenterId": "wc-boiler", "runMinutes": 40, "workers": 1, "waitMinutes": 30,
+    "usesMachine": true, "machineMinutes": 40,
+    "instructions": "<p>طريقة قديمة — استُبدلت بالبسترة في خزانات الخلط.</p>",
+    "attachments": [],
+    "qualityFormId": null, "isActive": false,
+    "createdAt": "2026-03-15T09:00:00", "createdBy": "Super Admin", "updatedAt": "2026-10-28T10:50:00"
+  }
+]
