@@ -11,7 +11,7 @@ export function Logo({ className, compact = false }: { className?: string; compa
       role="img"
       aria-label="ERP"
       className={cn("h-8 w-auto", className)}
-      dir="ltr"
+      direction="ltr"
     >
       <path d="M4 4h22l-6 7h-9l-2 9h8l-5 6h-4l-2 6H2l6-15H2z" className="fill-brand-accent" />
       {!compact && (
