@@ -9,6 +9,22 @@ import { CURRENT_YEAR, nowIso, TODAY } from "@/lib/clock";
 import { cancelOrder as engineCancel, type CancelResult, type OrderDraft } from "@/lib/engine/orders";
 import { createSubOrder as engineSubOrder, emptyOrder, releaseOrder as engineRelease, type ReleaseContext, type ReleaseMeta } from "@/lib/engine/release";
 import { reserveAgain as engineReserveAgain, unreserveOrder as engineUnreserve, type ReservationMove } from "@/lib/engine/reservation";
+import {
+  correctIssue as engineCorrectIssue,
+  correctReceipt as engineCorrectReceipt,
+  postIssue as enginePostIssue,
+  postOtherReceipt as enginePostOther,
+  postReceipt as enginePostReceipt,
+  postReturn as enginePostReturn,
+  type IssueDraft,
+  type OtherReceiptDraft,
+  type PostResult,
+  type ReceiptDraft,
+  type ReturnDraft,
+  type StockContext,
+  type StockMeta,
+  type StockWorld,
+} from "@/lib/engine/stock-docs";
 import { cloneLines, nextVersion, type BomDraft } from "@/lib/engine/boms";
 import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
@@ -17,7 +33,7 @@ import { maxSequence, nextDocNumber, type Counters, type DocKind } from "@/lib/n
 import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
 import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
-import type { InventoryBalance } from "@/lib/types/inventory";
+import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { OverheadRateDraft } from "@/lib/engine/overhead";
 import type { Item, ReferenceData } from "@/lib/types/reference";
 import { useSession } from "./session";
@@ -43,8 +59,11 @@ export interface DataState {
   overheadRates: OverheadRate[];
   settings: ManufacturingSettings | null;
   productionOrders: ProductionOrder[];
-  /** Inventory balances (minimal until the inventory module) */
   balances: InventoryBalance[];
+  batches: Batch[];
+  costLayers: CostLayer[];
+  goodsIssues: GoodsIssue[];
+  goodsReceipts: GoodsReceipt[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -87,6 +106,68 @@ export interface DataState {
   unreserveProductionOrder: (id: string) => ReservationMove[];
   reserveProductionOrder: (id: string) => void;
   createShortageSubOrder: (orderId: string, lineId: string, qty: number) => string[];
+
+  // Inventory documents — throw StockError with the broken rules; nothing changes then.
+  postGoodsIssue: (draft: IssueDraft) => StockActionResult;
+  postProductionReceipt: (draft: ReceiptDraft) => StockActionResult;
+  postComponentReturn: (draft: ReturnDraft) => StockActionResult;
+  postOtherReceipt: (draft: OtherReceiptDraft) => StockActionResult;
+  correctGoodsIssue: (id: string) => StockActionResult;
+  correctGoodsReceipt: (id: string) => StockActionResult;
+}
+
+/** Plain result of a stock document action (no immer drafts leave the store). */
+export interface StockActionResult {
+  id: string;
+  number: string;
+  warnings: string[];
+  /** Automatic reservations it caused (positive) or took back (negative) */
+  moves: ReservationMove[];
+  /** Numbers of the documents posted with it (backflush, corrected backflush) */
+  related: string[];
+}
+
+type DataSet = (fn: (s: DataState) => void) => void;
+
+/**
+ * Runs a stock-document engine call on the drafts: numbers from the store counters, an audit entry for
+ * the document and for each related document, and a plain result. An engine error leaves the state as it was.
+ */
+function runStock(
+  set: DataSet,
+  call: (w: StockWorld, c: StockContext, m: StockMeta) => PostResult<GoodsIssue | GoodsReceipt>,
+  entity: "goodsIssue" | "goodsReceipt",
+  date: string,
+): StockActionResult {
+  const now = nowIso();
+  const user = useSession.getState().user;
+  let out: StockActionResult | null = null;
+  set((s) => {
+    const meta: StockMeta = {
+      date,
+      at: now,
+      by: user.name,
+      newId: (p) => uid(p),
+      nextNumber: (kind) => {
+        const r = nextDocNumber(s.counters, kind, CURRENT_YEAR);
+        s.counters = r.counters;
+        return r.number;
+      },
+    };
+    const res = call(stockWorldOf(s), stockContextOf(s), meta);
+    const numberOf = (id: string) => s.goodsIssues.find((g) => g.id === id)?.number ?? s.goodsReceipts.find((r) => r.id === id)?.number ?? id;
+    const orderNo = res.doc.productionOrderId ? s.productionOrders.find((o) => o.id === res.doc.productionOrderId)?.number : undefined;
+    s.audit.push(
+      auditEntry({ entity, entityId: res.doc.id, action: res.doc.isCorrection ? "correct" : "post", label: res.doc.isCorrection ? INV_LABELS.audit.correct : INV_LABELS.audit.post[entity], details: [res.doc.number, orderNo].filter(Boolean).join(" · "), at: now }),
+    );
+    for (const id of res.related) {
+      const isIssue = s.goodsIssues.some((g) => g.id === id);
+      const doc = isIssue ? s.goodsIssues.find((g) => g.id === id)! : s.goodsReceipts.find((r) => r.id === id)!;
+      s.audit.push(auditEntry({ entity: isIssue ? "goodsIssue" : "goodsReceipt", entityId: id, action: doc.isCorrection ? "correct" : "post", label: doc.isCorrection ? INV_LABELS.audit.correct : INV_LABELS.audit.post[isIssue ? "goodsIssue" : "goodsReceipt"], details: [doc.number, orderNo].filter(Boolean).join(" · "), at: now }));
+    }
+    out = { id: res.doc.id, number: res.doc.number, warnings: [...res.warnings], moves: res.moves.map((m) => ({ ...m })), related: res.related.map(numberOf) };
+  });
+  return out!;
 }
 
 let seq = 0;
@@ -116,6 +197,17 @@ const PO_DIFF_LABELS: Partial<Record<keyof ProductionOrder, string>> = {
   salesOrderRef: PO_LABELS.fields.salesOrderRef,
   notes: PO_LABELS.fields.notes,
 };
+
+/** The stock world over the store's arrays (inside set: the immer drafts themselves). */
+function stockWorldOf(s: DataState): StockWorld {
+  return { orders: s.productionOrders, balances: s.balances, batches: s.batches, layers: s.costLayers, issues: s.goodsIssues, receipts: s.goodsReceipts };
+}
+
+function stockContextOf(s: DataState): StockContext {
+  return { items: s.reference!.items, uoms: s.reference!.uoms, warehouses: s.reference!.warehouses, boms: s.boms, settings: s.settings! };
+}
+
+const INV_LABELS = labels.inventory;
 
 /** The engine context from the store state (inside set: immer drafts are read as plain data). */
 function releaseContextOf(s: Pick<DataState, "boms" | "reference" | "workCenters" | "overheadRates" | "settings" | "balances">): ReleaseContext {
@@ -187,6 +279,10 @@ export const useData = create<DataState>()(
       settings: null,
       productionOrders: [],
       balances: [],
+      batches: [],
+      costLayers: [],
+      goodsIssues: [],
+      goodsReceipts: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -194,7 +290,7 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, batches, costLayers, goodsIssues, goodsReceipts, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
@@ -203,6 +299,10 @@ export const useData = create<DataState>()(
             apiGet<ManufacturingSettings>("manufacturing/settings"),
             apiGet<ProductionOrder[]>("manufacturing/production-orders"),
             apiGet<InventoryBalance[]>("inventory/balances"),
+            apiGet<Batch[]>("inventory/batches"),
+            apiGet<CostLayer[]>("inventory/cost-layers"),
+            apiGet<GoodsIssue[]>("inventory/goods-issues"),
+            apiGet<GoodsReceipt[]>("inventory/goods-receipts"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
@@ -214,8 +314,18 @@ export const useData = create<DataState>()(
             s.settings = settings;
             s.productionOrders = productionOrders;
             s.balances = balances;
+            s.batches = batches;
+            s.costLayers = costLayers;
+            s.goodsIssues = goodsIssues;
+            s.goodsReceipts = goodsReceipts;
             s.audit = audit;
-            s.counters = { productionOrder: maxSequence(productionOrders.map((o) => o.number), "productionOrder") };
+            const docs = [...goodsIssues, ...goodsReceipts];
+            s.counters = {
+              productionOrder: maxSequence(productionOrders.map((o) => o.number), "productionOrder"),
+              goodsIssue: maxSequence(goodsIssues.map((d) => d.number), "goodsIssue"),
+              goodsReceipt: maxSequence(goodsReceipts.map((d) => d.number), "goodsReceipt"),
+              journal: maxSequence(docs.map((d) => d.journal.number), "journal"),
+            };
             s.status = "ready";
           });
         } catch {
@@ -235,6 +345,10 @@ export const useData = create<DataState>()(
           s.settings = null;
           s.productionOrders = [];
           s.balances = [];
+          s.batches = [];
+          s.costLayers = [];
+          s.goodsIssues = [];
+          s.goodsReceipts = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -706,10 +820,18 @@ export const useData = create<DataState>()(
         });
         return created;
       },
+
+      // ---- Inventory documents -------------------------------------------
+      postGoodsIssue: (draft) => runStock(set, (w, c, m) => enginePostIssue(w, c, draft, m), "goodsIssue", draft.date),
+      postProductionReceipt: (draft) => runStock(set, (w, c, m) => enginePostReceipt(w, c, draft, m), "goodsReceipt", draft.date),
+      postComponentReturn: (draft) => runStock(set, (w, c, m) => enginePostReturn(w, c, draft, m), "goodsReceipt", draft.date),
+      postOtherReceipt: (draft) => runStock(set, (w, c, m) => enginePostOther(w, c, draft, m), "goodsReceipt", draft.date),
+      correctGoodsIssue: (id) => runStock(set, (w, c, m) => engineCorrectIssue(w, c, id, m), "goodsIssue", TODAY),
+      correctGoodsReceipt: (id) => runStock(set, (w, c, m) => engineCorrectReceipt(w, c, id, m), "goodsReceipt", TODAY),
     })),
     {
       name: "mfg-mock-data",
-      version: 6,
+      version: 7,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -724,6 +846,10 @@ export const useData = create<DataState>()(
         settings: s.settings,
         productionOrders: s.productionOrders,
         balances: s.balances,
+        batches: s.batches,
+        costLayers: s.costLayers,
+        goodsIssues: s.goodsIssues,
+        goodsReceipts: s.goodsReceipts,
       }),
     },
   ),

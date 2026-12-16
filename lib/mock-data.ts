@@ -20,10 +20,14 @@ import overheadRates from "@/mock-data/manufacturing/overhead-rates.json";
 import settings from "@/mock-data/manufacturing/settings.json";
 import productionOrders from "@/mock-data/manufacturing/production-orders.json";
 import balances from "@/mock-data/inventory/balances.json";
+import batches from "@/mock-data/inventory/batches.json";
+import costLayers from "@/mock-data/inventory/cost-layers.json";
+import goodsIssues from "@/mock-data/inventory/goods-issues.json";
+import goodsReceipts from "@/mock-data/inventory/goods-receipts.json";
 import operations from "@/mock-data/manufacturing/operations.json";
 import workCenters from "@/mock-data/manufacturing/work-centers.json";
 import type { AuditEntry } from "@/lib/types/common";
-import type { InventoryBalance } from "@/lib/types/inventory";
+import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 
@@ -56,6 +60,10 @@ export const manufacturing = {
 
 export const inventory = {
   balances: balances as InventoryBalance[],
+  batches: batches as Batch[],
+  costLayers: costLayers as CostLayer[],
+  goodsIssues: goodsIssues as unknown as GoodsIssue[],
+  goodsReceipts: goodsReceipts as unknown as GoodsReceipt[],
 };
 
 export const audit = auditSeed as AuditEntry[];

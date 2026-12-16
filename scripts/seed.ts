@@ -4,10 +4,13 @@
  *
  *   npm run seed
  *
+ * Execution goes through the stock engine too (lib/engine/stock-docs.ts): issues, receipts, returns,
+ * a purchase receipt and a correction, with their batches, FIFO layers and journal entries.
+ *
  * Writes:
  *   mock-data/manufacturing/production-orders.json
- *   mock-data/inventory/balances.json
- *   mock-data/audit.json (replaces its productionOrder entries)
+ *   mock-data/inventory/{balances,batches,cost-layers,goods-issues,goods-receipts}.json
+ *   mock-data/audit.json (replaces its productionOrder / goodsIssue / goodsReceipt entries)
  *
  * The walkthrough demo (1000 cans of orange juice) stays a draft, and the stock left unreserved for it
  * matches the walkthrough: concentrate 50 L, orange 250 kg, orange grade B 400 kg in م-خام.
@@ -15,12 +18,25 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Bom, ManufacturingSettings, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
-import type { InventoryBalance } from "@/lib/types/inventory";
+import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { AuditEntry } from "@/lib/types/common";
-import type { Item, Uom } from "@/lib/types/reference";
+import type { Item, Uom, Warehouse } from "@/lib/types/reference";
 import { emptyOrder, receiptWarehouseFor, releaseOrder, type ReleaseContext, type ReleaseMeta } from "@/lib/engine/release";
 import { committed, releaseReservations, unreserveOrder } from "@/lib/engine/reservation";
 import { round6 } from "@/lib/engine/explode";
+import {
+  backflushDraft,
+  correctIssue,
+  postIssue,
+  postOtherReceipt,
+  postReceipt,
+  postReturn,
+  suggestIssue,
+  suggestReceipt,
+  type StockContext,
+  type StockMeta,
+  type StockWorld,
+} from "@/lib/engine/stock-docs";
 
 const ROOT = join(__dirname, "..");
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -36,7 +52,9 @@ const settings = read<ManufacturingSettings>("mock-data/manufacturing/settings.j
 // Stock at the start of the scenario (base units, cost per base unit).
 const RAW = "wh-raw", PACK = "wh-pack", COLD = "wh-cold", FG = "wh-fg";
 const opening: [string, string, number][] = [
-  ["itm-oconc", RAW, 900],
+  // Concentrate: the opening stock and the November order are used up by the November juice order; later juice
+  // orders wait on their own sub-orders, so only the walkthrough's 50 L at 8.00 remain (FIFO).
+  ["itm-oconc", RAW, 100],
   ["itm-orange", RAW, 4000],
   ["itm-orange-b", RAW, 400],
   ["itm-sugar", RAW, 900],
@@ -54,8 +72,50 @@ const opening: [string, string, number][] = [
   ["itm-mj250", FG, 2100],
   ["itm-aj1l", FG, 900],
 ];
-const costOf = (id: string) => items.find((i) => i.id === id)?.currentCost ?? items.find((i) => i.id === id)?.standardCost ?? 0;
+// Opening cost of finished goods without a current cost (no cost history in the item master).
+const OPENING_COST: Record<string, number> = { "itm-oj250": 3.25 };
+const costOf = (id: string) => OPENING_COST[id] ?? items.find((i) => i.id === id)?.currentCost ?? items.find((i) => i.id === id)?.standardCost ?? 0;
 const balances: InventoryBalance[] = opening.map(([itemId, warehouseId, onHand]) => ({ itemId, warehouseId, onHand, avgCost: costOf(itemId) }));
+const OPENING_DATE = "2026-10-31";
+
+// FIFO items open with one layer at the current cost.
+const layers: CostLayer[] = balances
+  .filter((b) => items.find((i) => i.id === b.itemId)!.costMethod === "fifo")
+  .map((b) => ({ id: `lay-open-${b.itemId.slice(4)}`, itemId: b.itemId, warehouseId: b.warehouseId, date: OPENING_DATE, qty: b.onHand, originalQty: b.onHand, unitCost: b.avgCost, sourceDocId: null }));
+
+// Batch-tracked items open with a few lots; apple and mango pulp also get an expired and a locked lot (GI-5).
+const LOTS: Record<string, { code: string; share: number; prod: string; exp: string | null; status?: Batch["status"] }[]> = {
+  "itm-apple": [
+    { code: "AP-2610-07", share: 0.35, prod: "2026-10-07", exp: "2027-01-05" },
+    { code: "AP-2611-02", share: 0.4, prod: "2026-11-02", exp: "2027-01-30" },
+    { code: "AP-2611-20", share: 0.25, prod: "2026-11-20", exp: "2027-02-18" },
+  ],
+  "itm-mango-pulp": [
+    { code: "MP-IN-4471", share: 0.55, prod: "2026-09-15", exp: "2027-03-15" },
+    { code: "MP-IN-4502", share: 0.45, prod: "2026-10-01", exp: "2027-04-01" },
+  ],
+  "itm-oj250": [
+    { code: "MO-2026-OPEN-1", share: 0.6, prod: "2026-10-20", exp: "2027-04-20" },
+    { code: "MO-2026-OPEN-2", share: 0.4, prod: "2026-10-28", exp: "2027-04-28" },
+  ],
+  "itm-mj250": [{ code: "MJ-2610-25", share: 1, prod: "2026-10-25", exp: "2027-04-25" }],
+  "itm-aj1l": [{ code: "AJ-2610-18", share: 1, prod: "2026-10-18", exp: "2027-04-18" }],
+};
+const batches: Batch[] = [];
+for (const b of balances) {
+  for (const [i, lot] of (LOTS[b.itemId] ?? []).entries())
+    batches.push({ id: `bt-open-${b.itemId.slice(4)}-${i + 1}`, code: lot.code, itemId: b.itemId, warehouseId: b.warehouseId, qty: round6(b.onHand * lot.share), productionDate: lot.prod, expiryDate: lot.exp, receivedAt: `${lot.prod}T12:00:00`, status: lot.status ?? "available", sourceDocId: null });
+}
+// Not issuable: counted on hand, skipped by FEFO.
+const extraLots: [string, string, string, number, string, string | null, Batch["status"]][] = [
+  ["itm-apple", COLD, "AP-2608-21", 40, "2026-08-21", "2026-11-12", "available"],
+  ["itm-apple", COLD, "AP-2610-15", 25, "2026-10-15", "2027-01-15", "locked"],
+];
+for (const [itemId, wh, code, qty, prod, exp, status] of extraLots) {
+  batches.push({ id: `bt-open-${code.toLowerCase()}`, code, itemId, warehouseId: wh, qty, productionDate: prod, expiryDate: exp, receivedAt: `${prod}T12:00:00`, status, sourceDocId: null });
+  const bal = balances.find((b) => b.itemId === itemId && b.warehouseId === wh)!;
+  bal.onHand += qty;
+}
 
 const ctx: ReleaseContext = {
   boms,
@@ -67,6 +127,19 @@ const ctx: ReleaseContext = {
   balances,
   organizationId: "org-hq",
 };
+
+const world: StockWorld = { orders: [], balances, batches, layers, issues: [] as GoodsIssue[], receipts: [] as GoodsReceipt[] };
+const sctx: StockContext = { items, uoms: ctx.uoms, warehouses: read<Warehouse[]>("mock-data/reference/warehouses.json"), boms, settings };
+const docCounters: Record<string, number> = {};
+const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE" } as const;
+let idSeq = 0;
+const smeta = (date: string, time: string, by: string): StockMeta => ({
+  date,
+  at: at(date, time),
+  by,
+  newId: (p) => `${p}-s${String(++idSeq).padStart(4, "0")}`,
+  nextNumber: (k) => `${DOC_PREFIX[k]}-2026-${String((docCounters[k] = (docCounters[k] ?? 0) + 1)).padStart(6, "0")}`,
+});
 
 const USERS = {
   plan: { userId: "u-plan", userName: "مصطفى العبيدي", role: "production_planner" },
@@ -84,13 +157,26 @@ const LABEL = {
   unreserve: "إلغاء حجز الأمر",
 };
 
-const orders: ProductionOrder[] = [];
+const orders: ProductionOrder[] = world.orders;
 const audit: AuditEntry[] = [];
 let seq = 0;
 let auditSeq = 0;
 const number = () => `MO-2026-${String(++seq).padStart(6, "0")}`;
 const log = (orderId: string, action: keyof typeof LABEL, at: string, who: keyof typeof USERS, details?: string) =>
   audit.push({ id: `aud-po-${String(++auditSeq).padStart(3, "0")}`, entity: "productionOrder", entityId: orderId, action, label: LABEL[action], at, ...USERS[who], ...(details ? { details } : {}) } as AuditEntry);
+const DOC_LABEL = { goodsIssue: "ترحيل إخراج مخزني", goodsReceipt: "ترحيل إدخال مخزني", correction: "تصحيح مستند" };
+let docAuditSeq = 0;
+const logDoc = (entity: "goodsIssue" | "goodsReceipt", doc: GoodsIssue | GoodsReceipt, who: keyof typeof USERS) =>
+  audit.push({
+    id: `aud-doc-${String(++docAuditSeq).padStart(3, "0")}`,
+    entity,
+    entityId: doc.id,
+    action: doc.isCorrection ? "correct" : "post",
+    label: doc.isCorrection ? DOC_LABEL.correction : DOC_LABEL[entity],
+    at: doc.postedAt,
+    ...USERS[who],
+    details: doc.number,
+  } as AuditEntry);
 
 interface Step {
   key: string;
@@ -141,16 +227,10 @@ function make(s: Step): ProductionOrder {
   return o;
 }
 
-/** Issue all manual lines and run the work orders as planned (first `upto` orders done). */
+/** Issue the manual lines, run the work orders (all, or the first one) and backflush their linked lines. */
 function execute(o: ProductionOrder, when: string, doneAll: boolean) {
-  for (const l of o.components) {
-    if (l.issueMethod === "manual" || doneAll) {
-      l.issuedQty = l.plannedQty;
-      const b = balances.find((x) => x.itemId === l.itemId && x.warehouseId === l.issueWarehouseId);
-      if (b) b.onHand = round6(b.onHand - l.plannedQty * l.stockFactor);
-      l.reservedQty = 0;
-    }
-  }
+  const issue = postIssue(world, sctx, { orderId: o.id, date: when, lines: suggestIssue(world, sctx, o.id).lines }, smeta(when, "08:00", USERS.mstore.userName));
+  logDoc("goodsIssue", issue.doc, "mstore");
   o.workOrders.forEach((w, i) => {
     const done = doneAll || i === 0;
     const wc = ctx.workCenters.find((c) => c.id === w.workCenterId)!;
@@ -166,17 +246,33 @@ function execute(o: ProductionOrder, when: string, doneAll: boolean) {
         cleanupH: round6(w.plannedSetupH * (1 - setupShare)),
       };
   });
-  o.status = "in_progress";
+  // Lines linked to a finished operation are backflushed in full (the confirmations come with module 7).
+  const doneSeqs = new Set(o.workOrders.filter((w) => w.status === "done").map((w) => w.seq));
+  const bf = backflushDraft(world, sctx, o, 1, (l) => l.bomOperationSeq != null && doneSeqs.has(l.bomOperationSeq), when, "");
+  if (bf.lines.length) {
+    const r = postIssue(world, sctx, { ...bf, triggeredBy: null }, smeta(when, "15:00", USERS.mstore.userName));
+    logDoc("goodsIssue", r.doc, "mstore");
+  }
   o.updatedAt = at(when, "10:00");
-  log(o.id, "start", at(when, "10:00"), "mstore");
+  log(o.id, "start", at(when, "08:00"), "mstore");
 }
 
-function receive(o: ProductionOrder, qty: number) {
-  o.receivedQty = qty;
-  const b = balances.find((x) => x.itemId === o.productItemId && x.warehouseId === o.receiptWarehouseId);
-  if (b) b.onHand = round6(b.onHand + qty);
-  else balances.push({ itemId: o.productItemId, warehouseId: o.receiptWarehouseId, onHand: qty, avgCost: o.plannedCost?.unitCost ?? 0 });
-  for (const bp of o.byProducts) bp.receivedQty = round6(bp.plannedQty * (qty / o.qty));
+const addMonths = (d: string, n: number) => {
+  const t = new Date(d + "T00:00:00Z");
+  t.setUTCMonth(t.getUTCMonth() + n);
+  return t.toISOString().slice(0, 10);
+};
+
+function receive(o: ProductionOrder, qty: number, when: string, last: boolean) {
+  const d = suggestReceipt(world, sctx, o.id, when);
+  const shelf = (b: typeof d.batch) => (b ? { ...b, expiryDate: items.find((i) => i.id === o.productItemId)?.hasExpiry ? addMonths(when, 6) : null } : null);
+  const r = postReceipt(
+    world,
+    sctx,
+    { ...d, qty, batch: shelf(d.batch), byProducts: d.byProducts.map((bp) => ({ ...bp, qty: round6((bp.qty * qty) / (d.qty || 1)) })), isLastReceipt: last },
+    smeta(when, "16:00", USERS.pstore.userName),
+  );
+  logDoc("goodsReceipt", r.doc, "pstore");
 }
 
 function run(s: Step) {
@@ -220,7 +316,7 @@ function run(s: Step) {
   if (s.to === "released") return o;
   if (s.to === "in_progress") {
     execute(o, s.start, false);
-    if (s.received) receive(o, Math.round(o.qty * s.received));
+    if (s.received) receive(o, Math.round(o.qty * s.received), s.end < TODAY ? s.end : TODAY, false);
     return o;
   }
   finish(o, s.date, s.to, s.scrap);
@@ -239,9 +335,7 @@ function finish(o: ProductionOrder, from: string, to: "produced" | "closed", scr
   const last = o.workOrders[o.workOrders.length - 1];
   if (last) last.actual = { ...last.actual, good: o.qty - scrap, scrap };
   o.scrapQty = scrap;
-  receive(o, o.qty - scrap);
-  releaseReservations(orders, balances, o.id);
-  o.status = "produced";
+  receive(o, o.qty - scrap - o.receivedQty, o.plannedEnd, true);
   o.producedAt = at(o.plannedEnd, "16:00");
   log(o.id, "produce", o.producedAt, "pstore");
   if (to === "closed") {
@@ -259,18 +353,19 @@ function addDays(d: string, n: number): string {
 
 // ---- Scenario (chronological; "today" is 2026-12-15) --------------------
 const OJ = "bom-oj250-1", OJ2 = "bom-oj250-2", MJ = "bom-mj250-2", AJ = "bom-aj1l-1", OC = "bom-oconc-1";
+const TODAY = "2026-12-15";
 const steps: Step[] = [
   { key: "n01", bom: OC, receipt: RAW, qty: 300, date: "2026-11-02", start: "2026-11-02", end: "2026-11-02", to: "closed" },
   { key: "n02", bom: OJ, qty: 2000, date: "2026-11-03", start: "2026-11-04", end: "2026-11-05", sub: { "itm-oconc": 0 }, to: "closed", salesOrderRef: "SO-2026-000271" },
   { key: "n03", bom: MJ, qty: 1500, date: "2026-11-09", start: "2026-11-10", end: "2026-11-11", to: "closed", scrap: 12 },
   { key: "n04", bom: AJ, qty: 800, date: "2026-11-16", start: "2026-11-17", end: "2026-11-18", to: "closed" },
   { key: "n05", bom: OJ, qty: 600, date: "2026-11-20", start: "2026-11-23", end: "2026-11-24", to: "cancelled", notes: "طلبية فندق الرشيد أُجّلت إلى كانون الثاني" },
-  { key: "n06", bom: OJ, qty: 1500, date: "2026-12-01", start: "2026-12-02", end: "2026-12-03", sub: { "itm-oconc": 150 }, to: "produced", scrap: 8 },
+  { key: "n06", bom: OJ, qty: 1500, date: "2026-12-01", start: "2026-12-02", end: "2026-12-03", to: "produced", scrap: 8 },
   { key: "n07", bom: MJ, qty: 1000, date: "2026-12-03", start: "2026-12-04", end: "2026-12-05", to: "produced" },
   { key: "n08", bom: MJ, qty: 800, date: "2026-12-05", start: "2026-12-08", end: "2026-12-09", to: "cancelled", cancelReleased: true },
   { key: "n09", bom: AJ, qty: 400, date: "2026-12-07", start: "2026-12-10", end: "2026-12-11", to: "released", notes: "متأخر: عطل في ماكنة نفخ القناني" },
   { key: "n10", bom: AJ, qty: 1200, date: "2026-12-09", start: "2026-12-10", end: "2026-12-17", to: "in_progress", received: 0.4 },
-  { key: "n11", bom: OJ2, qty: 1200, date: "2026-12-11", start: "2026-12-12", end: "2026-12-15", sub: { "itm-oconc": 0 }, to: "in_progress", notes: "قائمة بديلة بلا سكر لطلبية المستشفى" },
+  { key: "n11", bom: OJ2, qty: 1200, date: "2026-12-11", start: "2026-12-12", end: "2026-12-15", to: "in_progress", notes: "قائمة بديلة بلا سكر لطلبية المستشفى" },
   { key: "n12", bom: MJ, qty: 2000, date: "2026-12-12", start: "2026-12-13", end: "2026-12-16", priority: "urgent", salesOrderRef: "SO-2026-000318", to: "in_progress" },
   { key: "n13", bom: AJ, qty: 600, date: "2026-12-12", start: "2026-12-20", end: "2026-12-21", to: "released", unreserve: "2026-12-13" },
   { key: "n13b", bom: MJ, qty: 600, date: "2026-12-12", start: "2026-12-22", end: "2026-12-23", to: "released", notes: "مخزون أمان لموسم الأعياد" },
@@ -284,30 +379,99 @@ const steps: Step[] = [
   { key: "n21", bom: OJ, qty: 500, date: "2026-12-15", start: "2026-12-28", end: "2026-12-29", to: "draft", salesOrderRef: "SO-2026-000330" },
 ];
 
-for (const s of steps) run(s);
+// Movements outside the order steps, on their dates.
+const extras: Record<string, () => void> = {
+  // n06: 2 kg of sugar left on the line — returned at the original issue cost.
+  n06: () => {
+    const o = orders.find((x) => x.id === "po-n06")!;
+    const sugar = o.components.find((l) => l.itemId === "itm-sugar")!;
+    const r = postReturn(world, sctx, { orderId: o.id, date: "2026-12-03", lines: [{ componentLineId: sugar.id, qty: 2 }], notes: "متبقٍ على خط الخلط بعد التشغيلة" }, smeta("2026-12-03", "17:00", USERS.mstore.userName));
+    logDoc("goodsReceipt", r.doc, "mstore");
+  },
+  // A purchase of citric acid arrives (simplified other receipt).
+  n09: () => {
+    const r = postOtherReceipt(
+      world,
+      sctx,
+      { date: "2026-12-08", sourceRef: "PO-2026-000148 — شركة الرافدين للمواد الغذائية", lines: [{ itemId: "itm-citric", qty: 50, warehouseId: RAW, unitCost: 4.6, batch: null }], notes: "" },
+      smeta("2026-12-08", "11:30", USERS.mstore.userName),
+    );
+    logDoc("goodsReceipt", r.doc, "mstore");
+  },
+  // n10: 20 kg of apple issued twice by mistake, corrected the next morning.
+  n10: () => {
+    const o = orders.find((x) => x.id === "po-n10")!;
+    const apple = o.components.find((l) => l.itemId === "itm-apple")!;
+    const wrong = postIssue(world, sctx, { orderId: o.id, date: "2026-12-10", lines: [{ componentLineId: apple.id, itemId: "itm-apple", qty: 20, uomId: apple.uomId, warehouseId: apple.issueWarehouseId }], notes: "صرف إضافي" }, smeta("2026-12-10", "13:00", USERS.mstore.userName));
+    logDoc("goodsIssue", wrong.doc, "mstore");
+    const c = correctIssue(world, sctx, wrong.doc.id, smeta("2026-12-11", "08:15", USERS.mstore.userName));
+    c.doc.notes = "صُرف بالخطأ: الكمية مصروفة في المستند السابق";
+    logDoc("goodsIssue", c.doc, "mstore");
+  },
+};
+for (const s of steps) {
+  run(s);
+  extras[s.key]?.();
+}
 
 // ---- Final balances --------------------------------------------------------
+// Stock not moved by these orders (sales, counts) is settled on the opening stock: its FIFO layer and lots.
+function adjustOpening(b: InventoryBalance, target: number) {
+  const delta = round6(target - b.onHand);
+  if (Math.abs(delta) < 1e-9) return;
+  const item = items.find((i) => i.id === b.itemId)!;
+  if (item.costMethod === "fifo") {
+    const l = layers.find((x) => x.itemId === b.itemId && x.warehouseId === b.warehouseId && !x.sourceDocId);
+    if (!l || l.qty + delta < -1e-9) throw new Error(`opening layer too small: ${b.itemId}`);
+    l.qty = round6(l.qty + delta);
+    l.originalQty = round6(l.originalQty + delta);
+  }
+  if (item.tracking === "batch") {
+    const lots = batches.filter((x) => x.itemId === b.itemId && x.warehouseId === b.warehouseId && !x.sourceDocId && x.status === "available" && !(x.expiryDate && x.expiryDate < TODAY));
+    let left = delta;
+    for (const lot of lots.reverse()) {
+      if (Math.abs(left) < 1e-9) break;
+      const step = left > 0 ? left : Math.max(left, -lot.qty);
+      lot.qty = round6(lot.qty + step);
+      left = round6(left - step);
+    }
+    if (Math.abs(left) > 1e-9) throw new Error(`opening lots too small: ${b.itemId}`);
+  }
+  b.onHand = round6(target);
+  if (item.costMethod === "fifo") {
+    const ls = layers.filter((x) => x.itemId === b.itemId && x.warehouseId === b.warehouseId && x.qty > 1e-9);
+    const q = ls.reduce((s, x) => s + x.qty, 0);
+    if (q > 1e-9) b.avgCost = round6(ls.reduce((s, x) => s + x.qty * x.unitCost, 0) / q);
+  }
+}
+
 // Unreserved stock for the walkthrough demo (§2.3): concentrate 50, orange 250, grade B 400 in م-خام.
 const demoFree: Record<string, number> = { "itm-oconc": 50, "itm-orange": 250, "itm-orange-b": 400 };
-for (const b of balances) {
-  const held = committed(orders, b.itemId, b.warehouseId);
-  if (b.itemId in demoFree && b.warehouseId === RAW) b.onHand = round6(held + demoFree[b.itemId]);
-  else b.onHand = Math.max(round6(b.onHand), held);
-  b.avgCost = costOf(b.itemId) || b.avgCost;
-}
 // Mango pulp: the older n13b holds its share and only 60 kg are left for the urgent n15, which waits
 // for the supplier (or for n13b to be unreserved).
 const n15 = orders.find((o) => o.id === "po-n15")!;
 n15.components.find((l) => l.itemId === "itm-mango-pulp")!.reservedQty = 60;
-balances.find((b) => b.itemId === "itm-mango-pulp")!.onHand = committed(orders, "itm-mango-pulp", COLD);
+for (const b of balances) {
+  const held = committed(orders, b.itemId, b.warehouseId);
+  const notIssuable = batches.filter((x) => x.itemId === b.itemId && x.warehouseId === b.warehouseId && (x.status === "locked" || (x.expiryDate && x.expiryDate < TODAY))).reduce((s, x) => s + x.qty, 0);
+  if (b.itemId in demoFree && b.warehouseId === RAW) adjustOpening(b, held + demoFree[b.itemId]);
+  else if (b.itemId === "itm-mango-pulp") adjustOpening(b, held + notIssuable);
+  else if (b.onHand < held + notIssuable) adjustOpening(b, held + notIssuable);
+}
 
 const out = orders.map((o) => ({ ...o, components: o.components.map((l) => ({ ...l, reservedQty: round6(l.reservedQty) })) }));
 write("mock-data/manufacturing/production-orders.json", out);
 write("mock-data/inventory/balances.json", balances.sort((a, b) => (a.warehouseId + a.itemId).localeCompare(b.warehouseId + b.itemId)));
+write("mock-data/inventory/batches.json", batches.filter((b) => b.qty > 1e-9 || b.sourceDocId));
+write("mock-data/inventory/cost-layers.json", layers);
+write("mock-data/inventory/goods-issues.json", world.issues);
+write("mock-data/inventory/goods-receipts.json", world.receipts);
 
-const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => e.entity !== "productionOrder");
+const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => !["productionOrder", "goodsIssue", "goodsReceipt"].includes(e.entity));
 write("mock-data/audit.json", [...prior, ...audit].sort((a, b) => a.at.localeCompare(b.at)));
 
 const byStatus = orders.reduce<Record<string, number>>((m, o) => ((m[o.status] = (m[o.status] ?? 0) + 1), m), {});
-console.log(`${orders.length} orders`, byStatus);
+console.log(`${orders.length} orders`, byStatus, `${world.issues.length} issues, ${world.receipts.length} receipts`);
 for (const o of orders) console.log(o.number, o.id, o.status, o.qty, o.plannedCost?.totals.total ?? "-", o.plannedCost?.unitCost ?? "-");
+console.log("oconc layers", layers.filter((l) => l.itemId === "itm-oconc").map((l) => [l.id, l.qty, l.unitCost]));
+console.log("balances", balances.filter((b) => ["itm-oconc", "itm-orange", "itm-orange-b", "itm-sugar", "itm-mango-pulp", "itm-oj250"].includes(b.itemId)).map((b) => [b.itemId, b.warehouseId, b.onHand, b.avgCost]));

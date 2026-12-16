@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lay-open-oconc",
+    "itemId": "itm-oconc",
+    "warehouseId": "wh-raw",
+    "date": "2026-10-31",
+    "qty": 50,
+    "originalQty": 150,
+    "unitCost": 8,
+    "sourceDocId": null
+  },
+  {
+    "id": "lay-open-mango-pulp",
+    "itemId": "itm-mango-pulp",
+    "warehouseId": "wh-cold",
+    "date": "2026-10-31",
+    "qty": 115.62,
+    "originalQty": 532.77,
+    "unitCost": 2.4,
+    "sourceDocId": null
+  },
+  {
+    "id": "lay-s0004",
+    "itemId": "itm-oconc",
+    "warehouseId": "wh-raw",
+    "date": "2026-11-02",
+    "qty": 0,
+    "originalQty": 300,
+    "unitCost": 6.84,
+    "sourceDocId": "gr-s0003"
+  },
+  {
+    "id": "lay-s0048",
+    "itemId": "itm-oconc",
+    "warehouseId": "wh-raw",
+    "date": "2026-12-02",
+    "qty": 0,
+    "originalQty": 300,
+    "unitCost": 6.84,
+    "sourceDocId": "gr-s0047"
+  },
+  {
+    "id": "lay-s0097",
+    "itemId": "itm-oconc",
+    "warehouseId": "wh-raw",
+    "date": "2026-12-12",
+    "qty": 0,
+    "originalQty": 264,
+    "unitCost": 6.889091,
+    "sourceDocId": "gr-s0096"
+  }
+]

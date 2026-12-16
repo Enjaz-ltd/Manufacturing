@@ -456,6 +456,29 @@
     "details": "استُبدلت بالبسترة في خزانات الخلط."
   },
   {
+    "id": "aud-doc-001",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0001",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-02T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000001"
+  },
+  {
+    "id": "aud-po-003",
+    "entity": "productionOrder",
+    "entityId": "po-n01",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-02T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
     "id": "aud-po-001",
     "entity": "productionOrder",
     "entityId": "po-n01",
@@ -478,15 +501,16 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-003",
-    "entity": "productionOrder",
-    "entityId": "po-n01",
-    "action": "start",
-    "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-11-02T10:00:00",
-    "userId": "u-mstore",
-    "userName": "عمار الدليمي",
-    "role": "materials_storekeeper"
+    "id": "aud-doc-002",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0003",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-11-02T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000001"
   },
   {
     "id": "aud-po-004",
@@ -533,6 +557,29 @@
     "role": "super_admin"
   },
   {
+    "id": "aud-doc-003",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0008",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-04T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000002"
+  },
+  {
+    "id": "aud-po-008",
+    "entity": "productionOrder",
+    "entityId": "po-n02",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-11-04T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
     "id": "aud-seed-106",
     "entity": "operation",
     "entityId": "op-drying",
@@ -555,15 +602,16 @@
     "role": "super_admin"
   },
   {
-    "id": "aud-po-008",
-    "entity": "productionOrder",
-    "entityId": "po-n02",
-    "action": "start",
-    "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-11-04T10:00:00",
+    "id": "aud-doc-004",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0012",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-04T15:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
-    "role": "materials_storekeeper"
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000003"
   },
   {
     "id": "aud-po-005",
@@ -575,6 +623,18 @@
     "userId": "u-acc",
     "userName": "زينب الربيعي",
     "role": "accountant"
+  },
+  {
+    "id": "aud-doc-005",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0015",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-11-05T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000002"
   },
   {
     "id": "aud-po-009",
@@ -621,15 +681,51 @@
     "role": "production_planner"
   },
   {
+    "id": "aud-doc-006",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0019",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-10T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000004"
+  },
+  {
     "id": "aud-po-013",
     "entity": "productionOrder",
     "entityId": "po-n03",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-11-10T10:00:00",
+    "at": "2026-11-10T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-007",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0023",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-10T15:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000005"
+  },
+  {
+    "id": "aud-doc-008",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0028",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-11-11T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000003"
   },
   {
     "id": "aud-po-014",
@@ -676,15 +772,51 @@
     "role": "production_planner"
   },
   {
+    "id": "aud-doc-009",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0032",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-17T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000006"
+  },
+  {
     "id": "aud-po-018",
     "entity": "productionOrder",
     "entityId": "po-n04",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-11-17T10:00:00",
+    "at": "2026-11-17T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-010",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0034",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-11-17T15:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000007"
+  },
+  {
+    "id": "aud-doc-011",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0039",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-11-18T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000004"
   },
   {
     "id": "aud-po-019",
@@ -773,6 +905,29 @@
     "role": "accountant"
   },
   {
+    "id": "aud-doc-012",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0045",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-01T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000008"
+  },
+  {
+    "id": "aud-po-027",
+    "entity": "productionOrder",
+    "entityId": "po-n06-sub6",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-01T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
     "id": "aud-po-023",
     "entity": "productionOrder",
     "entityId": "po-n06",
@@ -819,15 +974,16 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-027",
-    "entity": "productionOrder",
-    "entityId": "po-n06-sub6",
-    "action": "start",
-    "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-01T10:00:00",
+    "id": "aud-doc-014",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0052",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-02T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
-    "role": "materials_storekeeper"
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000009"
   },
   {
     "id": "aud-po-029",
@@ -835,10 +991,34 @@
     "entityId": "po-n06",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-02T10:00:00",
+    "at": "2026-12-02T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-015",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0056",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-02T15:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000010"
+  },
+  {
+    "id": "aud-doc-013",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0047",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-02T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000005"
   },
   {
     "id": "aud-po-028",
@@ -874,6 +1054,18 @@
     "role": "production_planner"
   },
   {
+    "id": "aud-doc-016",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0059",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-03T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000006"
+  },
+  {
     "id": "aud-po-030",
     "entity": "productionOrder",
     "entityId": "po-n06",
@@ -885,15 +1077,51 @@
     "role": "production_storekeeper"
   },
   {
+    "id": "aud-doc-017",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0063",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-03T17:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GR-2026-000007"
+  },
+  {
+    "id": "aud-doc-018",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0066",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-04T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000011"
+  },
+  {
     "id": "aud-po-033",
     "entity": "productionOrder",
     "entityId": "po-n07",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-04T10:00:00",
+    "at": "2026-12-04T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-019",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0070",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-04T15:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000012"
   },
   {
     "id": "aud-po-035",
@@ -916,6 +1144,18 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner"
+  },
+  {
+    "id": "aud-doc-020",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0075",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-05T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000008"
   },
   {
     "id": "aud-po-034",
@@ -949,6 +1189,18 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner"
+  },
+  {
+    "id": "aud-doc-021",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0079",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-08T11:30:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GR-2026-000009"
   },
   {
     "id": "aud-po-040",
@@ -985,15 +1237,39 @@
     "details": "أُلغي بلا حركات: تغيّرت خطة المبيعات"
   },
   {
+    "id": "aud-doc-022",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0082",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-10T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000013"
+  },
+  {
     "id": "aud-po-042",
     "entity": "productionOrder",
     "entityId": "po-n10",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-10T10:00:00",
+    "at": "2026-12-10T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-024",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0090",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-10T13:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000014"
   },
   {
     "id": "aud-seed-212",
@@ -1006,6 +1282,41 @@
     "userName": "م. كرار الجبوري",
     "role": "production_engineer",
     "details": "من الإصدار 2"
+  },
+  {
+    "id": "aud-doc-026",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0094",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-11T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000016"
+  },
+  {
+    "id": "aud-po-047",
+    "entity": "productionOrder",
+    "entityId": "po-n11-sub12",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-11T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-doc-025",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0092",
+    "action": "correct",
+    "label": "تصحيح مستند",
+    "at": "2026-12-11T08:15:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000015"
   },
   {
     "id": "aud-po-043",
@@ -1027,10 +1338,57 @@
     "at": "2026-12-11T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
-    "role": "production_planner"
+    "role": "production_planner",
+    "details": "أوامر فرعية: MO-2026-000013"
+  },
+  {
+    "id": "aud-po-045",
+    "entity": "productionOrder",
+    "entityId": "po-n11-sub12",
+    "action": "create",
+    "label": "إنشاء أمر الإنتاج",
+    "at": "2026-12-11T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner",
+    "details": "أمر فرعي من MO-2026-000012"
   },
   {
     "id": "aud-po-046",
+    "entity": "productionOrder",
+    "entityId": "po-n11-sub12",
+    "action": "release",
+    "label": "إطلاق أمر الإنتاج",
+    "at": "2026-12-11T09:00:00",
+    "userId": "u-plan",
+    "userName": "مصطفى العبيدي",
+    "role": "production_planner"
+  },
+  {
+    "id": "aud-doc-028",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0101",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-12T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000017"
+  },
+  {
+    "id": "aud-po-049",
+    "entity": "productionOrder",
+    "entityId": "po-n11",
+    "action": "start",
+    "label": "بدء التنفيذ (أول صرف)",
+    "at": "2026-12-12T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper"
+  },
+  {
+    "id": "aud-po-050",
     "entity": "productionOrder",
     "entityId": "po-n12",
     "action": "create",
@@ -1041,7 +1399,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-049",
+    "id": "aud-po-053",
     "entity": "productionOrder",
     "entityId": "po-n13",
     "action": "create",
@@ -1052,7 +1410,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-052",
+    "id": "aud-po-056",
     "entity": "productionOrder",
     "entityId": "po-n13b",
     "action": "create",
@@ -1063,7 +1421,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-047",
+    "id": "aud-po-051",
     "entity": "productionOrder",
     "entityId": "po-n12",
     "action": "release",
@@ -1074,7 +1432,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-050",
+    "id": "aud-po-054",
     "entity": "productionOrder",
     "entityId": "po-n13",
     "action": "release",
@@ -1085,7 +1443,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-053",
+    "id": "aud-po-057",
     "entity": "productionOrder",
     "entityId": "po-n13b",
     "action": "release",
@@ -1114,18 +1472,53 @@
     ]
   },
   {
-    "id": "aud-po-045",
+    "id": "aud-doc-027",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0096",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-12T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000011"
+  },
+  {
+    "id": "aud-po-048",
     "entity": "productionOrder",
-    "entityId": "po-n11",
+    "entityId": "po-n11-sub12",
+    "action": "produce",
+    "label": "اكتمال الإنتاج (آخر استلام)",
+    "at": "2026-12-12T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper"
+  },
+  {
+    "id": "aud-doc-029",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0104",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-13T08:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000018"
+  },
+  {
+    "id": "aud-po-052",
+    "entity": "productionOrder",
+    "entityId": "po-n12",
     "action": "start",
     "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-12T10:00:00",
+    "at": "2026-12-13T08:00:00",
     "userId": "u-mstore",
     "userName": "عمار الدليمي",
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-po-054",
+    "id": "aud-po-058",
     "entity": "productionOrder",
     "entityId": "po-n14",
     "action": "create",
@@ -1136,7 +1529,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-055",
+    "id": "aud-po-059",
     "entity": "productionOrder",
     "entityId": "po-n14",
     "action": "release",
@@ -1145,24 +1538,24 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أوامر فرعية: MO-2026-000017"
+    "details": "أوامر فرعية: MO-2026-000018"
   },
   {
-    "id": "aud-po-056",
+    "id": "aud-po-060",
     "entity": "productionOrder",
-    "entityId": "po-n14-sub16",
+    "entityId": "po-n14-sub17",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-13T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أمر فرعي من MO-2026-000016"
+    "details": "أمر فرعي من MO-2026-000017"
   },
   {
-    "id": "aud-po-057",
+    "id": "aud-po-061",
     "entity": "productionOrder",
-    "entityId": "po-n14-sub16",
+    "entityId": "po-n14-sub17",
     "action": "release",
     "label": "إطلاق أمر الإنتاج",
     "at": "2026-12-13T09:00:00",
@@ -1171,18 +1564,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-048",
-    "entity": "productionOrder",
-    "entityId": "po-n12",
-    "action": "start",
-    "label": "بدء التنفيذ (أول صرف)",
-    "at": "2026-12-13T10:00:00",
-    "userId": "u-mstore",
-    "userName": "عمار الدليمي",
-    "role": "materials_storekeeper"
-  },
-  {
-    "id": "aud-po-051",
+    "id": "aud-po-055",
     "entity": "productionOrder",
     "entityId": "po-n13",
     "action": "unreserve",
@@ -1194,7 +1576,19 @@
     "details": "حُرِّر المحجوز للأوامر العاجلة"
   },
   {
-    "id": "aud-po-058",
+    "id": "aud-doc-030",
+    "entity": "goodsIssue",
+    "entityId": "gi-s0108",
+    "action": "post",
+    "label": "ترحيل إخراج مخزني",
+    "at": "2026-12-13T15:00:00",
+    "userId": "u-mstore",
+    "userName": "عمار الدليمي",
+    "role": "materials_storekeeper",
+    "details": "GI-2026-000019"
+  },
+  {
+    "id": "aud-po-062",
     "entity": "productionOrder",
     "entityId": "po-n15",
     "action": "create",
@@ -1205,7 +1599,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-060",
+    "id": "aud-po-064",
     "entity": "productionOrder",
     "entityId": "po-n16",
     "action": "create",
@@ -1216,7 +1610,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-062",
+    "id": "aud-po-066",
     "entity": "productionOrder",
     "entityId": "po-demo",
     "action": "create",
@@ -1227,7 +1621,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-059",
+    "id": "aud-po-063",
     "entity": "productionOrder",
     "entityId": "po-n15",
     "action": "release",
@@ -1238,7 +1632,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-061",
+    "id": "aud-po-065",
     "entity": "productionOrder",
     "entityId": "po-n16",
     "action": "release",
@@ -1271,7 +1665,7 @@
     "role": "accountant"
   },
   {
-    "id": "aud-po-063",
+    "id": "aud-po-067",
     "entity": "productionOrder",
     "entityId": "po-n18",
     "action": "create",
@@ -1282,7 +1676,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-067",
+    "id": "aud-po-071",
     "entity": "productionOrder",
     "entityId": "po-n19",
     "action": "create",
@@ -1293,7 +1687,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-068",
+    "id": "aud-po-072",
     "entity": "productionOrder",
     "entityId": "po-n20",
     "action": "create",
@@ -1304,7 +1698,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-069",
+    "id": "aud-po-073",
     "entity": "productionOrder",
     "entityId": "po-n21",
     "action": "create",
@@ -1315,7 +1709,7 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-po-064",
+    "id": "aud-po-068",
     "entity": "productionOrder",
     "entityId": "po-n18",
     "action": "release",
@@ -1324,29 +1718,41 @@
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أوامر فرعية: MO-2026-000022"
+    "details": "أوامر فرعية: MO-2026-000023"
   },
   {
-    "id": "aud-po-065",
+    "id": "aud-po-069",
     "entity": "productionOrder",
-    "entityId": "po-n18-sub21",
+    "entityId": "po-n18-sub22",
     "action": "create",
     "label": "إنشاء أمر الإنتاج",
     "at": "2026-12-15T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner",
-    "details": "أمر فرعي من MO-2026-000021"
+    "details": "أمر فرعي من MO-2026-000022"
   },
   {
-    "id": "aud-po-066",
+    "id": "aud-po-070",
     "entity": "productionOrder",
-    "entityId": "po-n18-sub21",
+    "entityId": "po-n18-sub22",
     "action": "release",
     "label": "إطلاق أمر الإنتاج",
     "at": "2026-12-15T09:00:00",
     "userId": "u-plan",
     "userName": "مصطفى العبيدي",
     "role": "production_planner"
+  },
+  {
+    "id": "aud-doc-023",
+    "entity": "goodsReceipt",
+    "entityId": "gr-s0084",
+    "action": "post",
+    "label": "ترحيل إدخال مخزني",
+    "at": "2026-12-15T16:00:00",
+    "userId": "u-pstore",
+    "userName": "رسل الخفاجي",
+    "role": "production_storekeeper",
+    "details": "GR-2026-000010"
   }
 ]

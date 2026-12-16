@@ -2,7 +2,7 @@
   {
     "itemId": "itm-apple",
     "warehouseId": "wh-cold",
-    "onHand": 2000,
+    "onHand": 2065,
     "avgCost": 1.1
   },
   {
@@ -21,13 +21,19 @@
     "itemId": "itm-mj250",
     "warehouseId": "wh-fg",
     "onHand": 4588,
-    "avgCost": 3.85
+    "avgCost": 2.915133
   },
   {
     "itemId": "itm-oj250",
     "warehouseId": "wh-fg",
     "onHand": 6692,
-    "avgCost": 0
+    "avgCost": 3.175157
+  },
+  {
+    "itemId": "itm-pomace",
+    "warehouseId": "wh-fg",
+    "onHand": 704,
+    "avgCost": 0.436037
   },
   {
     "itemId": "itm-batchlabel",
@@ -68,19 +74,19 @@
   {
     "itemId": "itm-citric",
     "warehouseId": "wh-raw",
-    "onHand": 115.025,
-    "avgCost": 4.5
+    "onHand": 165.025,
+    "avgCost": 4.530298
   },
   {
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
-    "onHand": 436,
+    "onHand": 50,
     "avgCost": 8
   },
   {
     "itemId": "itm-orange",
     "warehouseId": "wh-raw",
-    "onHand": 1798,
+    "onHand": 2522,
     "avgCost": 3
   },
   {
@@ -90,15 +96,21 @@
     "avgCost": 2.6
   },
   {
+    "itemId": "itm-peel",
+    "warehouseId": "wh-raw",
+    "onHand": 691.2,
+    "avgCost": 0.952083
+  },
+  {
     "itemId": "itm-sugar",
     "warehouseId": "wh-raw",
-    "onHand": 760.475,
+    "onHand": 762.475,
     "avgCost": 3
   },
   {
     "itemId": "itm-water",
     "warehouseId": "wh-raw",
-    "onHand": 49613.75,
+    "onHand": 49304.75,
     "avgCost": 0.02
   }
 ]

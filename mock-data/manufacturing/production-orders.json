@@ -55,7 +55,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -173,7 +174,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-02T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-02T10:00:00"
+    "updatedAt": "2026-11-02T16:00:00"
   },
   {
     "id": "po-n02",
@@ -223,7 +224,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n02-c2",
@@ -244,7 +246,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n02-c3",
@@ -267,7 +270,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n02-c4",
@@ -290,7 +294,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n02-c5",
@@ -311,7 +316,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -366,8 +372,8 @@
           "itemId": "itm-oconc",
           "qty": 400,
           "uomId": "uom-l",
-          "unitCost": 8,
-          "amount": 3200
+          "unitCost": 7.13,
+          "amount": 2852
         },
         {
           "lineId": "po-n02-c2",
@@ -446,15 +452,15 @@
       ],
       "byProducts": [],
       "totals": {
-        "materials": 4229,
+        "materials": 3881,
         "labor": 780,
         "machine": 1000,
         "overhead": 366,
-        "total": 6375,
+        "total": 6027,
         "byProducts": 0,
-        "net": 6375
+        "net": 6027
       },
-      "unitCost": 3.1875,
+      "unitCost": 3.0135,
       "plannedRates": [
         {
           "workCenterId": "wc-mixing",
@@ -478,7 +484,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-03T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-04T10:00:00"
+    "updatedAt": "2026-11-05T16:00:00"
   },
   {
     "id": "po-n03",
@@ -528,7 +534,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c2",
@@ -549,7 +556,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c3",
@@ -570,7 +578,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c4",
@@ -591,7 +600,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c5",
@@ -614,7 +624,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c6",
@@ -637,7 +648,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n03-c7",
@@ -658,7 +670,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -870,7 +883,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-09T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-10T10:00:00"
+    "updatedAt": "2026-11-11T16:00:00"
   },
   {
     "id": "po-n04",
@@ -920,7 +933,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n04-c2",
@@ -941,7 +955,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n04-c3",
@@ -965,7 +980,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n04-c4",
@@ -989,7 +1005,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n04-c5",
@@ -1012,7 +1029,8 @@
           "BOM-PT-PACK"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -1241,7 +1259,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-16T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-17T10:00:00"
+    "updatedAt": "2026-11-18T16:00:00"
   },
   {
     "id": "po-n05",
@@ -1329,7 +1347,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n06-c2",
@@ -1341,7 +1360,7 @@
         "plannedQty": 30,
         "reservedQty": 0,
         "issuedQty": 30,
-        "returnedQty": 0,
+        "returnedQty": 2,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "manual",
         "bomOperationSeq": 10,
@@ -1350,7 +1369,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n06-c3",
@@ -1373,7 +1393,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n06-c4",
@@ -1396,7 +1417,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n06-c5",
@@ -1417,7 +1439,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -1584,7 +1607,7 @@
     "cancelledAt": null,
     "createdAt": "2026-12-01T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-12-02T10:00:00"
+    "updatedAt": "2026-12-03T17:00:00"
   },
   {
     "id": "po-n06-sub6",
@@ -1593,7 +1616,7 @@
     "organizationId": "org-hq",
     "productItemId": "itm-oconc",
     "bomId": "bom-oconc-1",
-    "qty": 150,
+    "qty": 300,
     "uomId": "uom-l",
     "plannedStart": "2026-12-01",
     "plannedEnd": "2026-12-02",
@@ -1622,9 +1645,9 @@
         "itemId": "itm-orange",
         "uomId": "uom-kg",
         "stockFactor": 1,
-        "plannedQty": 300,
+        "plannedQty": 600,
         "reservedQty": 0,
-        "issuedQty": 300,
+        "issuedQty": 600,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "manual",
@@ -1642,7 +1665,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -1651,18 +1675,18 @@
         "operationId": "op-juicing",
         "name": "عصر",
         "workCenterId": "wc-juicers",
-        "plannedRunH": 1.5,
+        "plannedRunH": 3,
         "plannedWaitH": 0,
-        "plannedMachineH": 1.5,
+        "plannedMachineH": 3,
         "plannedSetupH": 1,
         "workers": 2,
         "qualityFormId": null,
         "status": "done",
         "actual": {
-          "good": 150,
+          "good": 300,
           "scrap": 0,
-          "runH": 1.5,
-          "machineH": 1.5,
+          "runH": 3,
+          "machineH": 3,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1672,8 +1696,8 @@
       {
         "itemId": "itm-peel",
         "uomId": "uom-kg",
-        "plannedQty": 120,
-        "receivedQty": 120,
+        "plannedQty": 240,
+        "receivedQty": 240,
         "costSharePct": 10
       }
     ],
@@ -1682,18 +1706,18 @@
         {
           "lineId": "po-n06-sub6-c1",
           "itemId": "itm-orange",
-          "qty": 300,
+          "qty": 600,
           "uomId": "uom-kg",
           "unitCost": 3,
-          "amount": 900
+          "amount": 1800
         }
       ],
       "resources": [
         {
           "seq": 10,
           "workCenterId": "wc-juicers",
-          "runLabor": 60,
-          "runMachine": 90,
+          "runLabor": 120,
+          "runMachine": 180,
           "setupLabor": 40,
           "setupMachine": 60
         }
@@ -1707,8 +1731,8 @@
           "rate": 10,
           "absorptionAccount": "5940",
           "costCenterId": "cc-admin",
-          "baseAmount": 100,
-          "amount": 10
+          "baseAmount": 160,
+          "amount": 16
         },
         {
           "rateId": "oh-electricity",
@@ -1718,30 +1742,30 @@
           "rate": 16,
           "absorptionAccount": "5930",
           "costCenterId": "cc-plant",
-          "baseAmount": 2.5,
-          "amount": 40
+          "baseAmount": 4,
+          "amount": 64
         }
       ],
       "byProducts": [
         {
           "itemId": "itm-peel",
-          "qty": 120,
+          "qty": 240,
           "uomId": "uom-kg",
           "sharePct": 10,
-          "amount": 120,
-          "unitCost": 1
+          "amount": 228,
+          "unitCost": 0.95
         }
       ],
       "totals": {
-        "materials": 900,
-        "labor": 100,
-        "machine": 150,
-        "overhead": 50,
-        "total": 1200,
-        "byProducts": 120,
-        "net": 1080
+        "materials": 1800,
+        "labor": 160,
+        "machine": 240,
+        "overhead": 80,
+        "total": 2280,
+        "byProducts": 228,
+        "net": 2052
       },
-      "unitCost": 7.2,
+      "unitCost": 6.84,
       "plannedRates": [
         {
           "workCenterId": "wc-juicers",
@@ -1750,8 +1774,8 @@
         }
       ]
     },
-    "plannedProductionQty": 150,
-    "receivedQty": 150,
+    "plannedProductionQty": 300,
+    "receivedQty": 300,
     "scrapQty": 0,
     "releasedAt": "2026-12-01T09:00:00",
     "releasedBy": "مصطفى العبيدي",
@@ -1760,7 +1784,7 @@
     "cancelledAt": null,
     "createdAt": "2026-12-01T09:00:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-12-01T10:00:00"
+    "updatedAt": "2026-12-02T16:00:00"
   },
   {
     "id": "po-n07",
@@ -1810,7 +1834,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c2",
@@ -1831,7 +1856,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c3",
@@ -1852,7 +1878,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c4",
@@ -1873,7 +1900,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c5",
@@ -1896,7 +1924,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c6",
@@ -1919,7 +1948,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n07-c7",
@@ -1940,7 +1970,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -2152,7 +2183,7 @@
     "cancelledAt": null,
     "createdAt": "2026-12-03T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-12-04T10:00:00"
+    "updatedAt": "2026-12-05T16:00:00"
   },
   {
     "id": "po-n08",
@@ -2202,7 +2233,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c2",
@@ -2223,7 +2255,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c3",
@@ -2244,7 +2277,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c4",
@@ -2265,7 +2299,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c5",
@@ -2288,7 +2323,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c6",
@@ -2311,7 +2347,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n08-c7",
@@ -2332,7 +2369,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -2594,7 +2632,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n09-c2",
@@ -2615,7 +2654,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n09-c3",
@@ -2639,7 +2679,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n09-c4",
@@ -2663,7 +2704,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n09-c5",
@@ -2686,7 +2728,8 @@
           "BOM-PT-PACK"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -2965,7 +3008,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n10-c2",
@@ -2986,7 +3030,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n10-c3",
@@ -3010,7 +3055,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n10-c4",
@@ -3034,7 +3080,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n10-c5",
@@ -3057,7 +3104,8 @@
           "BOM-PT-PACK"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -3149,8 +3197,8 @@
           "itemId": "itm-citric",
           "qty": 3.6,
           "uomId": "uom-kg",
-          "unitCost": 4.5,
-          "amount": 16.2
+          "unitCost": 4.530298,
+          "amount": 16.31
         },
         {
           "lineId": "po-n10-c3",
@@ -3249,15 +3297,15 @@
         }
       ],
       "totals": {
-        "materials": 2321.28,
+        "materials": 2321.39,
         "labor": 1323.75,
         "machine": 1337.5,
         "overhead": 664.25,
-        "total": 5646.78,
+        "total": 5646.89,
         "byProducts": 282.34,
-        "net": 5364.44
+        "net": 5364.55
       },
-      "unitCost": 4.470367,
+      "unitCost": 4.470458,
       "plannedRates": [
         {
           "workCenterId": "wc-washing",
@@ -3286,7 +3334,7 @@
     "cancelledAt": null,
     "createdAt": "2026-12-09T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-12-10T10:00:00"
+    "updatedAt": "2026-12-11T08:15:00"
   },
   {
     "id": "po-n11",
@@ -3336,7 +3384,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n11-c2",
@@ -3359,7 +3408,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n11-c3",
@@ -3382,7 +3432,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n11-c4",
@@ -3403,7 +3454,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -3565,8 +3617,185 @@
     "updatedAt": "2026-12-12T10:00:00"
   },
   {
-    "id": "po-n12",
+    "id": "po-n11-sub12",
     "number": "MO-2026-000013",
+    "date": "2026-12-11",
+    "organizationId": "org-hq",
+    "productItemId": "itm-oconc",
+    "bomId": "bom-oconc-1",
+    "qty": 264,
+    "uomId": "uom-l",
+    "plannedStart": "2026-12-11",
+    "plannedEnd": "2026-12-12",
+    "priority": "normal",
+    "receiptWarehouseId": "wh-raw",
+    "source": "parent_order",
+    "salesOrderRef": null,
+    "parentOrderId": "po-n11",
+    "parentComponentLineId": "po-n11-c1",
+    "status": "produced",
+    "noReservation": false,
+    "noReservationBy": null,
+    "notes": "",
+    "rules": {
+      "consumptionPolicy": "strict",
+      "issueTolerancePct": 5,
+      "overproductionPct": 0,
+      "readiness": "all_materials",
+      "productScrapPct": 0
+    },
+    "components": [
+      {
+        "id": "po-n11-sub12-c1",
+        "bomComponentId": "bc-001",
+        "seq": 10,
+        "itemId": "itm-orange",
+        "uomId": "uom-kg",
+        "stockFactor": 1,
+        "plannedQty": 528,
+        "reservedQty": 0,
+        "issuedQty": 528,
+        "returnedQty": 0,
+        "issueWarehouseId": "wh-raw",
+        "issueMethod": "manual",
+        "bomOperationSeq": 10,
+        "substitutes": [
+          {
+            "itemId": "itm-orange-b",
+            "equivalentQty": 1.2,
+            "uomId": "uom-kg",
+            "priority": 1,
+            "notes": "عند نفاد الصنف أ؛ عصيره أقل"
+          }
+        ],
+        "substitutionStrategy": "auto_by_availability",
+        "pinnedBatchId": null,
+        "fromPhantom": [],
+        "isUnplanned": false,
+        "substituteForLineId": null,
+        "substitutedQty": 0
+      }
+    ],
+    "workOrders": [
+      {
+        "seq": 10,
+        "operationId": "op-juicing",
+        "name": "عصر",
+        "workCenterId": "wc-juicers",
+        "plannedRunH": 2.64,
+        "plannedWaitH": 0,
+        "plannedMachineH": 2.64,
+        "plannedSetupH": 1,
+        "workers": 2,
+        "qualityFormId": null,
+        "status": "done",
+        "actual": {
+          "good": 264,
+          "scrap": 0,
+          "runH": 2.64,
+          "machineH": 2.64,
+          "setupH": 0.5,
+          "cleanupH": 0.5
+        }
+      }
+    ],
+    "byProducts": [
+      {
+        "itemId": "itm-peel",
+        "uomId": "uom-kg",
+        "plannedQty": 211.2,
+        "receivedQty": 211.2,
+        "costSharePct": 10
+      }
+    ],
+    "plannedCost": {
+      "materials": [
+        {
+          "lineId": "po-n11-sub12-c1",
+          "itemId": "itm-orange",
+          "qty": 528,
+          "uomId": "uom-kg",
+          "unitCost": 3,
+          "amount": 1584
+        }
+      ],
+      "resources": [
+        {
+          "seq": 10,
+          "workCenterId": "wc-juicers",
+          "runLabor": 105.6,
+          "runMachine": 158.4,
+          "setupLabor": 40,
+          "setupMachine": 60
+        }
+      ],
+      "overheadLines": [
+        {
+          "rateId": "oh-admin",
+          "code": "OH-ADMIN",
+          "name": "إدارة المصنع",
+          "basis": "labor_cost",
+          "rate": 10,
+          "absorptionAccount": "5940",
+          "costCenterId": "cc-admin",
+          "baseAmount": 145.6,
+          "amount": 14.56
+        },
+        {
+          "rateId": "oh-electricity",
+          "code": "OH-ELEC",
+          "name": "كهرباء",
+          "basis": "machine_hours",
+          "rate": 16,
+          "absorptionAccount": "5930",
+          "costCenterId": "cc-plant",
+          "baseAmount": 3.64,
+          "amount": 58.24
+        }
+      ],
+      "byProducts": [
+        {
+          "itemId": "itm-peel",
+          "qty": 211.2,
+          "uomId": "uom-kg",
+          "sharePct": 10,
+          "amount": 202.08,
+          "unitCost": 0.956818
+        }
+      ],
+      "totals": {
+        "materials": 1584,
+        "labor": 145.6,
+        "machine": 218.4,
+        "overhead": 72.8,
+        "total": 2020.8,
+        "byProducts": 202.08,
+        "net": 1818.72
+      },
+      "unitCost": 6.889091,
+      "plannedRates": [
+        {
+          "workCenterId": "wc-juicers",
+          "laborRatePerHour": 20,
+          "machineRatePerHour": 60
+        }
+      ]
+    },
+    "plannedProductionQty": 264,
+    "receivedQty": 264,
+    "scrapQty": 0,
+    "releasedAt": "2026-12-11T09:00:00",
+    "releasedBy": "مصطفى العبيدي",
+    "producedAt": "2026-12-12T16:00:00",
+    "closedAt": null,
+    "cancelledAt": null,
+    "createdAt": "2026-12-11T09:00:00",
+    "createdBy": "مصطفى العبيدي",
+    "updatedAt": "2026-12-12T16:00:00"
+  },
+  {
+    "id": "po-n12",
+    "number": "MO-2026-000014",
     "date": "2026-12-12",
     "organizationId": "org-hq",
     "productItemId": "itm-mj250",
@@ -3612,7 +3841,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c2",
@@ -3622,8 +3852,8 @@
         "uomId": "uom-l",
         "stockFactor": 1,
         "plannedQty": 309,
-        "reservedQty": 309,
-        "issuedQty": 0,
+        "reservedQty": 0,
+        "issuedQty": 309,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -3633,7 +3863,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c3",
@@ -3654,7 +3885,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c4",
@@ -3675,7 +3907,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c5",
@@ -3698,7 +3931,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c6",
@@ -3721,7 +3955,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n12-c7",
@@ -3742,7 +3977,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -3842,8 +4078,8 @@
           "itemId": "itm-citric",
           "qty": 2.06,
           "uomId": "uom-kg",
-          "unitCost": 4.5,
-          "amount": 9.27
+          "unitCost": 4.530298,
+          "amount": 9.33
         },
         {
           "lineId": "po-n12-c5",
@@ -3922,15 +4158,15 @@
       ],
       "byProducts": [],
       "totals": {
-        "materials": 1489.51,
+        "materials": 1489.57,
         "labor": 903.4,
         "machine": 1232.4,
         "overhead": 468.42,
-        "total": 4093.73,
+        "total": 4093.79,
         "byProducts": 0,
-        "net": 4093.73
+        "net": 4093.79
       },
-      "unitCost": 2.046865,
+      "unitCost": 2.046895,
       "plannedRates": [
         {
           "workCenterId": "wc-mixing",
@@ -3958,7 +4194,7 @@
   },
   {
     "id": "po-n13",
-    "number": "MO-2026-000014",
+    "number": "MO-2026-000015",
     "date": "2026-12-12",
     "organizationId": "org-hq",
     "productItemId": "itm-aj1l",
@@ -4007,7 +4243,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13-c2",
@@ -4028,7 +4265,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13-c3",
@@ -4052,7 +4290,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13-c4",
@@ -4076,7 +4315,8 @@
           "BOM-PT-KIT"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13-c5",
@@ -4099,7 +4339,8 @@
           "BOM-PT-PACK"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -4191,8 +4432,8 @@
           "itemId": "itm-citric",
           "qty": 1.8,
           "uomId": "uom-kg",
-          "unitCost": 4.5,
-          "amount": 8.1
+          "unitCost": 4.530298,
+          "amount": 8.15
         },
         {
           "lineId": "po-n13-c3",
@@ -4291,15 +4532,15 @@
         }
       ],
       "totals": {
-        "materials": 1160.64,
+        "materials": 1160.69,
         "labor": 728.75,
         "machine": 742.5,
         "overhead": 365.75,
-        "total": 2997.64,
+        "total": 2997.69,
         "byProducts": 149.88,
-        "net": 2847.76
+        "net": 2847.81
       },
-      "unitCost": 4.746267,
+      "unitCost": 4.74635,
       "plannedRates": [
         {
           "workCenterId": "wc-washing",
@@ -4332,7 +4573,7 @@
   },
   {
     "id": "po-n13b",
-    "number": "MO-2026-000015",
+    "number": "MO-2026-000016",
     "date": "2026-12-12",
     "organizationId": "org-hq",
     "productItemId": "itm-mj250",
@@ -4378,7 +4619,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c2",
@@ -4399,7 +4641,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c3",
@@ -4420,7 +4663,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c4",
@@ -4441,7 +4685,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c5",
@@ -4464,7 +4709,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c6",
@@ -4487,7 +4733,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n13b-c7",
@@ -4508,7 +4755,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -4608,8 +4856,8 @@
           "itemId": "itm-citric",
           "qty": 0.618,
           "uomId": "uom-kg",
-          "unitCost": 4.5,
-          "amount": 2.78
+          "unitCost": 4.530298,
+          "amount": 2.8
         },
         {
           "lineId": "po-n13b-c5",
@@ -4688,15 +4936,15 @@
       ],
       "byProducts": [],
       "totals": {
-        "materials": 447.83,
+        "materials": 447.85,
         "labor": 341.02,
         "machine": 453.72,
         "overhead": 169.92,
-        "total": 1412.49,
+        "total": 1412.51,
         "byProducts": 0,
-        "net": 1412.49
+        "net": 1412.51
       },
-      "unitCost": 2.35415,
+      "unitCost": 2.354183,
       "plannedRates": [
         {
           "workCenterId": "wc-mixing",
@@ -4724,7 +4972,7 @@
   },
   {
     "id": "po-n14",
-    "number": "MO-2026-000016",
+    "number": "MO-2026-000017",
     "date": "2026-12-13",
     "organizationId": "org-hq",
     "productItemId": "itm-oj250",
@@ -4759,7 +5007,7 @@
         "uomId": "uom-l",
         "stockFactor": 1,
         "plannedQty": 600,
-        "reservedQty": 386,
+        "reservedQty": 0,
         "issuedQty": 0,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
@@ -4770,7 +5018,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n14-c2",
@@ -4791,7 +5040,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n14-c3",
@@ -4814,7 +5064,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n14-c4",
@@ -4837,7 +5088,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n14-c5",
@@ -4858,7 +5110,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -5028,13 +5281,13 @@
     "updatedAt": "2026-12-13T09:00:00"
   },
   {
-    "id": "po-n14-sub16",
-    "number": "MO-2026-000017",
+    "id": "po-n14-sub17",
+    "number": "MO-2026-000018",
     "date": "2026-12-13",
     "organizationId": "org-hq",
     "productItemId": "itm-oconc",
     "bomId": "bom-oconc-1",
-    "qty": 214,
+    "qty": 600,
     "uomId": "uom-l",
     "plannedStart": "2026-12-13",
     "plannedEnd": "2026-12-18",
@@ -5057,14 +5310,14 @@
     },
     "components": [
       {
-        "id": "po-n14-sub16-c1",
+        "id": "po-n14-sub17-c1",
         "bomComponentId": "bc-001",
         "seq": 10,
         "itemId": "itm-orange",
         "uomId": "uom-kg",
         "stockFactor": 1,
-        "plannedQty": 428,
-        "reservedQty": 428,
+        "plannedQty": 1200,
+        "reservedQty": 1200,
         "issuedQty": 0,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
@@ -5083,7 +5336,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -5092,9 +5346,9 @@
         "operationId": "op-juicing",
         "name": "عصر",
         "workCenterId": "wc-juicers",
-        "plannedRunH": 2.14,
+        "plannedRunH": 6,
         "plannedWaitH": 0,
-        "plannedMachineH": 2.14,
+        "plannedMachineH": 6,
         "plannedSetupH": 1,
         "workers": 2,
         "qualityFormId": null,
@@ -5113,7 +5367,7 @@
       {
         "itemId": "itm-peel",
         "uomId": "uom-kg",
-        "plannedQty": 171.2,
+        "plannedQty": 480,
         "receivedQty": 0,
         "costSharePct": 10
       }
@@ -5121,20 +5375,20 @@
     "plannedCost": {
       "materials": [
         {
-          "lineId": "po-n14-sub16-c1",
+          "lineId": "po-n14-sub17-c1",
           "itemId": "itm-orange",
-          "qty": 428,
+          "qty": 1200,
           "uomId": "uom-kg",
           "unitCost": 3,
-          "amount": 1284
+          "amount": 3600
         }
       ],
       "resources": [
         {
           "seq": 10,
           "workCenterId": "wc-juicers",
-          "runLabor": 85.6,
-          "runMachine": 128.4,
+          "runLabor": 240,
+          "runMachine": 360,
           "setupLabor": 40,
           "setupMachine": 60
         }
@@ -5148,8 +5402,8 @@
           "rate": 10,
           "absorptionAccount": "5940",
           "costCenterId": "cc-admin",
-          "baseAmount": 125.6,
-          "amount": 12.56
+          "baseAmount": 280,
+          "amount": 28
         },
         {
           "rateId": "oh-electricity",
@@ -5159,30 +5413,30 @@
           "rate": 16,
           "absorptionAccount": "5930",
           "costCenterId": "cc-plant",
-          "baseAmount": 3.14,
-          "amount": 50.24
+          "baseAmount": 7,
+          "amount": 112
         }
       ],
       "byProducts": [
         {
           "itemId": "itm-peel",
-          "qty": 171.2,
+          "qty": 480,
           "uomId": "uom-kg",
           "sharePct": 10,
-          "amount": 166.08,
-          "unitCost": 0.970093
+          "amount": 444,
+          "unitCost": 0.925
         }
       ],
       "totals": {
-        "materials": 1284,
-        "labor": 125.6,
-        "machine": 188.4,
-        "overhead": 62.8,
-        "total": 1660.8,
-        "byProducts": 166.08,
-        "net": 1494.72
+        "materials": 3600,
+        "labor": 280,
+        "machine": 420,
+        "overhead": 140,
+        "total": 4440,
+        "byProducts": 444,
+        "net": 3996
       },
-      "unitCost": 6.984673,
+      "unitCost": 6.66,
       "plannedRates": [
         {
           "workCenterId": "wc-juicers",
@@ -5191,7 +5445,7 @@
         }
       ]
     },
-    "plannedProductionQty": 214,
+    "plannedProductionQty": 600,
     "receivedQty": 0,
     "scrapQty": 0,
     "releasedAt": "2026-12-13T09:00:00",
@@ -5205,7 +5459,7 @@
   },
   {
     "id": "po-n15",
-    "number": "MO-2026-000018",
+    "number": "MO-2026-000019",
     "date": "2026-12-14",
     "organizationId": "org-hq",
     "productItemId": "itm-mj250",
@@ -5251,7 +5505,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c2",
@@ -5272,7 +5527,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c3",
@@ -5293,7 +5549,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c4",
@@ -5314,7 +5571,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c5",
@@ -5337,7 +5595,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c6",
@@ -5360,7 +5619,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n15-c7",
@@ -5381,7 +5641,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -5481,8 +5742,8 @@
           "itemId": "itm-citric",
           "qty": 1.545,
           "uomId": "uom-kg",
-          "unitCost": 4.5,
-          "amount": 6.95
+          "unitCost": 4.530298,
+          "amount": 7
         },
         {
           "lineId": "po-n15-c5",
@@ -5561,15 +5822,15 @@
       ],
       "byProducts": [],
       "totals": {
-        "materials": 1117.48,
+        "materials": 1117.53,
         "labor": 702.55,
         "machine": 954.3,
         "overhead": 361.82,
-        "total": 3136.15,
+        "total": 3136.2,
         "byProducts": 0,
-        "net": 3136.15
+        "net": 3136.2
       },
-      "unitCost": 2.090767,
+      "unitCost": 2.0908,
       "plannedRates": [
         {
           "workCenterId": "wc-mixing",
@@ -5597,7 +5858,7 @@
   },
   {
     "id": "po-n16",
-    "number": "MO-2026-000019",
+    "number": "MO-2026-000020",
     "date": "2026-12-14",
     "organizationId": "org-hq",
     "productItemId": "itm-oconc",
@@ -5651,7 +5912,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -5773,7 +6035,7 @@
   },
   {
     "id": "po-demo",
-    "number": "MO-2026-000020",
+    "number": "MO-2026-000021",
     "date": "2026-12-14",
     "organizationId": "org-hq",
     "productItemId": "itm-oj250",
@@ -5811,7 +6073,7 @@
   },
   {
     "id": "po-n18",
-    "number": "MO-2026-000021",
+    "number": "MO-2026-000022",
     "date": "2026-12-15",
     "organizationId": "org-hq",
     "productItemId": "itm-oj250",
@@ -5857,7 +6119,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n18-c2",
@@ -5878,7 +6141,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n18-c3",
@@ -5901,7 +6165,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n18-c4",
@@ -5924,7 +6189,8 @@
           "BOM-PK-01"
         ],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       },
       {
         "id": "po-n18-c5",
@@ -5945,7 +6211,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -6115,8 +6382,8 @@
     "updatedAt": "2026-12-15T09:00:00"
   },
   {
-    "id": "po-n18-sub21",
-    "number": "MO-2026-000022",
+    "id": "po-n18-sub22",
+    "number": "MO-2026-000023",
     "date": "2026-12-15",
     "organizationId": "org-hq",
     "productItemId": "itm-oconc",
@@ -6144,14 +6411,14 @@
     },
     "components": [
       {
-        "id": "po-n18-sub21-c1",
+        "id": "po-n18-sub22-c1",
         "bomComponentId": "bc-001",
         "seq": 10,
         "itemId": "itm-orange",
         "uomId": "uom-kg",
         "stockFactor": 1,
         "plannedQty": 320,
-        "reservedQty": 320,
+        "reservedQty": 272,
         "issuedQty": 0,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
@@ -6170,7 +6437,8 @@
         "pinnedBatchId": null,
         "fromPhantom": [],
         "isUnplanned": false,
-        "substituteForLineId": null
+        "substituteForLineId": null,
+        "substitutedQty": 0
       }
     ],
     "workOrders": [
@@ -6208,7 +6476,7 @@
     "plannedCost": {
       "materials": [
         {
-          "lineId": "po-n18-sub21-c1",
+          "lineId": "po-n18-sub22-c1",
           "itemId": "itm-orange",
           "qty": 320,
           "uomId": "uom-kg",
@@ -6292,7 +6560,7 @@
   },
   {
     "id": "po-n19",
-    "number": "MO-2026-000023",
+    "number": "MO-2026-000024",
     "date": "2026-12-15",
     "organizationId": "org-hq",
     "productItemId": "itm-mj250",
@@ -6330,7 +6598,7 @@
   },
   {
     "id": "po-n20",
-    "number": "MO-2026-000024",
+    "number": "MO-2026-000025",
     "date": "2026-12-15",
     "organizationId": "org-hq",
     "productItemId": "itm-aj1l",
@@ -6368,7 +6636,7 @@
   },
   {
     "id": "po-n21",
-    "number": "MO-2026-000025",
+    "number": "MO-2026-000026",
     "date": "2026-12-15",
     "organizationId": "org-hq",
     "productItemId": "itm-oj250",

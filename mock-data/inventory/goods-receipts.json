@@ -1,0 +1,692 @@
+[
+  {
+    "id": "gr-s0003",
+    "number": "GR-2026-000001",
+    "date": "2026-11-02",
+    "postedAt": "2026-11-02T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n01",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0005",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-oconc",
+        "qty": 300,
+        "uomId": "uom-l",
+        "stockQty": 300,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-s0004",
+            "qty": 300,
+            "unitCost": 6.84
+          }
+        ],
+        "unitCost": 6.84,
+        "amount": 2052
+      },
+      {
+        "id": "grl-s0007",
+        "role": "by_product",
+        "componentLineId": null,
+        "itemId": "itm-peel",
+        "qty": 240,
+        "uomId": "uom-kg",
+        "stockQty": 240,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "unitCost": 0.95,
+        "amount": 228
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000002",
+      "date": "2026-11-02",
+      "ref": "MO-2026-000001",
+      "lines": [
+        {
+          "account": "1141",
+          "debit": 2280,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 2280,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 2280,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0015",
+    "number": "GR-2026-000002",
+    "date": "2026-11-05",
+    "postedAt": "2026-11-05T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n02",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0018",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-oj250",
+        "qty": 2000,
+        "uomId": "uom-can",
+        "stockQty": 2000,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0016",
+            "qty": 2000
+          }
+        ],
+        "layers": [],
+        "unitCost": 3.0135,
+        "amount": 6027
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000005",
+      "date": "2026-11-05",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 6027,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 6027,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 6027,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0028",
+    "number": "GR-2026-000003",
+    "date": "2026-11-11",
+    "postedAt": "2026-11-11T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n03",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0031",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-mj250",
+        "qty": 1488,
+        "uomId": "uom-can",
+        "stockQty": 1488,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0029",
+            "qty": 1488
+          }
+        ],
+        "layers": [],
+        "unitCost": 2.090766,
+        "amount": 3111.06
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000008",
+      "date": "2026-11-11",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 3111.06,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 3111.06,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 3111.06,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0039",
+    "number": "GR-2026-000004",
+    "date": "2026-11-18",
+    "postedAt": "2026-11-18T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n04",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0042",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-aj1l",
+        "qty": 800,
+        "uomId": "uom-bottle",
+        "stockQty": 800,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0040",
+            "qty": 800
+          }
+        ],
+        "layers": [],
+        "unitCost": 6.1,
+        "amount": 4880
+      },
+      {
+        "id": "grl-s0044",
+        "role": "by_product",
+        "componentLineId": null,
+        "itemId": "itm-pomace",
+        "qty": 440,
+        "uomId": "uom-kg",
+        "stockQty": 440,
+        "warehouseId": "wh-fg",
+        "batches": [],
+        "layers": [],
+        "unitCost": 0.440977,
+        "amount": 194.03
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000011",
+      "date": "2026-11-18",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 5074.03,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 5074.03,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 5074.03,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0047",
+    "number": "GR-2026-000005",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n06-sub6",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0049",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-oconc",
+        "qty": 300,
+        "uomId": "uom-l",
+        "stockQty": 300,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-s0048",
+            "qty": 300,
+            "unitCost": 6.84
+          }
+        ],
+        "unitCost": 6.84,
+        "amount": 2052
+      },
+      {
+        "id": "grl-s0051",
+        "role": "by_product",
+        "componentLineId": null,
+        "itemId": "itm-peel",
+        "qty": 240,
+        "uomId": "uom-kg",
+        "stockQty": 240,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "unitCost": 0.95,
+        "amount": 228
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000013",
+      "date": "2026-12-02",
+      "ref": "MO-2026-000007",
+      "lines": [
+        {
+          "account": "1141",
+          "debit": 2280,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 2280,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 2280,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0059",
+    "number": "GR-2026-000006",
+    "date": "2026-12-03",
+    "postedAt": "2026-12-03T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n06",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0062",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-oj250",
+        "qty": 1492,
+        "uomId": "uom-can",
+        "stockQty": 1492,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0060",
+            "qty": 1492
+          }
+        ],
+        "layers": [],
+        "unitCost": 3.231334,
+        "amount": 4821.15
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000016",
+      "date": "2026-12-03",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 4821.15,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 4821.15,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 4821.15,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0063",
+    "number": "GR-2026-000007",
+    "date": "2026-12-03",
+    "postedAt": "2026-12-03T17:00:00",
+    "postedBy": "عمار الدليمي",
+    "kind": "component_return",
+    "productionOrderId": "po-n06",
+    "isLastReceipt": false,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0065",
+        "role": "component",
+        "componentLineId": "po-n06-c2",
+        "itemId": "itm-sugar",
+        "qty": 2,
+        "uomId": "uom-kg",
+        "stockQty": 2,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "unitCost": 3,
+        "amount": 6
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000017",
+      "date": "2026-12-03",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1141",
+          "debit": 6,
+          "credit": 0,
+          "memo": "إرجاع مكوّنات"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 6,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 6,
+    "notes": "متبقٍ على خط الخلط بعد التشغيلة"
+  },
+  {
+    "id": "gr-s0075",
+    "number": "GR-2026-000008",
+    "date": "2026-12-05",
+    "postedAt": "2026-12-05T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n07",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0078",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-mj250",
+        "qty": 1000,
+        "uomId": "uom-can",
+        "stockQty": 1000,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0076",
+            "qty": 1000
+          }
+        ],
+        "layers": [],
+        "unitCost": 2.17857,
+        "amount": 2178.57
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000020",
+      "date": "2026-12-05",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 2178.57,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 2178.57,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 2178.57,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0079",
+    "number": "GR-2026-000009",
+    "date": "2026-12-08",
+    "postedAt": "2026-12-08T11:30:00",
+    "postedBy": "عمار الدليمي",
+    "kind": "other_receipt",
+    "productionOrderId": null,
+    "isLastReceipt": false,
+    "sourceRef": "PO-2026-000148 — شركة الرافدين للمواد الغذائية",
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0081",
+        "role": "other",
+        "componentLineId": null,
+        "itemId": "itm-citric",
+        "qty": 50,
+        "uomId": "uom-kg",
+        "stockQty": 50,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "unitCost": 4.6,
+        "amount": 230
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000021",
+      "date": "2026-12-08",
+      "ref": "PO-2026-000148 — شركة الرافدين للمواد الغذائية",
+      "lines": [
+        {
+          "account": "1141",
+          "debit": 230,
+          "credit": 0,
+          "memo": "إدخال مخزني (شراء)"
+        },
+        {
+          "account": "2110",
+          "debit": 0,
+          "credit": 230,
+          "memo": "الموردون"
+        }
+      ]
+    },
+    "amount": 230,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0084",
+    "number": "GR-2026-000010",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n10",
+    "isLastReceipt": false,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0087",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-aj1l",
+        "qty": 480,
+        "uomId": "uom-bottle",
+        "stockQty": 480,
+        "warehouseId": "wh-fg",
+        "batches": [
+          {
+            "batchId": "bt-s0085",
+            "qty": 480
+          }
+        ],
+        "layers": [],
+        "unitCost": 6.1,
+        "amount": 2928
+      },
+      {
+        "id": "grl-s0089",
+        "role": "by_product",
+        "componentLineId": null,
+        "itemId": "itm-pomace",
+        "qty": 264,
+        "uomId": "uom-kg",
+        "stockQty": 264,
+        "warehouseId": "wh-fg",
+        "batches": [],
+        "layers": [],
+        "unitCost": 0.427803,
+        "amount": 112.94
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000023",
+      "date": "2026-12-15",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1142",
+          "debit": 3040.94,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 3040.94,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 3040.94,
+    "notes": ""
+  },
+  {
+    "id": "gr-s0096",
+    "number": "GR-2026-000011",
+    "date": "2026-12-12",
+    "postedAt": "2026-12-12T16:00:00",
+    "postedBy": "رسل الخفاجي",
+    "kind": "production_receipt",
+    "productionOrderId": "po-n11-sub12",
+    "isLastReceipt": true,
+    "sourceRef": null,
+    "backflushIssueId": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "grl-s0098",
+        "role": "product",
+        "componentLineId": null,
+        "itemId": "itm-oconc",
+        "qty": 264,
+        "uomId": "uom-l",
+        "stockQty": 264,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-s0097",
+            "qty": 264,
+            "unitCost": 6.889091
+          }
+        ],
+        "unitCost": 6.889091,
+        "amount": 1818.72
+      },
+      {
+        "id": "grl-s0100",
+        "role": "by_product",
+        "componentLineId": null,
+        "itemId": "itm-peel",
+        "qty": 211.2,
+        "uomId": "uom-kg",
+        "stockQty": 211.2,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "unitCost": 0.956818,
+        "amount": 202.08
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000027",
+      "date": "2026-12-12",
+      "ref": "MO-2026-000013",
+      "lines": [
+        {
+          "account": "1141",
+          "debit": 2020.8,
+          "credit": 0,
+          "memo": "استلام إنتاج"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 2020.8,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "amount": 2020.8,
+    "notes": ""
+  }
+]

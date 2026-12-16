@@ -1,0 +1,1400 @@
+[
+  {
+    "id": "gi-s0001",
+    "number": "GI-2026-000001",
+    "date": "2026-11-02",
+    "postedAt": "2026-11-02T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n01",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0002",
+        "componentLineId": "po-n01-c1",
+        "itemId": "itm-orange",
+        "qty": 600,
+        "uomId": "uom-kg",
+        "stockQty": 600,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 1800,
+        "reservedUsed": 600
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000001",
+      "date": "2026-11-02",
+      "ref": "MO-2026-000001",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1800,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 1800,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 1800,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0008",
+    "number": "GI-2026-000002",
+    "date": "2026-11-04",
+    "postedAt": "2026-11-04T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n02",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0009",
+        "componentLineId": "po-n02-c1",
+        "itemId": "itm-oconc",
+        "qty": 400,
+        "uomId": "uom-l",
+        "stockQty": 400,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-open-oconc",
+            "qty": 100,
+            "unitCost": 8
+          },
+          {
+            "layerId": "lay-s0004",
+            "qty": 300,
+            "unitCost": 6.84
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 7.13,
+        "amount": 2852,
+        "reservedUsed": 400
+      },
+      {
+        "id": "gil-s0010",
+        "componentLineId": "po-n02-c2",
+        "itemId": "itm-sugar",
+        "qty": 40,
+        "uomId": "uom-kg",
+        "stockQty": 40,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 120,
+        "reservedUsed": 40
+      },
+      {
+        "id": "gil-s0011",
+        "componentLineId": "po-n02-c5",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000003",
+      "date": "2026-11-04",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 2973,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 2973,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 2973,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0012",
+    "number": "GI-2026-000003",
+    "date": "2026-11-04",
+    "postedAt": "2026-11-04T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n02",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0013",
+        "componentLineId": "po-n02-c3",
+        "itemId": "itm-can",
+        "qty": 2020,
+        "uomId": "uom-pc",
+        "stockQty": 2020,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.4,
+        "amount": 808,
+        "reservedUsed": 2020
+      },
+      {
+        "id": "gil-s0014",
+        "componentLineId": "po-n02-c4",
+        "itemId": "itm-straw",
+        "qty": 2000,
+        "uomId": "uom-pc",
+        "stockQty": 2000,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.05,
+        "amount": 100,
+        "reservedUsed": 2000
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000004",
+      "date": "2026-11-04",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 908,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 908,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 908,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0019",
+    "number": "GI-2026-000004",
+    "date": "2026-11-10",
+    "postedAt": "2026-11-10T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n03",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0020",
+        "componentLineId": "po-n03-c1",
+        "itemId": "itm-mango-pulp",
+        "qty": 139.05,
+        "uomId": "uom-kg",
+        "stockQty": 139.05,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-mango-pulp-1",
+            "qty": 139.05
+          }
+        ],
+        "layers": [
+          {
+            "layerId": "lay-open-mango-pulp",
+            "qty": 139.05,
+            "unitCost": 2.4
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 2.4,
+        "amount": 333.72,
+        "reservedUsed": 139.05
+      },
+      {
+        "id": "gil-s0021",
+        "componentLineId": "po-n03-c3",
+        "itemId": "itm-sugar",
+        "qty": 23.175,
+        "uomId": "uom-kg",
+        "stockQty": 23.175,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 69.53,
+        "reservedUsed": 23.175
+      },
+      {
+        "id": "gil-s0022",
+        "componentLineId": "po-n03-c7",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000006",
+      "date": "2026-11-10",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 404.25,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 404.25,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 404.25,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0023",
+    "number": "GI-2026-000005",
+    "date": "2026-11-10",
+    "postedAt": "2026-11-10T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n03",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0024",
+        "componentLineId": "po-n03-c2",
+        "itemId": "itm-water",
+        "qty": 231.75,
+        "uomId": "uom-l",
+        "stockQty": 231.75,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.02,
+        "amount": 4.64,
+        "reservedUsed": 231.75
+      },
+      {
+        "id": "gil-s0025",
+        "componentLineId": "po-n03-c4",
+        "itemId": "itm-citric",
+        "qty": 1.545,
+        "uomId": "uom-kg",
+        "stockQty": 1.545,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 4.5,
+        "amount": 6.95,
+        "reservedUsed": 1.545
+      },
+      {
+        "id": "gil-s0026",
+        "componentLineId": "po-n03-c5",
+        "itemId": "itm-can",
+        "qty": 1561,
+        "uomId": "uom-pc",
+        "stockQty": 1561,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.4,
+        "amount": 624.4,
+        "reservedUsed": 1561
+      },
+      {
+        "id": "gil-s0027",
+        "componentLineId": "po-n03-c6",
+        "itemId": "itm-straw",
+        "qty": 1545,
+        "uomId": "uom-pc",
+        "stockQty": 1545,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.05,
+        "amount": 77.25,
+        "reservedUsed": 1545
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000007",
+      "date": "2026-11-10",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 713.24,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 713.24,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 713.24,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0032",
+    "number": "GI-2026-000006",
+    "date": "2026-11-17",
+    "postedAt": "2026-11-17T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n04",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0033",
+        "componentLineId": "po-n04-c1",
+        "itemId": "itm-apple",
+        "qty": 1280,
+        "uomId": "uom-kg",
+        "stockQty": 1280,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-apple-1",
+            "qty": 1280
+          }
+        ],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1.1,
+        "amount": 1408,
+        "reservedUsed": 1280
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000009",
+      "date": "2026-11-17",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1408,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 1408,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 1408,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0034",
+    "number": "GI-2026-000007",
+    "date": "2026-11-17",
+    "postedAt": "2026-11-17T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n04",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0035",
+        "componentLineId": "po-n04-c2",
+        "itemId": "itm-citric",
+        "qty": 2.4,
+        "uomId": "uom-kg",
+        "stockQty": 2.4,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 4.5,
+        "amount": 10.8,
+        "reservedUsed": 2.4
+      },
+      {
+        "id": "gil-s0036",
+        "componentLineId": "po-n04-c3",
+        "itemId": "itm-pet1l",
+        "qty": 804,
+        "uomId": "uom-pc",
+        "stockQty": 804,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.12,
+        "amount": 96.48,
+        "reservedUsed": 804
+      },
+      {
+        "id": "gil-s0037",
+        "componentLineId": "po-n04-c4",
+        "itemId": "itm-cap",
+        "qty": 808,
+        "uomId": "uom-pc",
+        "stockQty": 808,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.03,
+        "amount": 24.24,
+        "reservedUsed": 808
+      },
+      {
+        "id": "gil-s0038",
+        "componentLineId": "po-n04-c5",
+        "itemId": "itm-batchlabel",
+        "qty": 8,
+        "uomId": "uom-pc",
+        "stockQty": 8,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 8,
+        "reservedUsed": 8
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000010",
+      "date": "2026-11-17",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 139.52,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 139.52,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 139.52,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0045",
+    "number": "GI-2026-000008",
+    "date": "2026-12-01",
+    "postedAt": "2026-12-01T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n06-sub6",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0046",
+        "componentLineId": "po-n06-sub6-c1",
+        "itemId": "itm-orange",
+        "qty": 600,
+        "uomId": "uom-kg",
+        "stockQty": 600,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 1800,
+        "reservedUsed": 600
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000012",
+      "date": "2026-12-01",
+      "ref": "MO-2026-000007",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1800,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 1800,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 1800,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0052",
+    "number": "GI-2026-000009",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n06",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0053",
+        "componentLineId": "po-n06-c1",
+        "itemId": "itm-oconc",
+        "qty": 300,
+        "uomId": "uom-l",
+        "stockQty": 300,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-s0048",
+            "qty": 300,
+            "unitCost": 6.84
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 6.84,
+        "amount": 2052,
+        "reservedUsed": 300
+      },
+      {
+        "id": "gil-s0054",
+        "componentLineId": "po-n06-c2",
+        "itemId": "itm-sugar",
+        "qty": 30,
+        "uomId": "uom-kg",
+        "stockQty": 30,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 90,
+        "reservedUsed": 30
+      },
+      {
+        "id": "gil-s0055",
+        "componentLineId": "po-n06-c5",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000014",
+      "date": "2026-12-02",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 2143,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 2143,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 2143,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0056",
+    "number": "GI-2026-000010",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n06",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0057",
+        "componentLineId": "po-n06-c3",
+        "itemId": "itm-can",
+        "qty": 1515,
+        "uomId": "uom-pc",
+        "stockQty": 1515,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.4,
+        "amount": 606,
+        "reservedUsed": 1515
+      },
+      {
+        "id": "gil-s0058",
+        "componentLineId": "po-n06-c4",
+        "itemId": "itm-straw",
+        "qty": 1500,
+        "uomId": "uom-pc",
+        "stockQty": 1500,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.05,
+        "amount": 75,
+        "reservedUsed": 1500
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000015",
+      "date": "2026-12-02",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 681,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 681,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 681,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0066",
+    "number": "GI-2026-000011",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n07",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0067",
+        "componentLineId": "po-n07-c1",
+        "itemId": "itm-mango-pulp",
+        "qty": 92.7,
+        "uomId": "uom-kg",
+        "stockQty": 92.7,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-mango-pulp-1",
+            "qty": 92.7
+          }
+        ],
+        "layers": [
+          {
+            "layerId": "lay-open-mango-pulp",
+            "qty": 92.7,
+            "unitCost": 2.4
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 2.4,
+        "amount": 222.48,
+        "reservedUsed": 92.7
+      },
+      {
+        "id": "gil-s0068",
+        "componentLineId": "po-n07-c3",
+        "itemId": "itm-sugar",
+        "qty": 15.45,
+        "uomId": "uom-kg",
+        "stockQty": 15.45,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 46.35,
+        "reservedUsed": 15.45
+      },
+      {
+        "id": "gil-s0069",
+        "componentLineId": "po-n07-c7",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000018",
+      "date": "2026-12-04",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 269.83,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 269.83,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 269.83,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0070",
+    "number": "GI-2026-000012",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n07",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0071",
+        "componentLineId": "po-n07-c2",
+        "itemId": "itm-water",
+        "qty": 154.5,
+        "uomId": "uom-l",
+        "stockQty": 154.5,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.02,
+        "amount": 3.09,
+        "reservedUsed": 154.5
+      },
+      {
+        "id": "gil-s0072",
+        "componentLineId": "po-n07-c4",
+        "itemId": "itm-citric",
+        "qty": 1.03,
+        "uomId": "uom-kg",
+        "stockQty": 1.03,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 4.5,
+        "amount": 4.64,
+        "reservedUsed": 1.03
+      },
+      {
+        "id": "gil-s0073",
+        "componentLineId": "po-n07-c5",
+        "itemId": "itm-can",
+        "qty": 1041,
+        "uomId": "uom-pc",
+        "stockQty": 1041,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.4,
+        "amount": 416.4,
+        "reservedUsed": 1041
+      },
+      {
+        "id": "gil-s0074",
+        "componentLineId": "po-n07-c6",
+        "itemId": "itm-straw",
+        "qty": 1030,
+        "uomId": "uom-pc",
+        "stockQty": 1030,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.05,
+        "amount": 51.5,
+        "reservedUsed": 1030
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000019",
+      "date": "2026-12-04",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 475.63,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 475.63,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 475.63,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0082",
+    "number": "GI-2026-000013",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n10",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0083",
+        "componentLineId": "po-n10-c1",
+        "itemId": "itm-apple",
+        "qty": 1920,
+        "uomId": "uom-kg",
+        "stockQty": 1920,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-apple-1",
+            "qty": 540
+          },
+          {
+            "batchId": "bt-open-apple-2",
+            "qty": 1380
+          }
+        ],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1.1,
+        "amount": 2112,
+        "reservedUsed": 1920
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000022",
+      "date": "2026-12-10",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 2112,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 2112,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 2112,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0090",
+    "number": "GI-2026-000014",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T13:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n10",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": "gi-s0092",
+    "lines": [
+      {
+        "id": "gil-s0091",
+        "componentLineId": "po-n10-c1",
+        "itemId": "itm-apple",
+        "qty": 20,
+        "uomId": "uom-kg",
+        "stockQty": 20,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-apple-2",
+            "qty": 20
+          }
+        ],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1.1,
+        "amount": 22,
+        "reservedUsed": 0
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000024",
+      "date": "2026-12-10",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 22,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 22,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 22,
+    "notes": "صرف إضافي"
+  },
+  {
+    "id": "gi-s0092",
+    "number": "GI-2026-000015",
+    "date": "2026-12-11",
+    "postedAt": "2026-12-11T08:15:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n10",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": true,
+    "correctsId": "gi-s0090",
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0091",
+        "componentLineId": "po-n10-c1",
+        "itemId": "itm-apple",
+        "qty": 20,
+        "uomId": "uom-kg",
+        "stockQty": 20,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-apple-2",
+            "qty": 20
+          }
+        ],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1.1,
+        "amount": 22,
+        "reservedUsed": 0
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000025",
+      "date": "2026-12-11",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 22,
+          "memo": "تصحيح JE-2026-000024"
+        },
+        {
+          "account": "1141",
+          "debit": 22,
+          "credit": 0,
+          "memo": "تصحيح JE-2026-000024"
+        }
+      ]
+    },
+    "amount": 22,
+    "notes": "صُرف بالخطأ: الكمية مصروفة في المستند السابق"
+  },
+  {
+    "id": "gi-s0094",
+    "number": "GI-2026-000016",
+    "date": "2026-12-11",
+    "postedAt": "2026-12-11T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n11-sub12",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0095",
+        "componentLineId": "po-n11-sub12-c1",
+        "itemId": "itm-orange",
+        "qty": 528,
+        "uomId": "uom-kg",
+        "stockQty": 528,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 1584,
+        "reservedUsed": 528
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000026",
+      "date": "2026-12-11",
+      "ref": "MO-2026-000013",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1584,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 1584,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 1584,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0101",
+    "number": "GI-2026-000017",
+    "date": "2026-12-12",
+    "postedAt": "2026-12-12T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n11",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0102",
+        "componentLineId": "po-n11-c1",
+        "itemId": "itm-oconc",
+        "qty": 264,
+        "uomId": "uom-l",
+        "stockQty": 264,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [
+          {
+            "layerId": "lay-s0097",
+            "qty": 264,
+            "unitCost": 6.889091
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 6.889091,
+        "amount": 1818.72,
+        "reservedUsed": 264
+      },
+      {
+        "id": "gil-s0103",
+        "componentLineId": "po-n11-c4",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000028",
+      "date": "2026-12-12",
+      "ref": "MO-2026-000012",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1819.72,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 1819.72,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 1819.72,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0104",
+    "number": "GI-2026-000018",
+    "date": "2026-12-13",
+    "postedAt": "2026-12-13T08:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n12",
+    "source": "manual",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0105",
+        "componentLineId": "po-n12-c1",
+        "itemId": "itm-mango-pulp",
+        "qty": 185.4,
+        "uomId": "uom-kg",
+        "stockQty": 185.4,
+        "warehouseId": "wh-cold",
+        "batches": [
+          {
+            "batchId": "bt-open-mango-pulp-1",
+            "qty": 185.4
+          }
+        ],
+        "layers": [
+          {
+            "layerId": "lay-open-mango-pulp",
+            "qty": 185.4,
+            "unitCost": 2.4
+          }
+        ],
+        "substituteForItemId": null,
+        "unitCost": 2.4,
+        "amount": 444.96,
+        "reservedUsed": 185.4
+      },
+      {
+        "id": "gil-s0106",
+        "componentLineId": "po-n12-c3",
+        "itemId": "itm-sugar",
+        "qty": 30.9,
+        "uomId": "uom-kg",
+        "stockQty": 30.9,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 3,
+        "amount": 92.7,
+        "reservedUsed": 30.9
+      },
+      {
+        "id": "gil-s0107",
+        "componentLineId": "po-n12-c7",
+        "itemId": "itm-batchlabel",
+        "qty": 1,
+        "uomId": "uom-pc",
+        "stockQty": 1,
+        "warehouseId": "wh-pack",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 1,
+        "amount": 1,
+        "reservedUsed": 1
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000029",
+      "date": "2026-12-13",
+      "ref": "MO-2026-000014",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 538.66,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 538.66,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 538.66,
+    "notes": ""
+  },
+  {
+    "id": "gi-s0108",
+    "number": "GI-2026-000019",
+    "date": "2026-12-13",
+    "postedAt": "2026-12-13T15:00:00",
+    "postedBy": "عمار الدليمي",
+    "baseType": "production_order",
+    "productionOrderId": "po-n12",
+    "source": "backflush",
+    "triggeredBy": null,
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "lines": [
+      {
+        "id": "gil-s0109",
+        "componentLineId": "po-n12-c2",
+        "itemId": "itm-water",
+        "qty": 309,
+        "uomId": "uom-l",
+        "stockQty": 309,
+        "warehouseId": "wh-raw",
+        "batches": [],
+        "layers": [],
+        "substituteForItemId": null,
+        "unitCost": 0.02,
+        "amount": 6.18,
+        "reservedUsed": 309
+      }
+    ],
+    "journal": {
+      "number": "JE-2026-000030",
+      "date": "2026-12-13",
+      "ref": "MO-2026-000014",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 6.18,
+          "credit": 0,
+          "memo": "صرف مواد للإنتاج"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 6.18,
+          "memo": "صرف مواد للإنتاج"
+        }
+      ]
+    },
+    "amount": 6.18,
+    "notes": ""
+  }
+]
