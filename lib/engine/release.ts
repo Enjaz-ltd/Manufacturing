@@ -82,6 +82,7 @@ export function buildSnapshot(order: ProductionOrder, bom: Bom, ctx: ReleaseCont
       fromPhantom: l.fromPhantom,
       isUnplanned: false,
       substituteForLineId: null,
+      substitutedQty: 0,
     };
   });
 

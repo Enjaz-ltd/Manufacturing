@@ -237,6 +237,8 @@ export interface OrderComponent {
   fromPhantom: string[];
   isUnplanned: boolean;
   substituteForLineId: string | null;
+  /** Original line: equivalent quantity covered by substitute issues, net of their returns (line unit) */
+  substitutedQty: number;
 }
 
 export interface WorkOrderActual {

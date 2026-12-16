@@ -14,8 +14,8 @@ export const isOpen = (o: Pick<ProductionOrder, "status">) => (OPEN_STATUSES as 
 /** Orders whose lines take part in reservation */
 const reserving = (o: ProductionOrder) => isOpen(o) && !o.noReservation;
 
-/** Still to be issued, in the line unit */
-export const needQty = (l: OrderComponent) => Math.max(0, round6(l.plannedQty - l.issuedQty + l.returnedQty));
+/** Still to be issued, in the line unit (what substitutes covered counts as issued) */
+export const needQty = (l: OrderComponent) => Math.max(0, round6(l.plannedQty - l.issuedQty - (l.substitutedQty ?? 0) + l.returnedQty));
 /** Still to be reserved, in the line unit */
 export const toReserve = (l: OrderComponent) => Math.max(0, round6(needQty(l) - l.reservedQty));
 
@@ -180,4 +180,25 @@ export function lineShortage(o: ProductionOrder, l: OrderComponent, orders: Prod
     .filter((c) => c.parentOrderId === o.id && c.parentComponentLineId === l.id && isOpen(c))
     .reduce((s, c) => s + convert(item, Math.max(0, c.qty - c.receivedQty), c.uomId, l.uomId), 0);
   return Math.max(0, round6(needQty(l) - l.reservedQty - subs));
+}
+
+/**
+ * After stock leaves without an issue (a receipt or return corrected), committed may exceed on-hand:
+ * take the difference back from the last lines in the RS-1 queue. Returns the reductions.
+ */
+export function trimReservations(orders: ProductionOrder[], balances: InventoryBalance[], itemId: string, warehouseId: string): ReservationMove[] {
+  let excess = round6(committed(orders, itemId, warehouseId) - onHand(balances, itemId, warehouseId));
+  if (excess <= EPS) return [];
+  const holders: { o: ProductionOrder; l: OrderComponent }[] = [];
+  for (const o of orders) if (isOpen(o)) for (const l of o.components) if (l.itemId === itemId && l.issueWarehouseId === warehouseId && l.reservedQty > EPS) holders.push({ o, l });
+  holders.sort((a, b) => queueOrder(b.o, a.o));
+  const moves: ReservationMove[] = [];
+  for (const { o, l } of holders) {
+    if (excess <= EPS) break;
+    const cut = round6(Math.min(l.reservedQty, excess / (l.stockFactor || 1)));
+    l.reservedQty = round6(l.reservedQty - cut);
+    excess = round6(excess - cut * (l.stockFactor || 1));
+    moves.push({ orderId: o.id, lineId: l.id, itemId, qty: -cut });
+  }
+  return moves;
 }
