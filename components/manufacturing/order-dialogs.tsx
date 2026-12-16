@@ -22,12 +22,13 @@ import { useLookups } from "@/lib/store/lookups";
 import { useReleaseContext } from "@/lib/store/orders";
 import type { ProductionOrder } from "@/lib/types/manufacturing";
 import { orderActions } from "./order-actions";
+import { CompleteOrderDialog } from "./complete-order-dialog";
 import { OrderStatusBadge } from "./order-badges";
 
 const L = labels.productionOrders;
 const D = L.dialogs;
 
-type Open = null | "release" | "cancel" | "unreserve" | "shortage" | "delete";
+type Open = null | "release" | "cancel" | "unreserve" | "shortage" | "delete" | "complete";
 
 /** Actions of the order detail with their dialogs. */
 export function useOrderActions(order: ProductionOrder | undefined): { primary?: DocAction; menu: DocAction[]; dialogs: ReactNode } {
@@ -57,6 +58,7 @@ export function useOrderActions(order: ProductionOrder | undefined): { primary?:
         toast.success(D.reserved);
       },
       shortage: () => setOpen("shortage"),
+      complete: () => setOpen("complete"),
     },
     router,
   );
@@ -73,6 +75,7 @@ export function useOrderActions(order: ProductionOrder | undefined): { primary?:
         {open === "cancel" && <CancelDialog order={order} onClose={close} />}
         {open === "unreserve" && <UnreserveDialog order={order} onClose={close} />}
         {open === "shortage" && <ShortageDialog order={order} onClose={close} />}
+        {open === "complete" && <CompleteOrderDialog order={order} onClose={close} />}
         <ConfirmDialog
           open={open === "delete"}
           onOpenChange={(o) => !o && close()}

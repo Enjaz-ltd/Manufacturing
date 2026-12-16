@@ -18,6 +18,7 @@ export interface OrderActionHandlers {
   unreserve?: () => void;
   reserve?: () => void;
   shortage?: () => void;
+  complete?: () => void;
 }
 
 /**
@@ -42,12 +43,19 @@ export function orderActions(o: ProductionOrder | undefined, h: OrderActionHandl
 
   if (open)
     return {
-      primary: builtLater("confirm", A.confirm, ClipboardCheck, "Manufacturing.Confirmations.Create"),
+      primary: {
+        key: "confirm",
+        label: A.confirm,
+        icon: ClipboardCheck,
+        perm: "Manufacturing.Confirmations.Create",
+        onClick: () => router.push(`/manufacturing/confirmations/new?order=${o.id}`),
+        disabledReason: o.workOrders.some((w) => w.status === "ready" || w.status === "in_progress") ? null : labels.confirmations.noOpenWorkOrders,
+      },
       menu: [
         { key: "receive", label: A.receive, icon: PackagePlus, perm: "Inventory.ProductionReceipt.Create", onClick: () => router.push(`/inventory/goods-receipts/new?kind=production&order=${o.id}`) },
         { key: "issue", label: A.issue, icon: PackageMinus, perm: "Inventory.GoodsIssue.Create", hidden: !hasManualToIssue(o), onClick: () => router.push(`/inventory/goods-issues/new?order=${o.id}`) },
         { key: "return", label: A.returnExcess, icon: Undo2, perm: "Inventory.ComponentReturn.Create", separatorBefore: true, onClick: () => router.push(`/inventory/goods-receipts/new?kind=return&order=${o.id}`) },
-        builtLater("complete", A.completeFully, CheckCheck, "Manufacturing.ProductionOrders.CompleteFully"),
+        { key: "complete", label: A.completeFully, icon: CheckCheck, perm: "Manufacturing.ProductionOrders.CompleteFully", onClick: h.complete, disabledReason: h.complete ? null : later },
         o.noReservation
           ? { key: "reserve", label: A.reserve, icon: Lock, perm: "Manufacturing.ProductionOrders.Unreserve", onClick: h.reserve, disabledReason: h.reserve ? null : later }
           : { key: "unreserve", label: A.unreserve, icon: LockOpen, perm: "Manufacturing.ProductionOrders.Unreserve", onClick: h.unreserve, disabledReason: h.unreserve ? null : later },
