@@ -68,7 +68,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0013",
+    "id": "cnf-s0014",
     "number": "CNF-2026-000002",
     "date": "2026-11-04",
     "postedAt": "2026-11-04T10:00:00",
@@ -106,7 +106,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000005",
+      "number": "JE-2026-000006",
       "date": "2026-11-04",
       "ref": "MO-2026-000002",
       "lines": [
@@ -137,7 +137,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0014",
+    "id": "cnf-s0015",
     "number": "CNF-2026-000003",
     "date": "2026-11-04",
     "postedAt": "2026-11-04T12:00:00",
@@ -180,9 +180,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0015",
+    "backflushIssueId": "gi-s0016",
     "journal": {
-      "number": "JE-2026-000007",
+      "number": "JE-2026-000008",
       "date": "2026-11-04",
       "ref": "MO-2026-000002",
       "lines": [
@@ -213,7 +213,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0026",
+    "id": "cnf-s0028",
     "number": "CNF-2026-000004",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T10:00:00",
@@ -249,9 +249,9 @@
       "notes": ""
     },
     "notes": "",
-    "backflushIssueId": "gi-s0027",
+    "backflushIssueId": "gi-s0029",
     "journal": {
-      "number": "JE-2026-000011",
+      "number": "JE-2026-000013",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -282,7 +282,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0029",
+    "id": "cnf-s0031",
     "number": "CNF-2026-000005",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T12:00:00",
@@ -316,9 +316,9 @@
       "notes": ""
     },
     "notes": "",
-    "backflushIssueId": "gi-s0030",
+    "backflushIssueId": "gi-s0032",
     "journal": {
-      "number": "JE-2026-000013",
+      "number": "JE-2026-000015",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -349,7 +349,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0032",
+    "id": "cnf-s0034",
     "number": "CNF-2026-000006",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T14:00:00",
@@ -392,9 +392,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0033",
+    "backflushIssueId": "gi-s0035",
     "journal": {
-      "number": "JE-2026-000015",
+      "number": "JE-2026-000017",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -425,7 +425,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0042",
+    "id": "cnf-s0045",
     "number": "CNF-2026-000007",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T10:00:00",
@@ -466,7 +466,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000018",
+      "number": "JE-2026-000021",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -490,7 +490,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0043",
+    "id": "cnf-s0046",
     "number": "CNF-2026-000008",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T12:00:00",
@@ -525,9 +525,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0044",
+    "backflushIssueId": "gi-s0047",
     "journal": {
-      "number": "JE-2026-000020",
+      "number": "JE-2026-000023",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -558,7 +558,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0046",
+    "id": "cnf-s0049",
     "number": "CNF-2026-000009",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T14:00:00",
@@ -601,9 +601,9 @@
       "result": "مقبول"
     },
     "notes": "",
-    "backflushIssueId": "gi-s0047",
+    "backflushIssueId": "gi-s0050",
     "journal": {
-      "number": "JE-2026-000022",
+      "number": "JE-2026-000025",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -634,7 +634,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0059",
+    "id": "cnf-s0063",
     "number": "CNF-2026-000010",
     "date": "2026-12-01",
     "postedAt": "2026-12-01T10:00:00",
@@ -671,7 +671,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000025",
+      "number": "JE-2026-000029",
       "date": "2026-12-01",
       "ref": "MO-2026-000007",
       "lines": [
@@ -702,7 +702,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0069",
+    "id": "cnf-s0073",
     "number": "CNF-2026-000011",
     "date": "2026-12-02",
     "postedAt": "2026-12-02T10:00:00",
@@ -740,7 +740,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000028",
+      "number": "JE-2026-000032",
       "date": "2026-12-02",
       "ref": "MO-2026-000006",
       "lines": [
@@ -771,7 +771,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0070",
+    "id": "cnf-s0074",
     "number": "CNF-2026-000012",
     "date": "2026-12-02",
     "postedAt": "2026-12-02T12:00:00",
@@ -814,9 +814,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0071",
+    "backflushIssueId": "gi-s0075",
     "journal": {
-      "number": "JE-2026-000030",
+      "number": "JE-2026-000034",
       "date": "2026-12-02",
       "ref": "MO-2026-000006",
       "lines": [
@@ -847,7 +847,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0085",
+    "id": "cnf-s0089",
     "number": "CNF-2026-000013",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T10:00:00",
@@ -883,9 +883,9 @@
       "notes": ""
     },
     "notes": "",
-    "backflushIssueId": "gi-s0086",
+    "backflushIssueId": "gi-s0090",
     "journal": {
-      "number": "JE-2026-000035",
+      "number": "JE-2026-000039",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -916,7 +916,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0088",
+    "id": "cnf-s0092",
     "number": "CNF-2026-000014",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T12:00:00",
@@ -950,9 +950,9 @@
       "notes": ""
     },
     "notes": "",
-    "backflushIssueId": "gi-s0089",
+    "backflushIssueId": "gi-s0093",
     "journal": {
-      "number": "JE-2026-000037",
+      "number": "JE-2026-000041",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -983,7 +983,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0091",
+    "id": "cnf-s0095",
     "number": "CNF-2026-000015",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T14:00:00",
@@ -1026,9 +1026,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0092",
+    "backflushIssueId": "gi-s0096",
     "journal": {
-      "number": "JE-2026-000039",
+      "number": "JE-2026-000043",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -1059,7 +1059,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0104",
+    "id": "cnf-s0108",
     "number": "CNF-2026-000016",
     "date": "2026-12-10",
     "postedAt": "2026-12-10T10:00:00",
@@ -1100,7 +1100,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000043",
+      "number": "JE-2026-000047",
       "date": "2026-12-10",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1124,7 +1124,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0105",
+    "id": "cnf-s0109",
     "number": "CNF-2026-000017",
     "date": "2026-12-15",
     "postedAt": "2026-12-15T11:00:00",
@@ -1159,9 +1159,9 @@
     "qualityFormId": null,
     "qualityResult": null,
     "notes": "",
-    "backflushIssueId": "gi-s0106",
+    "backflushIssueId": "gi-s0110",
     "journal": {
-      "number": "JE-2026-000045",
+      "number": "JE-2026-000049",
       "date": "2026-12-15",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1192,7 +1192,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0108",
+    "id": "cnf-s0112",
     "number": "CNF-2026-000018",
     "date": "2026-12-15",
     "postedAt": "2026-12-15T12:00:00",
@@ -1235,9 +1235,9 @@
       "result": "مقبول"
     },
     "notes": "",
-    "backflushIssueId": "gi-s0109",
+    "backflushIssueId": "gi-s0113",
     "journal": {
-      "number": "JE-2026-000047",
+      "number": "JE-2026-000051",
       "date": "2026-12-15",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1268,7 +1268,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0125",
+    "id": "cnf-s0129",
     "number": "CNF-2026-000019",
     "date": "2026-12-11",
     "postedAt": "2026-12-11T10:00:00",
@@ -1305,7 +1305,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000052",
+      "number": "JE-2026-000056",
       "date": "2026-12-11",
       "ref": "MO-2026-000013",
       "lines": [
@@ -1336,7 +1336,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0134",
+    "id": "cnf-s0138",
     "number": "CNF-2026-000020",
     "date": "2026-12-12",
     "postedAt": "2026-12-12T10:00:00",
@@ -1374,7 +1374,7 @@
     "notes": "",
     "backflushIssueId": null,
     "journal": {
-      "number": "JE-2026-000055",
+      "number": "JE-2026-000059",
       "date": "2026-12-12",
       "ref": "MO-2026-000012",
       "lines": [
@@ -1405,7 +1405,7 @@
     "correctedById": null
   },
   {
-    "id": "cnf-s0139",
+    "id": "cnf-s0143",
     "number": "CNF-2026-000021",
     "date": "2026-12-13",
     "postedAt": "2026-12-13T10:00:00",
@@ -1441,9 +1441,9 @@
       "notes": ""
     },
     "notes": "",
-    "backflushIssueId": "gi-s0140",
+    "backflushIssueId": "gi-s0144",
     "journal": {
-      "number": "JE-2026-000058",
+      "number": "JE-2026-000062",
       "date": "2026-12-13",
       "ref": "MO-2026-000014",
       "lines": [

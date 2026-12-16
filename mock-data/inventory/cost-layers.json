@@ -26,27 +26,27 @@
     "date": "2026-11-02",
     "qty": 0,
     "originalQty": 300,
-    "unitCost": 6.84,
+    "unitCost": 6.792,
     "sourceDocId": "gr-s0004"
   },
   {
-    "id": "lay-s0061",
+    "id": "lay-s0065",
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
     "date": "2026-12-02",
     "qty": 0,
     "originalQty": 300,
     "unitCost": 6.84,
-    "sourceDocId": "gr-s0060"
+    "sourceDocId": "gr-s0064"
   },
   {
-    "id": "lay-s0127",
+    "id": "lay-s0131",
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
     "date": "2026-12-12",
     "qty": 0,
     "originalQty": 264,
     "unitCost": 6.889091,
-    "sourceDocId": "gr-s0126"
+    "sourceDocId": "gr-s0130"
   }
 ]

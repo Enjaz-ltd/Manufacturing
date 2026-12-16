@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sale-1",
+    "number": "SI-2026-000380",
+    "date": "2026-11-06",
+    "customer": "أسواق المنصور",
+    "itemId": "itm-oj250",
+    "batchCode": "MO-2026-000002-1",
+    "qty": 1200,
+    "unitCost": 3.0063,
+    "amount": 3607.56
+  },
+  {
+    "id": "sale-2",
+    "number": "SI-2026-000381",
+    "date": "2026-11-12",
+    "customer": "هايبر ماركت الكرادة",
+    "itemId": "itm-mj250",
+    "batchCode": "MO-2026-000003-1",
+    "qty": 670,
+    "unitCost": 2.090766,
+    "amount": 1400.81
+  },
+  {
+    "id": "sale-3",
+    "number": "SI-2026-000382",
+    "date": "2026-11-19",
+    "customer": "شركة الوفاء للتوزيع",
+    "itemId": "itm-aj1l",
+    "batchCode": "MO-2026-000004-1",
+    "qty": 560,
+    "unitCost": 6.1,
+    "amount": 3416
+  },
+  {
+    "id": "sale-4",
+    "number": "SI-2026-000383",
+    "date": "2026-12-04",
+    "customer": "مطاعم بيت بغداد",
+    "itemId": "itm-oj250",
+    "batchCode": "MO-2026-000006-1",
+    "qty": 821,
+    "unitCost": 3.231334,
+    "amount": 2652.93
+  },
+  {
+    "id": "sale-5",
+    "number": "SI-2026-000384",
+    "date": "2026-12-06",
+    "customer": "فندق بابل",
+    "itemId": "itm-mj250",
+    "batchCode": "MO-2026-000008-1",
+    "qty": 800,
+    "unitCost": 2.17857,
+    "amount": 1742.86
+  },
+  {
+    "id": "sale-6",
+    "number": "SI-2026-000385",
+    "date": "2026-12-15",
+    "customer": "أسواق الحمراء — الحارثية",
+    "itemId": "itm-aj1l",
+    "batchCode": "MO-2026-000011-1",
+    "qty": 288,
+    "unitCost": 6.1,
+    "amount": 1756.8
+  },
+  {
+    "id": "sale-7",
+    "number": "SI-2026-000412",
+    "date": "2026-12-15",
+    "customer": "أسواق المنصور",
+    "itemId": "itm-oj250",
+    "batchCode": "B-1215",
+    "qty": 300,
+    "unitCost": 3.319,
+    "amount": 995.7
+  }
+]

@@ -108,7 +108,7 @@
     "sourceDocId": null
   },
   {
-    "id": "bt-s0019",
+    "id": "bt-s0020",
     "code": "MO-2026-000002-1",
     "itemId": "itm-oj250",
     "warehouseId": "wh-fg",
@@ -117,10 +117,10 @@
     "expiryDate": "2027-05-05",
     "receivedAt": "2026-11-05T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0018"
+    "sourceDocId": "gr-s0019"
   },
   {
-    "id": "bt-s0037",
+    "id": "bt-s0039",
     "code": "MO-2026-000003-1",
     "itemId": "itm-mj250",
     "warehouseId": "wh-fg",
@@ -129,10 +129,10 @@
     "expiryDate": "2027-05-11",
     "receivedAt": "2026-11-11T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0036"
+    "sourceDocId": "gr-s0038"
   },
   {
-    "id": "bt-s0052",
+    "id": "bt-s0055",
     "code": "MO-2026-000004-1",
     "itemId": "itm-aj1l",
     "warehouseId": "wh-fg",
@@ -141,10 +141,10 @@
     "expiryDate": "2027-05-18",
     "receivedAt": "2026-11-18T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0051"
+    "sourceDocId": "gr-s0054"
   },
   {
-    "id": "bt-s0075",
+    "id": "bt-s0079",
     "code": "MO-2026-000006-1",
     "itemId": "itm-oj250",
     "warehouseId": "wh-fg",
@@ -153,10 +153,10 @@
     "expiryDate": "2027-06-03",
     "receivedAt": "2026-12-03T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0074"
+    "sourceDocId": "gr-s0078"
   },
   {
-    "id": "bt-s0096",
+    "id": "bt-s0100",
     "code": "MO-2026-000008-1",
     "itemId": "itm-mj250",
     "warehouseId": "wh-fg",
@@ -165,10 +165,10 @@
     "expiryDate": "2027-06-05",
     "receivedAt": "2026-12-05T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0095"
+    "sourceDocId": "gr-s0099"
   },
   {
-    "id": "bt-s0114",
+    "id": "bt-s0118",
     "code": "MO-2026-000011-1",
     "itemId": "itm-aj1l",
     "warehouseId": "wh-fg",
@@ -177,6 +177,6 @@
     "expiryDate": "2027-06-15",
     "receivedAt": "2026-12-15T16:00:00",
     "status": "available",
-    "sourceDocId": "gr-s0113"
+    "sourceDocId": "gr-s0117"
   }
 ]

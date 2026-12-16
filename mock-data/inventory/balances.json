@@ -21,13 +21,13 @@
     "itemId": "itm-mj250",
     "warehouseId": "wh-fg",
     "onHand": 4588,
-    "avgCost": 2.915133
+    "avgCost": 2.931441
   },
   {
     "itemId": "itm-oj250",
     "warehouseId": "wh-fg",
     "onHand": 6692,
-    "avgCost": 3.175157
+    "avgCost": 3.181239
   },
   {
     "itemId": "itm-pomace",

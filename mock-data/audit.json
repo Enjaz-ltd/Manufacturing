@@ -569,9 +569,9 @@
     "role": "super_admin"
   },
   {
-    "id": "aud-doc-004",
+    "id": "aud-doc-005",
     "entity": "goodsIssue",
-    "entityId": "gi-s0009",
+    "entityId": "gi-s0010",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-04T08:00:00",
@@ -614,9 +614,9 @@
     "role": "super_admin"
   },
   {
-    "id": "aud-doc-005",
+    "id": "aud-doc-006",
     "entity": "confirmation",
-    "entityId": "cnf-s0013",
+    "entityId": "cnf-s0014",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-04T10:00:00",
@@ -626,9 +626,9 @@
     "details": "CNF-2026-000002"
   },
   {
-    "id": "aud-doc-006",
+    "id": "aud-doc-007",
     "entity": "confirmation",
-    "entityId": "cnf-s0014",
+    "entityId": "cnf-s0015",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-04T12:00:00",
@@ -638,9 +638,9 @@
     "details": "CNF-2026-000003"
   },
   {
-    "id": "aud-doc-007",
+    "id": "aud-doc-008",
     "entity": "goodsIssue",
-    "entityId": "gi-s0015",
+    "entityId": "gi-s0016",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-04T12:00:00",
@@ -648,6 +648,18 @@
     "userName": "حيدر الساعدي",
     "role": "work_center_supervisor",
     "details": "GI-2026-000003"
+  },
+  {
+    "id": "aud-doc-004",
+    "entity": "closing",
+    "entityId": "cls-s0009",
+    "action": "post",
+    "label": "ترحيل مستند إغلاق",
+    "at": "2026-11-05T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "details": "CLS-2026-000001"
   },
   {
     "id": "aud-po-005",
@@ -658,12 +670,13 @@
     "at": "2026-11-05T12:00:00",
     "userId": "u-acc",
     "userName": "زينب الربيعي",
-    "role": "accountant"
+    "role": "accountant",
+    "details": "CLS-2026-000001"
   },
   {
-    "id": "aud-doc-008",
+    "id": "aud-doc-009",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0018",
+    "entityId": "gr-s0019",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-11-05T16:00:00",
@@ -684,6 +697,18 @@
     "role": "production_storekeeper"
   },
   {
+    "id": "aud-doc-010",
+    "entity": "closing",
+    "entityId": "cls-s0023",
+    "action": "post",
+    "label": "ترحيل مستند إغلاق",
+    "at": "2026-11-08T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "details": "CLS-2026-000002"
+  },
+  {
     "id": "aud-po-010",
     "entity": "productionOrder",
     "entityId": "po-n02",
@@ -692,7 +717,8 @@
     "at": "2026-11-08T12:00:00",
     "userId": "u-acc",
     "userName": "زينب الربيعي",
-    "role": "accountant"
+    "role": "accountant",
+    "details": "CLS-2026-000002"
   },
   {
     "id": "aud-po-011",
@@ -717,9 +743,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-009",
+    "id": "aud-doc-011",
     "entity": "goodsIssue",
-    "entityId": "gi-s0022",
+    "entityId": "gi-s0024",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-10T08:00:00",
@@ -740,9 +766,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-010",
+    "id": "aud-doc-012",
     "entity": "confirmation",
-    "entityId": "cnf-s0026",
+    "entityId": "cnf-s0028",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-10T10:00:00",
@@ -752,9 +778,9 @@
     "details": "CNF-2026-000004"
   },
   {
-    "id": "aud-doc-011",
+    "id": "aud-doc-013",
     "entity": "goodsIssue",
-    "entityId": "gi-s0027",
+    "entityId": "gi-s0029",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-10T10:00:00",
@@ -764,9 +790,9 @@
     "details": "GI-2026-000005"
   },
   {
-    "id": "aud-doc-012",
+    "id": "aud-doc-014",
     "entity": "confirmation",
-    "entityId": "cnf-s0029",
+    "entityId": "cnf-s0031",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-10T12:00:00",
@@ -776,9 +802,9 @@
     "details": "CNF-2026-000005"
   },
   {
-    "id": "aud-doc-013",
+    "id": "aud-doc-015",
     "entity": "goodsIssue",
-    "entityId": "gi-s0030",
+    "entityId": "gi-s0032",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-10T12:00:00",
@@ -788,9 +814,9 @@
     "details": "GI-2026-000006"
   },
   {
-    "id": "aud-doc-014",
+    "id": "aud-doc-016",
     "entity": "confirmation",
-    "entityId": "cnf-s0032",
+    "entityId": "cnf-s0034",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-10T14:00:00",
@@ -800,9 +826,9 @@
     "details": "CNF-2026-000006"
   },
   {
-    "id": "aud-doc-015",
+    "id": "aud-doc-017",
     "entity": "goodsIssue",
-    "entityId": "gi-s0033",
+    "entityId": "gi-s0035",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-10T14:00:00",
@@ -812,9 +838,9 @@
     "details": "GI-2026-000007"
   },
   {
-    "id": "aud-doc-016",
+    "id": "aud-doc-018",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0036",
+    "entityId": "gr-s0038",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-11-11T16:00:00",
@@ -835,6 +861,18 @@
     "role": "production_storekeeper"
   },
   {
+    "id": "aud-doc-019",
+    "entity": "closing",
+    "entityId": "cls-s0042",
+    "action": "post",
+    "label": "ترحيل مستند إغلاق",
+    "at": "2026-11-14T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "details": "CLS-2026-000003"
+  },
+  {
     "id": "aud-po-015",
     "entity": "productionOrder",
     "entityId": "po-n03",
@@ -843,7 +881,8 @@
     "at": "2026-11-14T12:00:00",
     "userId": "u-acc",
     "userName": "زينب الربيعي",
-    "role": "accountant"
+    "role": "accountant",
+    "details": "CLS-2026-000003"
   },
   {
     "id": "aud-po-016",
@@ -868,9 +907,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-017",
+    "id": "aud-doc-020",
     "entity": "goodsIssue",
-    "entityId": "gi-s0040",
+    "entityId": "gi-s0043",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-17T08:00:00",
@@ -891,9 +930,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-018",
+    "id": "aud-doc-021",
     "entity": "confirmation",
-    "entityId": "cnf-s0042",
+    "entityId": "cnf-s0045",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-17T10:00:00",
@@ -903,9 +942,9 @@
     "details": "CNF-2026-000007"
   },
   {
-    "id": "aud-doc-019",
+    "id": "aud-doc-022",
     "entity": "confirmation",
-    "entityId": "cnf-s0043",
+    "entityId": "cnf-s0046",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-17T12:00:00",
@@ -915,9 +954,9 @@
     "details": "CNF-2026-000008"
   },
   {
-    "id": "aud-doc-020",
+    "id": "aud-doc-023",
     "entity": "goodsIssue",
-    "entityId": "gi-s0044",
+    "entityId": "gi-s0047",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-17T12:00:00",
@@ -927,9 +966,9 @@
     "details": "GI-2026-000009"
   },
   {
-    "id": "aud-doc-021",
+    "id": "aud-doc-024",
     "entity": "confirmation",
-    "entityId": "cnf-s0046",
+    "entityId": "cnf-s0049",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-11-17T14:00:00",
@@ -939,9 +978,9 @@
     "details": "CNF-2026-000009"
   },
   {
-    "id": "aud-doc-022",
+    "id": "aud-doc-025",
     "entity": "goodsIssue",
-    "entityId": "gi-s0047",
+    "entityId": "gi-s0050",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-11-17T14:00:00",
@@ -951,9 +990,9 @@
     "details": "GI-2026-000010"
   },
   {
-    "id": "aud-doc-023",
+    "id": "aud-doc-026",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0051",
+    "entityId": "gr-s0054",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-11-18T16:00:00",
@@ -1038,6 +1077,18 @@
     ]
   },
   {
+    "id": "aud-doc-027",
+    "entity": "closing",
+    "entityId": "cls-s0060",
+    "action": "post",
+    "label": "ترحيل مستند إغلاق",
+    "at": "2026-11-21T12:00:00",
+    "userId": "u-acc",
+    "userName": "زينب الربيعي",
+    "role": "accountant",
+    "details": "CLS-2026-000004"
+  },
+  {
     "id": "aud-po-020",
     "entity": "productionOrder",
     "entityId": "po-n04",
@@ -1046,12 +1097,13 @@
     "at": "2026-11-21T12:00:00",
     "userId": "u-acc",
     "userName": "زينب الربيعي",
-    "role": "accountant"
+    "role": "accountant",
+    "details": "CLS-2026-000004"
   },
   {
-    "id": "aud-doc-024",
+    "id": "aud-doc-028",
     "entity": "goodsIssue",
-    "entityId": "gi-s0057",
+    "entityId": "gi-s0061",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-01T08:00:00",
@@ -1118,9 +1170,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-025",
+    "id": "aud-doc-029",
     "entity": "confirmation",
-    "entityId": "cnf-s0059",
+    "entityId": "cnf-s0063",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-01T10:00:00",
@@ -1130,9 +1182,9 @@
     "details": "CNF-2026-000010"
   },
   {
-    "id": "aud-doc-027",
+    "id": "aud-doc-031",
     "entity": "goodsIssue",
-    "entityId": "gi-s0065",
+    "entityId": "gi-s0069",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-02T08:00:00",
@@ -1153,9 +1205,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-028",
+    "id": "aud-doc-032",
     "entity": "confirmation",
-    "entityId": "cnf-s0069",
+    "entityId": "cnf-s0073",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-02T10:00:00",
@@ -1165,9 +1217,9 @@
     "details": "CNF-2026-000011"
   },
   {
-    "id": "aud-doc-029",
+    "id": "aud-doc-033",
     "entity": "confirmation",
-    "entityId": "cnf-s0070",
+    "entityId": "cnf-s0074",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-02T12:00:00",
@@ -1177,9 +1229,9 @@
     "details": "CNF-2026-000012"
   },
   {
-    "id": "aud-doc-030",
+    "id": "aud-doc-034",
     "entity": "goodsIssue",
-    "entityId": "gi-s0071",
+    "entityId": "gi-s0075",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-02T12:00:00",
@@ -1189,9 +1241,9 @@
     "details": "GI-2026-000013"
   },
   {
-    "id": "aud-doc-026",
+    "id": "aud-doc-030",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0060",
+    "entityId": "gr-s0064",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-02T16:00:00",
@@ -1234,9 +1286,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-031",
+    "id": "aud-doc-035",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0074",
+    "entityId": "gr-s0078",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-03T16:00:00",
@@ -1257,9 +1309,9 @@
     "role": "production_storekeeper"
   },
   {
-    "id": "aud-doc-032",
+    "id": "aud-doc-036",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0078",
+    "entityId": "gr-s0082",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-03T17:00:00",
@@ -1269,9 +1321,9 @@
     "details": "GR-2026-000007"
   },
   {
-    "id": "aud-doc-033",
+    "id": "aud-doc-037",
     "entity": "goodsIssue",
-    "entityId": "gi-s0081",
+    "entityId": "gi-s0085",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-04T08:00:00",
@@ -1292,9 +1344,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-034",
+    "id": "aud-doc-038",
     "entity": "confirmation",
-    "entityId": "cnf-s0085",
+    "entityId": "cnf-s0089",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-04T10:00:00",
@@ -1304,9 +1356,9 @@
     "details": "CNF-2026-000013"
   },
   {
-    "id": "aud-doc-035",
+    "id": "aud-doc-039",
     "entity": "goodsIssue",
-    "entityId": "gi-s0086",
+    "entityId": "gi-s0090",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-04T10:00:00",
@@ -1316,9 +1368,9 @@
     "details": "GI-2026-000015"
   },
   {
-    "id": "aud-doc-036",
+    "id": "aud-doc-040",
     "entity": "confirmation",
-    "entityId": "cnf-s0088",
+    "entityId": "cnf-s0092",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-04T12:00:00",
@@ -1328,9 +1380,9 @@
     "details": "CNF-2026-000014"
   },
   {
-    "id": "aud-doc-037",
+    "id": "aud-doc-041",
     "entity": "goodsIssue",
-    "entityId": "gi-s0089",
+    "entityId": "gi-s0093",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-04T12:00:00",
@@ -1340,9 +1392,9 @@
     "details": "GI-2026-000016"
   },
   {
-    "id": "aud-doc-038",
+    "id": "aud-doc-042",
     "entity": "confirmation",
-    "entityId": "cnf-s0091",
+    "entityId": "cnf-s0095",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-04T14:00:00",
@@ -1352,9 +1404,9 @@
     "details": "CNF-2026-000015"
   },
   {
-    "id": "aud-doc-039",
+    "id": "aud-doc-043",
     "entity": "goodsIssue",
-    "entityId": "gi-s0092",
+    "entityId": "gi-s0096",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-04T14:00:00",
@@ -1386,9 +1438,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-040",
+    "id": "aud-doc-044",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0095",
+    "entityId": "gr-s0099",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-05T16:00:00",
@@ -1431,9 +1483,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-041",
+    "id": "aud-doc-045",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0099",
+    "entityId": "gr-s0103",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-08T11:30:00",
@@ -1477,9 +1529,9 @@
     "details": "أُلغي بلا حركات: تغيّرت خطة المبيعات"
   },
   {
-    "id": "aud-doc-042",
+    "id": "aud-doc-046",
     "entity": "goodsIssue",
-    "entityId": "gi-s0102",
+    "entityId": "gi-s0106",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-10T08:00:00",
@@ -1500,9 +1552,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-043",
+    "id": "aud-doc-047",
     "entity": "confirmation",
-    "entityId": "cnf-s0104",
+    "entityId": "cnf-s0108",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-10T10:00:00",
@@ -1512,9 +1564,9 @@
     "details": "CNF-2026-000016"
   },
   {
-    "id": "aud-doc-049",
+    "id": "aud-doc-053",
     "entity": "goodsIssue",
-    "entityId": "gi-s0119",
+    "entityId": "gi-s0123",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-10T13:00:00",
@@ -1536,9 +1588,9 @@
     "details": "من الإصدار 2"
   },
   {
-    "id": "aud-doc-051",
+    "id": "aud-doc-055",
     "entity": "goodsIssue",
-    "entityId": "gi-s0123",
+    "entityId": "gi-s0127",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-11T08:00:00",
@@ -1559,9 +1611,9 @@
     "role": "materials_storekeeper"
   },
   {
-    "id": "aud-doc-050",
+    "id": "aud-doc-054",
     "entity": "goodsIssue",
-    "entityId": "gi-s0121",
+    "entityId": "gi-s0125",
     "action": "correct",
     "label": "تصحيح مستند",
     "at": "2026-12-11T08:15:00",
@@ -1617,9 +1669,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-052",
+    "id": "aud-doc-056",
     "entity": "confirmation",
-    "entityId": "cnf-s0125",
+    "entityId": "cnf-s0129",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-11T10:00:00",
@@ -1629,9 +1681,9 @@
     "details": "CNF-2026-000019"
   },
   {
-    "id": "aud-doc-054",
+    "id": "aud-doc-058",
     "entity": "goodsIssue",
-    "entityId": "gi-s0131",
+    "entityId": "gi-s0135",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-12T08:00:00",
@@ -1736,9 +1788,9 @@
     ]
   },
   {
-    "id": "aud-doc-055",
+    "id": "aud-doc-059",
     "entity": "confirmation",
-    "entityId": "cnf-s0134",
+    "entityId": "cnf-s0138",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-12T10:00:00",
@@ -1748,9 +1800,9 @@
     "details": "CNF-2026-000020"
   },
   {
-    "id": "aud-doc-053",
+    "id": "aud-doc-057",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0126",
+    "entityId": "gr-s0130",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-12T16:00:00",
@@ -1771,9 +1823,9 @@
     "role": "production_storekeeper"
   },
   {
-    "id": "aud-doc-056",
+    "id": "aud-doc-060",
     "entity": "goodsIssue",
-    "entityId": "gi-s0135",
+    "entityId": "gi-s0139",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-13T08:00:00",
@@ -1840,9 +1892,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-057",
+    "id": "aud-doc-061",
     "entity": "confirmation",
-    "entityId": "cnf-s0139",
+    "entityId": "cnf-s0143",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-13T10:00:00",
@@ -1852,9 +1904,9 @@
     "details": "CNF-2026-000021"
   },
   {
-    "id": "aud-doc-058",
+    "id": "aud-doc-062",
     "entity": "goodsIssue",
-    "entityId": "gi-s0140",
+    "entityId": "gi-s0144",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-13T10:00:00",
@@ -2032,9 +2084,9 @@
     "role": "production_planner"
   },
   {
-    "id": "aud-doc-044",
+    "id": "aud-doc-048",
     "entity": "confirmation",
-    "entityId": "cnf-s0105",
+    "entityId": "cnf-s0109",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-15T11:00:00",
@@ -2044,9 +2096,9 @@
     "details": "CNF-2026-000017"
   },
   {
-    "id": "aud-doc-045",
+    "id": "aud-doc-049",
     "entity": "goodsIssue",
-    "entityId": "gi-s0106",
+    "entityId": "gi-s0110",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-15T11:00:00",
@@ -2056,9 +2108,9 @@
     "details": "GI-2026-000019"
   },
   {
-    "id": "aud-doc-046",
+    "id": "aud-doc-050",
     "entity": "confirmation",
-    "entityId": "cnf-s0108",
+    "entityId": "cnf-s0112",
     "action": "post",
     "label": "ترحيل تأكيد عملية",
     "at": "2026-12-15T12:00:00",
@@ -2068,9 +2120,9 @@
     "details": "CNF-2026-000018"
   },
   {
-    "id": "aud-doc-047",
+    "id": "aud-doc-051",
     "entity": "goodsIssue",
-    "entityId": "gi-s0109",
+    "entityId": "gi-s0113",
     "action": "post",
     "label": "ترحيل إخراج مخزني",
     "at": "2026-12-15T12:00:00",
@@ -2080,9 +2132,9 @@
     "details": "GI-2026-000020"
   },
   {
-    "id": "aud-doc-048",
+    "id": "aud-doc-052",
     "entity": "goodsReceipt",
-    "entityId": "gr-s0113",
+    "entityId": "gr-s0117",
     "action": "post",
     "label": "ترحيل إدخال مخزني",
     "at": "2026-12-15T16:00:00",

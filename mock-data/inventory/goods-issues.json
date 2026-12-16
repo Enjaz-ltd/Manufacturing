@@ -52,7 +52,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0009",
+    "id": "gi-s0010",
     "number": "GI-2026-000002",
     "date": "2026-11-04",
     "postedAt": "2026-11-04T08:00:00",
@@ -66,7 +66,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0010",
+        "id": "gil-s0011",
         "componentLineId": "po-n02-c1",
         "itemId": "itm-oconc",
         "qty": 400,
@@ -83,16 +83,16 @@
           {
             "layerId": "lay-s0005",
             "qty": 300,
-            "unitCost": 6.84
+            "unitCost": 6.792
           }
         ],
         "substituteForItemId": null,
-        "unitCost": 7.13,
-        "amount": 2852,
+        "unitCost": 7.094,
+        "amount": 2837.6,
         "reservedUsed": 400
       },
       {
-        "id": "gil-s0011",
+        "id": "gil-s0012",
         "componentLineId": "po-n02-c2",
         "itemId": "itm-sugar",
         "qty": 40,
@@ -107,7 +107,7 @@
         "reservedUsed": 40
       },
       {
-        "id": "gil-s0012",
+        "id": "gil-s0013",
         "componentLineId": "po-n02-c5",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -123,29 +123,29 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000004",
+      "number": "JE-2026-000005",
       "date": "2026-11-04",
       "ref": "MO-2026-000002",
       "lines": [
         {
           "account": "1145",
-          "debit": 2973,
+          "debit": 2958.6,
           "credit": 0,
           "memo": "صرف مواد للإنتاج"
         },
         {
           "account": "1141",
           "debit": 0,
-          "credit": 2973,
+          "credit": 2958.6,
           "memo": "صرف مواد للإنتاج"
         }
       ]
     },
-    "amount": 2973,
+    "amount": 2958.6,
     "notes": ""
   },
   {
-    "id": "gi-s0015",
+    "id": "gi-s0016",
     "number": "GI-2026-000003",
     "date": "2026-11-04",
     "postedAt": "2026-11-04T12:00:00",
@@ -159,7 +159,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0016",
+        "id": "gil-s0017",
         "componentLineId": "po-n02-c3",
         "itemId": "itm-can",
         "qty": 2020,
@@ -174,7 +174,7 @@
         "reservedUsed": 2020
       },
       {
-        "id": "gil-s0017",
+        "id": "gil-s0018",
         "componentLineId": "po-n02-c4",
         "itemId": "itm-straw",
         "qty": 2000,
@@ -190,7 +190,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000006",
+      "number": "JE-2026-000007",
       "date": "2026-11-04",
       "ref": "MO-2026-000002",
       "lines": [
@@ -212,7 +212,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0022",
+    "id": "gi-s0024",
     "number": "GI-2026-000004",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T08:00:00",
@@ -226,7 +226,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0023",
+        "id": "gil-s0025",
         "componentLineId": "po-n03-c1",
         "itemId": "itm-mango-pulp",
         "qty": 139.05,
@@ -252,7 +252,7 @@
         "reservedUsed": 139.05
       },
       {
-        "id": "gil-s0024",
+        "id": "gil-s0026",
         "componentLineId": "po-n03-c3",
         "itemId": "itm-sugar",
         "qty": 23.175,
@@ -267,7 +267,7 @@
         "reservedUsed": 23.175
       },
       {
-        "id": "gil-s0025",
+        "id": "gil-s0027",
         "componentLineId": "po-n03-c7",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -283,7 +283,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000009",
+      "number": "JE-2026-000011",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -305,7 +305,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0027",
+    "id": "gi-s0029",
     "number": "GI-2026-000005",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T10:00:00",
@@ -319,7 +319,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0028",
+        "id": "gil-s0030",
         "componentLineId": "po-n03-c2",
         "itemId": "itm-water",
         "qty": 225,
@@ -335,7 +335,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000010",
+      "number": "JE-2026-000012",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -357,7 +357,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0030",
+    "id": "gi-s0032",
     "number": "GI-2026-000006",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T12:00:00",
@@ -371,7 +371,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0031",
+        "id": "gil-s0033",
         "componentLineId": "po-n03-c4",
         "itemId": "itm-citric",
         "qty": 1.5,
@@ -387,7 +387,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000012",
+      "number": "JE-2026-000014",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -409,7 +409,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0033",
+    "id": "gi-s0035",
     "number": "GI-2026-000007",
     "date": "2026-11-10",
     "postedAt": "2026-11-10T14:00:00",
@@ -423,7 +423,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0034",
+        "id": "gil-s0036",
         "componentLineId": "po-n03-c5",
         "itemId": "itm-can",
         "qty": 1516,
@@ -438,7 +438,7 @@
         "reservedUsed": 1516
       },
       {
-        "id": "gil-s0035",
+        "id": "gil-s0037",
         "componentLineId": "po-n03-c6",
         "itemId": "itm-straw",
         "qty": 1500,
@@ -454,7 +454,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000014",
+      "number": "JE-2026-000016",
       "date": "2026-11-10",
       "ref": "MO-2026-000003",
       "lines": [
@@ -476,7 +476,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0040",
+    "id": "gi-s0043",
     "number": "GI-2026-000008",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T08:00:00",
@@ -490,7 +490,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0041",
+        "id": "gil-s0044",
         "componentLineId": "po-n04-c1",
         "itemId": "itm-apple",
         "qty": 1280,
@@ -511,7 +511,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000017",
+      "number": "JE-2026-000020",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -533,7 +533,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0044",
+    "id": "gi-s0047",
     "number": "GI-2026-000009",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T12:00:00",
@@ -547,7 +547,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0045",
+        "id": "gil-s0048",
         "componentLineId": "po-n04-c2",
         "itemId": "itm-citric",
         "qty": 2.4,
@@ -563,7 +563,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000019",
+      "number": "JE-2026-000022",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -585,7 +585,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0047",
+    "id": "gi-s0050",
     "number": "GI-2026-000010",
     "date": "2026-11-17",
     "postedAt": "2026-11-17T14:00:00",
@@ -599,7 +599,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0048",
+        "id": "gil-s0051",
         "componentLineId": "po-n04-c3",
         "itemId": "itm-pet1l",
         "qty": 804,
@@ -614,7 +614,7 @@
         "reservedUsed": 804
       },
       {
-        "id": "gil-s0049",
+        "id": "gil-s0052",
         "componentLineId": "po-n04-c4",
         "itemId": "itm-cap",
         "qty": 808,
@@ -629,7 +629,7 @@
         "reservedUsed": 808
       },
       {
-        "id": "gil-s0050",
+        "id": "gil-s0053",
         "componentLineId": "po-n04-c5",
         "itemId": "itm-batchlabel",
         "qty": 8,
@@ -645,7 +645,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000021",
+      "number": "JE-2026-000024",
       "date": "2026-11-17",
       "ref": "MO-2026-000004",
       "lines": [
@@ -667,7 +667,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0057",
+    "id": "gi-s0061",
     "number": "GI-2026-000011",
     "date": "2026-12-01",
     "postedAt": "2026-12-01T08:00:00",
@@ -681,7 +681,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0058",
+        "id": "gil-s0062",
         "componentLineId": "po-n06-sub6-c1",
         "itemId": "itm-orange",
         "qty": 600,
@@ -697,7 +697,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000024",
+      "number": "JE-2026-000028",
       "date": "2026-12-01",
       "ref": "MO-2026-000007",
       "lines": [
@@ -719,7 +719,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0065",
+    "id": "gi-s0069",
     "number": "GI-2026-000012",
     "date": "2026-12-02",
     "postedAt": "2026-12-02T08:00:00",
@@ -733,7 +733,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0066",
+        "id": "gil-s0070",
         "componentLineId": "po-n06-c1",
         "itemId": "itm-oconc",
         "qty": 300,
@@ -743,7 +743,7 @@
         "batches": [],
         "layers": [
           {
-            "layerId": "lay-s0061",
+            "layerId": "lay-s0065",
             "qty": 300,
             "unitCost": 6.84
           }
@@ -754,7 +754,7 @@
         "reservedUsed": 300
       },
       {
-        "id": "gil-s0067",
+        "id": "gil-s0071",
         "componentLineId": "po-n06-c2",
         "itemId": "itm-sugar",
         "qty": 30,
@@ -769,7 +769,7 @@
         "reservedUsed": 30
       },
       {
-        "id": "gil-s0068",
+        "id": "gil-s0072",
         "componentLineId": "po-n06-c5",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -785,7 +785,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000027",
+      "number": "JE-2026-000031",
       "date": "2026-12-02",
       "ref": "MO-2026-000006",
       "lines": [
@@ -807,7 +807,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0071",
+    "id": "gi-s0075",
     "number": "GI-2026-000013",
     "date": "2026-12-02",
     "postedAt": "2026-12-02T12:00:00",
@@ -821,7 +821,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0072",
+        "id": "gil-s0076",
         "componentLineId": "po-n06-c3",
         "itemId": "itm-can",
         "qty": 1515,
@@ -836,7 +836,7 @@
         "reservedUsed": 1515
       },
       {
-        "id": "gil-s0073",
+        "id": "gil-s0077",
         "componentLineId": "po-n06-c4",
         "itemId": "itm-straw",
         "qty": 1500,
@@ -852,7 +852,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000029",
+      "number": "JE-2026-000033",
       "date": "2026-12-02",
       "ref": "MO-2026-000006",
       "lines": [
@@ -874,7 +874,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0081",
+    "id": "gi-s0085",
     "number": "GI-2026-000014",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T08:00:00",
@@ -888,7 +888,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0082",
+        "id": "gil-s0086",
         "componentLineId": "po-n07-c1",
         "itemId": "itm-mango-pulp",
         "qty": 92.7,
@@ -914,7 +914,7 @@
         "reservedUsed": 92.7
       },
       {
-        "id": "gil-s0083",
+        "id": "gil-s0087",
         "componentLineId": "po-n07-c3",
         "itemId": "itm-sugar",
         "qty": 15.45,
@@ -929,7 +929,7 @@
         "reservedUsed": 15.45
       },
       {
-        "id": "gil-s0084",
+        "id": "gil-s0088",
         "componentLineId": "po-n07-c7",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -945,7 +945,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000033",
+      "number": "JE-2026-000037",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -967,7 +967,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0086",
+    "id": "gi-s0090",
     "number": "GI-2026-000015",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T10:00:00",
@@ -981,7 +981,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0087",
+        "id": "gil-s0091",
         "componentLineId": "po-n07-c2",
         "itemId": "itm-water",
         "qty": 150,
@@ -997,7 +997,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000034",
+      "number": "JE-2026-000038",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -1019,7 +1019,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0089",
+    "id": "gi-s0093",
     "number": "GI-2026-000016",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T12:00:00",
@@ -1033,7 +1033,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0090",
+        "id": "gil-s0094",
         "componentLineId": "po-n07-c4",
         "itemId": "itm-citric",
         "qty": 1,
@@ -1049,7 +1049,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000036",
+      "number": "JE-2026-000040",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -1071,7 +1071,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0092",
+    "id": "gi-s0096",
     "number": "GI-2026-000017",
     "date": "2026-12-04",
     "postedAt": "2026-12-04T14:00:00",
@@ -1085,7 +1085,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0093",
+        "id": "gil-s0097",
         "componentLineId": "po-n07-c5",
         "itemId": "itm-can",
         "qty": 1011,
@@ -1100,7 +1100,7 @@
         "reservedUsed": 1011
       },
       {
-        "id": "gil-s0094",
+        "id": "gil-s0098",
         "componentLineId": "po-n07-c6",
         "itemId": "itm-straw",
         "qty": 1000,
@@ -1116,7 +1116,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000038",
+      "number": "JE-2026-000042",
       "date": "2026-12-04",
       "ref": "MO-2026-000008",
       "lines": [
@@ -1138,7 +1138,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0102",
+    "id": "gi-s0106",
     "number": "GI-2026-000018",
     "date": "2026-12-10",
     "postedAt": "2026-12-10T08:00:00",
@@ -1152,7 +1152,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0103",
+        "id": "gil-s0107",
         "componentLineId": "po-n10-c1",
         "itemId": "itm-apple",
         "qty": 1920,
@@ -1177,7 +1177,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000042",
+      "number": "JE-2026-000046",
       "date": "2026-12-10",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1199,7 +1199,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0106",
+    "id": "gi-s0110",
     "number": "GI-2026-000019",
     "date": "2026-12-15",
     "postedAt": "2026-12-15T11:00:00",
@@ -1213,7 +1213,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0107",
+        "id": "gil-s0111",
         "componentLineId": "po-n10-c2",
         "itemId": "itm-citric",
         "qty": 3.6,
@@ -1229,7 +1229,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000044",
+      "number": "JE-2026-000048",
       "date": "2026-12-15",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1251,7 +1251,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0109",
+    "id": "gi-s0113",
     "number": "GI-2026-000020",
     "date": "2026-12-15",
     "postedAt": "2026-12-15T12:00:00",
@@ -1265,7 +1265,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0110",
+        "id": "gil-s0114",
         "componentLineId": "po-n10-c3",
         "itemId": "itm-pet1l",
         "qty": 483,
@@ -1280,7 +1280,7 @@
         "reservedUsed": 483
       },
       {
-        "id": "gil-s0111",
+        "id": "gil-s0115",
         "componentLineId": "po-n10-c4",
         "itemId": "itm-cap",
         "qty": 485,
@@ -1295,7 +1295,7 @@
         "reservedUsed": 485
       },
       {
-        "id": "gil-s0112",
+        "id": "gil-s0116",
         "componentLineId": "po-n10-c5",
         "itemId": "itm-batchlabel",
         "qty": 5,
@@ -1311,7 +1311,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000046",
+      "number": "JE-2026-000050",
       "date": "2026-12-15",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1333,7 +1333,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0119",
+    "id": "gi-s0123",
     "number": "GI-2026-000021",
     "date": "2026-12-10",
     "postedAt": "2026-12-10T13:00:00",
@@ -1344,10 +1344,10 @@
     "triggeredBy": null,
     "isCorrection": false,
     "correctsId": null,
-    "correctedById": "gi-s0121",
+    "correctedById": "gi-s0125",
     "lines": [
       {
-        "id": "gil-s0120",
+        "id": "gil-s0124",
         "componentLineId": "po-n10-c1",
         "itemId": "itm-apple",
         "qty": 20,
@@ -1368,7 +1368,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000049",
+      "number": "JE-2026-000053",
       "date": "2026-12-10",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1390,7 +1390,7 @@
     "notes": "صرف إضافي"
   },
   {
-    "id": "gi-s0121",
+    "id": "gi-s0125",
     "number": "GI-2026-000022",
     "date": "2026-12-11",
     "postedAt": "2026-12-11T08:15:00",
@@ -1400,11 +1400,11 @@
     "source": "manual",
     "triggeredBy": null,
     "isCorrection": true,
-    "correctsId": "gi-s0119",
+    "correctsId": "gi-s0123",
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0120",
+        "id": "gil-s0124",
         "componentLineId": "po-n10-c1",
         "itemId": "itm-apple",
         "qty": 20,
@@ -1425,7 +1425,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000050",
+      "number": "JE-2026-000054",
       "date": "2026-12-11",
       "ref": "MO-2026-000011",
       "lines": [
@@ -1433,13 +1433,13 @@
           "account": "1145",
           "debit": 0,
           "credit": 22,
-          "memo": "تصحيح JE-2026-000049"
+          "memo": "تصحيح JE-2026-000053"
         },
         {
           "account": "1141",
           "debit": 22,
           "credit": 0,
-          "memo": "تصحيح JE-2026-000049"
+          "memo": "تصحيح JE-2026-000053"
         }
       ]
     },
@@ -1447,7 +1447,7 @@
     "notes": "صُرف بالخطأ: الكمية مصروفة في المستند السابق"
   },
   {
-    "id": "gi-s0123",
+    "id": "gi-s0127",
     "number": "GI-2026-000023",
     "date": "2026-12-11",
     "postedAt": "2026-12-11T08:00:00",
@@ -1461,7 +1461,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0124",
+        "id": "gil-s0128",
         "componentLineId": "po-n11-sub12-c1",
         "itemId": "itm-orange",
         "qty": 528,
@@ -1477,7 +1477,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000051",
+      "number": "JE-2026-000055",
       "date": "2026-12-11",
       "ref": "MO-2026-000013",
       "lines": [
@@ -1499,7 +1499,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0131",
+    "id": "gi-s0135",
     "number": "GI-2026-000024",
     "date": "2026-12-12",
     "postedAt": "2026-12-12T08:00:00",
@@ -1513,7 +1513,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0132",
+        "id": "gil-s0136",
         "componentLineId": "po-n11-c1",
         "itemId": "itm-oconc",
         "qty": 264,
@@ -1523,7 +1523,7 @@
         "batches": [],
         "layers": [
           {
-            "layerId": "lay-s0127",
+            "layerId": "lay-s0131",
             "qty": 264,
             "unitCost": 6.889091
           }
@@ -1534,7 +1534,7 @@
         "reservedUsed": 264
       },
       {
-        "id": "gil-s0133",
+        "id": "gil-s0137",
         "componentLineId": "po-n11-c4",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -1550,7 +1550,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000054",
+      "number": "JE-2026-000058",
       "date": "2026-12-12",
       "ref": "MO-2026-000012",
       "lines": [
@@ -1572,7 +1572,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0135",
+    "id": "gi-s0139",
     "number": "GI-2026-000025",
     "date": "2026-12-13",
     "postedAt": "2026-12-13T08:00:00",
@@ -1586,7 +1586,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0136",
+        "id": "gil-s0140",
         "componentLineId": "po-n12-c1",
         "itemId": "itm-mango-pulp",
         "qty": 185.4,
@@ -1612,7 +1612,7 @@
         "reservedUsed": 185.4
       },
       {
-        "id": "gil-s0137",
+        "id": "gil-s0141",
         "componentLineId": "po-n12-c3",
         "itemId": "itm-sugar",
         "qty": 30.9,
@@ -1627,7 +1627,7 @@
         "reservedUsed": 30.9
       },
       {
-        "id": "gil-s0138",
+        "id": "gil-s0142",
         "componentLineId": "po-n12-c7",
         "itemId": "itm-batchlabel",
         "qty": 1,
@@ -1643,7 +1643,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000056",
+      "number": "JE-2026-000060",
       "date": "2026-12-13",
       "ref": "MO-2026-000014",
       "lines": [
@@ -1665,7 +1665,7 @@
     "notes": ""
   },
   {
-    "id": "gi-s0140",
+    "id": "gi-s0144",
     "number": "GI-2026-000026",
     "date": "2026-12-13",
     "postedAt": "2026-12-13T10:00:00",
@@ -1679,7 +1679,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "gil-s0141",
+        "id": "gil-s0145",
         "componentLineId": "po-n12-c2",
         "itemId": "itm-water",
         "qty": 300,
@@ -1695,7 +1695,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000057",
+      "number": "JE-2026-000061",
       "date": "2026-12-13",
       "ref": "MO-2026-000014",
       "lines": [

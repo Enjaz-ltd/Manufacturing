@@ -10,6 +10,7 @@ import itemGroups from "@/mock-data/reference/item-groups.json";
 import items from "@/mock-data/reference/items.json";
 import organization from "@/mock-data/reference/organization.json";
 import periods from "@/mock-data/reference/periods.json";
+import sales from "@/mock-data/reference/sales.json";
 import qualityForms from "@/mock-data/reference/quality-forms.json";
 import uoms from "@/mock-data/reference/uoms.json";
 import warehouses from "@/mock-data/reference/warehouses.json";
@@ -26,10 +27,11 @@ import goodsIssues from "@/mock-data/inventory/goods-issues.json";
 import goodsReceipts from "@/mock-data/inventory/goods-receipts.json";
 import operations from "@/mock-data/manufacturing/operations.json";
 import confirmations from "@/mock-data/manufacturing/confirmations.json";
+import closings from "@/mock-data/manufacturing/closings.json";
 import workCenters from "@/mock-data/manufacturing/work-centers.json";
 import type { AuditEntry } from "@/lib/types/common";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
-import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, ProductionOrderClosing, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 
 export const reference = {
@@ -45,6 +47,7 @@ export const reference = {
   fixedAssets,
   qualityForms,
   periods,
+  sales,
 } as ReferenceData;
 
 export type ReferenceKey = keyof ReferenceData;
@@ -58,6 +61,7 @@ export const manufacturing = {
   settings: settings as ManufacturingSettings,
   productionOrders: productionOrders as unknown as ProductionOrder[],
   confirmations: confirmations as unknown as OperationConfirmation[],
+  closings: closings as unknown as ProductionOrderClosing[],
 };
 
 export const inventory = {

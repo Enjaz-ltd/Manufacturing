@@ -1,0 +1,1311 @@
+[
+  {
+    "date": "2026-11-05",
+    "productionOrderId": "po-n01",
+    "productItemId": "itm-oconc",
+    "costMethod": "fifo",
+    "receivedQty": 300,
+    "scrapQty": 0,
+    "targetQty": 300,
+    "actualOverheadLines": [
+      {
+        "rateId": "oh-electricity",
+        "code": "OH-ELEC",
+        "name": "كهرباء",
+        "basis": "machine_hours",
+        "rate": 16,
+        "baseAmount": 3.88,
+        "amount": 62.08,
+        "absorptionAccount": "5930",
+        "costCenterId": "cc-plant"
+      },
+      {
+        "rateId": "oh-admin",
+        "code": "OH-ADMIN",
+        "name": "إدارة المصنع",
+        "basis": "labor_cost",
+        "rate": 10,
+        "baseAmount": 155.2,
+        "amount": 15.52,
+        "absorptionAccount": "5940",
+        "costCenterId": "cc-admin"
+      }
+    ],
+    "actualOverhead": 77.6,
+    "wipMovements": [
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0001",
+        "number": "GI-2026-000001",
+        "date": "2026-11-02",
+        "amount": 1800
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0003",
+        "number": "CNF-2026-000001",
+        "date": "2026-11-02",
+        "amount": 388
+      },
+      {
+        "docType": "goodsReceipt",
+        "docId": "gr-s0004",
+        "number": "GR-2026-000001",
+        "date": "2026-11-02",
+        "amount": -2280
+      }
+    ],
+    "wipBeforeOverhead": -92,
+    "wipBeforeClose": -14.4,
+    "costRows": [
+      {
+        "key": "materials",
+        "planned": 1800,
+        "target": 1800,
+        "actual": 1800,
+        "variance": 0
+      },
+      {
+        "key": "labor",
+        "planned": 160,
+        "target": 160,
+        "actual": 155.2,
+        "variance": -4.8
+      },
+      {
+        "key": "machine",
+        "planned": 240,
+        "target": 240,
+        "actual": 232.8,
+        "variance": -7.2
+      },
+      {
+        "key": "overhead",
+        "planned": 80,
+        "target": 80,
+        "actual": 77.6,
+        "variance": -2.4
+      },
+      {
+        "key": "byProducts",
+        "planned": -228,
+        "target": -228,
+        "actual": -228,
+        "variance": 0
+      },
+      {
+        "key": "total",
+        "planned": 2052,
+        "target": 2052,
+        "actual": 2037.6,
+        "variance": -14.4
+      }
+    ],
+    "variances": [
+      {
+        "category": "materialQty",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "materialPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "substitution",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "resourceUsage",
+        "amount": -12,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": "wc-juicers",
+            "resource": "labor",
+            "actual": 7.76,
+            "target": 8,
+            "amount": -4.8,
+            "costCenterId": "cc-juice"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-juicers",
+            "resource": "machine",
+            "actual": 3.88,
+            "target": 4,
+            "amount": -7.2,
+            "costCenterId": "cc-juice"
+          }
+        ]
+      },
+      {
+        "category": "resourcePrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "overhead",
+        "amount": -2.4,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 15.52,
+            "target": 16,
+            "amount": -0.48,
+            "costCenterId": "cc-juice"
+          },
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 62.08,
+            "target": 64,
+            "amount": -1.92,
+            "costCenterId": "cc-juice"
+          }
+        ]
+      },
+      {
+        "category": "scrap",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "outputPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "other",
+        "amount": 0,
+        "details": []
+      }
+    ],
+    "settlement": {
+      "method": "fifo",
+      "scrap": 0,
+      "remainder": -14.4,
+      "receivedQty": 300,
+      "soldQty": 0,
+      "stockQty": 300,
+      "inventoryShare": -14.4,
+      "cogsShare": 0,
+      "standardLines": [],
+      "adjustment": {
+        "itemId": "itm-oconc",
+        "warehouseId": "wh-raw",
+        "amount": -14.4,
+        "layers": [
+          {
+            "layerId": "lay-s0005",
+            "qty": 300,
+            "unitDelta": -0.048
+          }
+        ]
+      }
+    },
+    "warnings": [],
+    "id": "cls-s0009",
+    "number": "CLS-2026-000001",
+    "postedAt": "2026-11-05T12:00:00",
+    "postedBy": "زينب الربيعي",
+    "journal": {
+      "number": "JE-2026-000004",
+      "date": "2026-11-05",
+      "ref": "MO-2026-000001",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 77.6,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        },
+        {
+          "account": "5930",
+          "debit": 0,
+          "credit": 62.08,
+          "memo": "تحميل فعلي: كهرباء",
+          "costCenterId": "cc-plant"
+        },
+        {
+          "account": "5940",
+          "debit": 0,
+          "credit": 15.52,
+          "memo": "تحميل فعلي: إدارة المصنع",
+          "costCenterId": "cc-admin"
+        },
+        {
+          "account": "1141",
+          "debit": 0,
+          "credit": 14.4,
+          "memo": "تسوية تكلفة المخزون"
+        },
+        {
+          "account": "1145",
+          "debit": 14.4,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "notes": ""
+  },
+  {
+    "date": "2026-11-08",
+    "productionOrderId": "po-n02",
+    "productItemId": "itm-oj250",
+    "costMethod": "average",
+    "receivedQty": 2000,
+    "scrapQty": 0,
+    "targetQty": 2000,
+    "actualOverheadLines": [
+      {
+        "rateId": "oh-electricity",
+        "code": "OH-ELEC",
+        "name": "كهرباء",
+        "basis": "machine_hours",
+        "rate": 16,
+        "baseAmount": 19.44,
+        "amount": 311.04,
+        "absorptionAccount": "5930",
+        "costCenterId": "cc-plant"
+      },
+      {
+        "rateId": "oh-admin",
+        "code": "OH-ADMIN",
+        "name": "إدارة المصنع",
+        "basis": "labor_cost",
+        "rate": 10,
+        "baseAmount": 823.2,
+        "amount": 82.32,
+        "absorptionAccount": "5940",
+        "costCenterId": "cc-admin"
+      }
+    ],
+    "actualOverhead": 393.36,
+    "wipMovements": [
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0010",
+        "number": "GI-2026-000002",
+        "date": "2026-11-04",
+        "amount": 2958.6
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0014",
+        "number": "CNF-2026-000002",
+        "date": "2026-11-04",
+        "amount": 732
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0015",
+        "number": "CNF-2026-000003",
+        "date": "2026-11-04",
+        "amount": 1158.4
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0016",
+        "number": "GI-2026-000003",
+        "date": "2026-11-04",
+        "amount": 908
+      },
+      {
+        "docType": "goodsReceipt",
+        "docId": "gr-s0019",
+        "number": "GR-2026-000002",
+        "date": "2026-11-05",
+        "amount": -6012.6
+      }
+    ],
+    "wipBeforeOverhead": -255.6,
+    "wipBeforeClose": 137.76,
+    "costRows": [
+      {
+        "key": "materials",
+        "planned": 3866.6,
+        "target": 3866.6,
+        "actual": 3866.6,
+        "variance": 0
+      },
+      {
+        "key": "labor",
+        "planned": 780,
+        "target": 780,
+        "actual": 823.2,
+        "variance": 43.2
+      },
+      {
+        "key": "machine",
+        "planned": 1000,
+        "target": 1000,
+        "actual": 1067.2,
+        "variance": 67.2
+      },
+      {
+        "key": "overhead",
+        "planned": 366,
+        "target": 366,
+        "actual": 393.36,
+        "variance": 27.36
+      },
+      {
+        "key": "byProducts",
+        "planned": 0,
+        "target": 0,
+        "actual": 0,
+        "variance": 0
+      },
+      {
+        "key": "total",
+        "planned": 6012.6,
+        "target": 6012.6,
+        "actual": 6150.36,
+        "variance": 137.76
+      }
+    ],
+    "variances": [
+      {
+        "category": "materialQty",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "materialPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "substitution",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "resourceUsage",
+        "amount": 110.4,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "labor",
+            "actual": 12.2,
+            "target": 11,
+            "amount": 24,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "machine",
+            "actual": 12.2,
+            "target": 11,
+            "amount": 48,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-filling",
+            "resource": "labor",
+            "actual": 28.96,
+            "target": 28,
+            "amount": 19.2,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-filling",
+            "resource": "machine",
+            "actual": 7.24,
+            "target": 7,
+            "amount": 19.2,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      },
+      {
+        "category": "resourcePrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "overhead",
+        "amount": 27.36,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 82.32,
+            "target": 78,
+            "amount": 4.32,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 311.04,
+            "target": 288,
+            "amount": 23.04,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      },
+      {
+        "category": "scrap",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "outputPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "other",
+        "amount": 0,
+        "details": []
+      }
+    ],
+    "settlement": {
+      "method": "average",
+      "scrap": 0,
+      "remainder": 137.76,
+      "receivedQty": 2000,
+      "soldQty": 1200,
+      "stockQty": 800,
+      "inventoryShare": 55.1,
+      "cogsShare": 82.66,
+      "standardLines": [],
+      "adjustment": {
+        "itemId": "itm-oj250",
+        "warehouseId": "wh-fg",
+        "amount": 55.1,
+        "layers": []
+      }
+    },
+    "warnings": [],
+    "id": "cls-s0023",
+    "number": "CLS-2026-000002",
+    "postedAt": "2026-11-08T12:00:00",
+    "postedBy": "زينب الربيعي",
+    "journal": {
+      "number": "JE-2026-000010",
+      "date": "2026-11-08",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 393.36,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        },
+        {
+          "account": "5930",
+          "debit": 0,
+          "credit": 311.04,
+          "memo": "تحميل فعلي: كهرباء",
+          "costCenterId": "cc-plant"
+        },
+        {
+          "account": "5940",
+          "debit": 0,
+          "credit": 82.32,
+          "memo": "تحميل فعلي: إدارة المصنع",
+          "costCenterId": "cc-admin"
+        },
+        {
+          "account": "1142",
+          "debit": 55.1,
+          "credit": 0,
+          "memo": "تسوية تكلفة المخزون"
+        },
+        {
+          "account": "5110",
+          "debit": 82.66,
+          "credit": 0,
+          "memo": "تسوية تكلفة المبيعات"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 137.76,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "notes": ""
+  },
+  {
+    "date": "2026-11-14",
+    "productionOrderId": "po-n03",
+    "productItemId": "itm-mj250",
+    "costMethod": "average",
+    "receivedQty": 1488,
+    "scrapQty": 12,
+    "targetQty": 1500,
+    "actualOverheadLines": [
+      {
+        "rateId": "oh-electricity",
+        "code": "OH-ELEC",
+        "name": "كهرباء",
+        "basis": "machine_hours",
+        "rate": 16,
+        "baseAmount": 19.4,
+        "amount": 310.4,
+        "absorptionAccount": "5930",
+        "costCenterId": "cc-plant"
+      },
+      {
+        "rateId": "oh-admin",
+        "code": "OH-ADMIN",
+        "name": "إدارة المصنع",
+        "basis": "labor_cost",
+        "rate": 10,
+        "baseAmount": 748.6,
+        "amount": 74.86,
+        "absorptionAccount": "5940",
+        "costCenterId": "cc-admin"
+      }
+    ],
+    "actualOverhead": 385.26,
+    "wipMovements": [
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0024",
+        "number": "GI-2026-000004",
+        "date": "2026-11-10",
+        "amount": 404.25
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0028",
+        "number": "CNF-2026-000004",
+        "date": "2026-11-10",
+        "amount": 541.8
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0029",
+        "number": "GI-2026-000005",
+        "date": "2026-11-10",
+        "amount": 4.5
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0031",
+        "number": "CNF-2026-000005",
+        "date": "2026-11-10",
+        "amount": 261.6
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0032",
+        "number": "GI-2026-000006",
+        "date": "2026-11-10",
+        "amount": 6.75
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0034",
+        "number": "CNF-2026-000006",
+        "date": "2026-11-10",
+        "amount": 961.6
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0035",
+        "number": "GI-2026-000007",
+        "date": "2026-11-10",
+        "amount": 681.4
+      },
+      {
+        "docType": "goodsReceipt",
+        "docId": "gr-s0038",
+        "number": "GR-2026-000003",
+        "date": "2026-11-11",
+        "amount": -3111.06
+      }
+    ],
+    "wipBeforeOverhead": -249.16,
+    "wipBeforeClose": 136.1,
+    "costRows": [
+      {
+        "key": "materials",
+        "planned": 1117.48,
+        "target": 1084.97,
+        "actual": 1096.9,
+        "variance": 11.93
+      },
+      {
+        "key": "labor",
+        "planned": 702.55,
+        "target": 685,
+        "actual": 748.6,
+        "variance": 63.6
+      },
+      {
+        "key": "machine",
+        "planned": 954.3,
+        "target": 930,
+        "actual": 1016.4,
+        "variance": 86.4
+      },
+      {
+        "key": "overhead",
+        "planned": 361.82,
+        "target": 352.5,
+        "actual": 385.26,
+        "variance": 32.76
+      },
+      {
+        "key": "byProducts",
+        "planned": 0,
+        "target": 0,
+        "actual": 0,
+        "variance": 0
+      },
+      {
+        "key": "total",
+        "planned": 3136.15,
+        "target": 3052.47,
+        "actual": 3247.16,
+        "variance": 194.69
+      }
+    ],
+    "variances": [
+      {
+        "category": "materialQty",
+        "amount": 11.94,
+        "details": [
+          {
+            "itemId": "itm-mango-pulp",
+            "workCenterId": null,
+            "resource": null,
+            "actual": 139.05,
+            "target": 135.00003,
+            "amount": 9.72,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": "itm-sugar",
+            "workCenterId": null,
+            "resource": null,
+            "actual": 23.175,
+            "target": 22.500005,
+            "amount": 2.03,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": "itm-can",
+            "workCenterId": null,
+            "resource": null,
+            "actual": 1516,
+            "target": 1515.534314,
+            "amount": 0.19,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      },
+      {
+        "category": "materialPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "substitution",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "resourceUsage",
+        "amount": 150,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "labor",
+            "actual": 9.03,
+            "target": 8.5,
+            "amount": 10.6,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "machine",
+            "actual": 9.03,
+            "target": 8.5,
+            "amount": 21.2,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "labor",
+            "actual": 4.36,
+            "target": 3.75,
+            "amount": 12.2,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-mixing",
+            "resource": "machine",
+            "actual": 4.36,
+            "target": 3.75,
+            "amount": 24.4,
+            "costCenterId": "cc-mix"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-filling",
+            "resource": "labor",
+            "actual": 24.04,
+            "target": 22,
+            "amount": 40.8,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-filling",
+            "resource": "machine",
+            "actual": 6.01,
+            "target": 5.5,
+            "amount": 40.8,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      },
+      {
+        "category": "resourcePrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "overhead",
+        "amount": 32.76,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 74.86,
+            "target": 68.5,
+            "amount": 6.36,
+            "costCenterId": "cc-fill"
+          },
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 310.4,
+            "target": 284,
+            "amount": 26.4,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      },
+      {
+        "category": "scrap",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "outputPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "other",
+        "amount": -58.6,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": null,
+            "target": null,
+            "amount": -58.6,
+            "costCenterId": "cc-fill"
+          }
+        ]
+      }
+    ],
+    "settlement": {
+      "method": "average",
+      "scrap": 0,
+      "remainder": 136.1,
+      "receivedQty": 1488,
+      "soldQty": 670,
+      "stockQty": 818,
+      "inventoryShare": 74.82,
+      "cogsShare": 61.28,
+      "standardLines": [],
+      "adjustment": {
+        "itemId": "itm-mj250",
+        "warehouseId": "wh-fg",
+        "amount": 74.82,
+        "layers": []
+      }
+    },
+    "warnings": [
+      "مواد زائدة لم تُرجع: لبّ مانجو (كغم) — 4.04997 فوق المستهدف (تظهر انحراف كمية)",
+      "مواد زائدة لم تُرجع: سكر (كغم) — 0.674995 فوق المستهدف (تظهر انحراف كمية)",
+      "مواد زائدة لم تُرجع: علبة فارغة — 0.465686 فوق المستهدف (تظهر انحراف كمية)"
+    ],
+    "id": "cls-s0042",
+    "number": "CLS-2026-000003",
+    "postedAt": "2026-11-14T12:00:00",
+    "postedBy": "زينب الربيعي",
+    "journal": {
+      "number": "JE-2026-000019",
+      "date": "2026-11-14",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 385.26,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        },
+        {
+          "account": "5930",
+          "debit": 0,
+          "credit": 310.4,
+          "memo": "تحميل فعلي: كهرباء",
+          "costCenterId": "cc-plant"
+        },
+        {
+          "account": "5940",
+          "debit": 0,
+          "credit": 74.86,
+          "memo": "تحميل فعلي: إدارة المصنع",
+          "costCenterId": "cc-admin"
+        },
+        {
+          "account": "1142",
+          "debit": 74.82,
+          "credit": 0,
+          "memo": "تسوية تكلفة المخزون"
+        },
+        {
+          "account": "5110",
+          "debit": 61.28,
+          "credit": 0,
+          "memo": "تسوية تكلفة المبيعات"
+        },
+        {
+          "account": "1145",
+          "debit": 0,
+          "credit": 136.1,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "notes": ""
+  },
+  {
+    "date": "2026-11-21",
+    "productionOrderId": "po-n04",
+    "productItemId": "itm-aj1l",
+    "costMethod": "standard",
+    "receivedQty": 800,
+    "scrapQty": 0,
+    "targetQty": 800,
+    "actualOverheadLines": [
+      {
+        "rateId": "oh-pet-power",
+        "code": "OH-ELEC-AJ",
+        "name": "كهرباء خط القناني — عصير التفاح",
+        "basis": "machine_hours",
+        "rate": 22,
+        "baseAmount": 16.11,
+        "amount": 354.42,
+        "absorptionAccount": "5930",
+        "costCenterId": "cc-bottle"
+      },
+      {
+        "rateId": "oh-washing-water",
+        "code": "OH-WATER",
+        "name": "مياه ومنظفات الغسيل",
+        "basis": "labor_hours",
+        "rate": 2.5,
+        "baseAmount": 17.73,
+        "amount": 44.33,
+        "absorptionAccount": "5940",
+        "costCenterId": "cc-plant"
+      },
+      {
+        "rateId": "oh-admin",
+        "code": "OH-ADMIN",
+        "name": "إدارة المصنع",
+        "basis": "labor_cost",
+        "rate": 10,
+        "baseAmount": 949.45,
+        "amount": 94.95,
+        "absorptionAccount": "5940",
+        "costCenterId": "cc-admin"
+      }
+    ],
+    "actualOverhead": 493.7,
+    "wipMovements": [
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0043",
+        "number": "GI-2026-000008",
+        "date": "2026-11-17",
+        "amount": 1408
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0045",
+        "number": "CNF-2026-000007",
+        "date": "2026-11-17",
+        "amount": 265.95
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0046",
+        "number": "CNF-2026-000008",
+        "date": "2026-11-17",
+        "amount": 1108
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0047",
+        "number": "GI-2026-000009",
+        "date": "2026-11-17",
+        "amount": 10.8
+      },
+      {
+        "docType": "confirmation",
+        "docId": "cnf-s0049",
+        "number": "CNF-2026-000009",
+        "date": "2026-11-17",
+        "amount": 551.8
+      },
+      {
+        "docType": "goodsIssue",
+        "docId": "gi-s0050",
+        "number": "GI-2026-000010",
+        "date": "2026-11-17",
+        "amount": 128.72
+      },
+      {
+        "docType": "goodsReceipt",
+        "docId": "gr-s0054",
+        "number": "GR-2026-000004",
+        "date": "2026-11-18",
+        "amount": -5074.03
+      }
+    ],
+    "wipBeforeOverhead": -1600.76,
+    "wipBeforeClose": -1107.06,
+    "costRows": [
+      {
+        "key": "materials",
+        "planned": 1547.52,
+        "target": 1547.52,
+        "actual": 1547.52,
+        "variance": 0
+      },
+      {
+        "key": "labor",
+        "planned": 927.08,
+        "target": 927.08,
+        "actual": 949.45,
+        "variance": 22.37
+      },
+      {
+        "key": "machine",
+        "planned": 940.83,
+        "target": 940.83,
+        "actual": 976.3,
+        "variance": 35.47
+      },
+      {
+        "key": "overhead",
+        "planned": 465.25,
+        "target": 465.25,
+        "actual": 493.7,
+        "variance": 28.45
+      },
+      {
+        "key": "byProducts",
+        "planned": -194.03,
+        "target": -194.03,
+        "actual": -194.03,
+        "variance": 0
+      },
+      {
+        "key": "total",
+        "planned": 3686.65,
+        "target": 3686.65,
+        "actual": 3772.94,
+        "variance": 86.29
+      }
+    ],
+    "variances": [
+      {
+        "category": "materialQty",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "materialPrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "substitution",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "resourceUsage",
+        "amount": 57.84,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": "wc-washing",
+            "resource": "labor",
+            "actual": 17.73,
+            "target": 17.75,
+            "amount": -0.3,
+            "costCenterId": "cc-juice"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-juicers",
+            "resource": "labor",
+            "actual": 22.16,
+            "target": 20.6665,
+            "amount": 29.87,
+            "costCenterId": "cc-juice"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-juicers",
+            "resource": "machine",
+            "actual": 11.08,
+            "target": 10.333333,
+            "amount": 44.8,
+            "costCenterId": "cc-juice"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-pet",
+            "resource": "labor",
+            "actual": 13.35,
+            "target": 13.75,
+            "amount": -7.2,
+            "costCenterId": "cc-bottle"
+          },
+          {
+            "itemId": null,
+            "workCenterId": "wc-pet",
+            "resource": "machine",
+            "actual": 4.45,
+            "target": 4.583286,
+            "amount": -9.33,
+            "costCenterId": "cc-bottle"
+          }
+        ]
+      },
+      {
+        "category": "resourcePrice",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "overhead",
+        "amount": 28.45,
+        "details": [
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 94.95,
+            "target": 92.71,
+            "amount": 2.24,
+            "costCenterId": "cc-bottle"
+          },
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 44.33,
+            "target": 44.37,
+            "amount": -0.04,
+            "costCenterId": "cc-bottle"
+          },
+          {
+            "itemId": null,
+            "workCenterId": null,
+            "resource": null,
+            "actual": 354.42,
+            "target": 328.17,
+            "amount": 26.25,
+            "costCenterId": "cc-bottle"
+          }
+        ]
+      },
+      {
+        "category": "scrap",
+        "amount": 0,
+        "details": []
+      },
+      {
+        "category": "outputPrice",
+        "amount": -1193.35,
+        "details": [
+          {
+            "itemId": "itm-aj1l",
+            "workCenterId": null,
+            "resource": null,
+            "actual": 800,
+            "target": null,
+            "amount": -1193.35,
+            "costCenterId": "cc-bottle"
+          }
+        ]
+      },
+      {
+        "category": "other",
+        "amount": 0,
+        "details": []
+      }
+    ],
+    "settlement": {
+      "method": "standard",
+      "scrap": 0,
+      "remainder": -1107.06,
+      "receivedQty": 800,
+      "soldQty": 0,
+      "stockQty": 0,
+      "inventoryShare": 0,
+      "cogsShare": 0,
+      "standardLines": [
+        {
+          "category": "resourceUsage",
+          "account": "5954",
+          "amount": 74.37,
+          "costCenterId": "cc-juice"
+        },
+        {
+          "category": "resourceUsage",
+          "account": "5954",
+          "amount": -16.53,
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "category": "overhead",
+          "account": "5955",
+          "amount": 28.45,
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "category": "outputPrice",
+          "account": "5957",
+          "amount": -1193.35,
+          "costCenterId": "cc-bottle"
+        }
+      ],
+      "adjustment": null
+    },
+    "warnings": [],
+    "id": "cls-s0060",
+    "number": "CLS-2026-000004",
+    "postedAt": "2026-11-21T12:00:00",
+    "postedBy": "زينب الربيعي",
+    "journal": {
+      "number": "JE-2026-000027",
+      "date": "2026-11-21",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 493.7,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        },
+        {
+          "account": "5930",
+          "debit": 0,
+          "credit": 354.42,
+          "memo": "تحميل فعلي: كهرباء خط القناني — عصير التفاح",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "5940",
+          "debit": 0,
+          "credit": 44.33,
+          "memo": "تحميل فعلي: مياه ومنظفات الغسيل",
+          "costCenterId": "cc-plant"
+        },
+        {
+          "account": "5940",
+          "debit": 0,
+          "credit": 94.95,
+          "memo": "تحميل فعلي: إدارة المصنع",
+          "costCenterId": "cc-admin"
+        },
+        {
+          "account": "5954",
+          "debit": 74.37,
+          "credit": 0,
+          "memo": "انحراف: resourceUsage",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5954",
+          "debit": 0,
+          "credit": 16.53,
+          "memo": "انحراف: resourceUsage",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "5955",
+          "debit": 28.45,
+          "credit": 0,
+          "memo": "انحراف: overhead",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "5957",
+          "debit": 0,
+          "credit": 1193.35,
+          "memo": "انحراف: outputPrice",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "1145",
+          "debit": 1107.06,
+          "credit": 0,
+          "memo": "إنتاج تحت التشغيل"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null,
+    "notes": ""
+  }
+]

@@ -9,7 +9,8 @@
  * correction, with their batches, FIFO layers and journal entries.
  *
  * Writes:
- *   mock-data/manufacturing/{production-orders,confirmations}.json
+ *   mock-data/manufacturing/{production-orders,confirmations,closings}.json
+ *   mock-data/reference/sales.json (sales placeholder: quantities sold per product batch)
  *   mock-data/inventory/{balances,batches,cost-layers,goods-issues,goods-receipts}.json
  *   mock-data/audit.json (replaces its productionOrder / goodsIssue / goodsReceipt entries)
  *
@@ -18,11 +19,12 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import type { Bom, ManufacturingSettings, OperationConfirmation, OverheadRate, ProductionOrder, QualityValues, WorkCenter, WorkOrder } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, OperationConfirmation, ProductionOrderClosing, OverheadRate, ProductionOrder, QualityValues, WorkCenter, WorkOrder } from "@/lib/types/manufacturing";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { AuditEntry } from "@/lib/types/common";
-import type { Employee, Item, QualityForm, Uom, Warehouse } from "@/lib/types/reference";
-import { postConfirmation, type ConfContext, type ConfWorld } from "@/lib/engine/confirmation";
+import type { Employee, Item, Organization, QualityForm, SaleRecord, Uom, Warehouse } from "@/lib/types/reference";
+import { closeOrder, type ClosingContext, type ClosingWorld } from "@/lib/engine/closing";
+import { postConfirmation, type ConfContext } from "@/lib/engine/confirmation";
 import { emptyOrder, receiptWarehouseFor, releaseOrder, type ReleaseContext, type ReleaseMeta } from "@/lib/engine/release";
 import { committed, releaseReservations, unreserveOrder } from "@/lib/engine/reservation";
 import { round6 } from "@/lib/engine/explode";
@@ -127,7 +129,16 @@ const ctx: ReleaseContext = {
   organizationId: "org-hq",
 };
 
-const world: ConfWorld = { orders: [], balances, batches, layers, issues: [] as GoodsIssue[], receipts: [] as GoodsReceipt[], confirmations: [] as OperationConfirmation[] };
+const world: ClosingWorld = {
+  orders: [],
+  balances,
+  batches,
+  layers,
+  issues: [] as GoodsIssue[],
+  receipts: [] as GoodsReceipt[],
+  confirmations: [] as OperationConfirmation[],
+  closings: [] as ProductionOrderClosing[],
+};
 // No periods: the history was posted while its months were open.
 const sctx: ConfContext = {
   items,
@@ -138,6 +149,15 @@ const sctx: ConfContext = {
   workCenters: ctx.workCenters,
   employees: read<Employee[]>("mock-data/reference/employees.json"),
   qualityForms: read<QualityForm[]>("mock-data/reference/quality-forms.json"),
+};
+// Sales placeholder: part of every product batch is sold the day after it is received.
+const sales: SaleRecord[] = [];
+const cctx: ClosingContext = {
+  ...sctx,
+  rates: ctx.rates,
+  sales,
+  organizationId: "org-hq",
+  defaultCostCenterId: read<Organization>("mock-data/reference/organization.json").defaultCostCenterId,
 };
 const docCounters: Record<string, number> = {};
 const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE", confirmation: "CNF", closing: "CLS" } as const;
@@ -174,9 +194,9 @@ let auditSeq = 0;
 const number = () => `MO-2026-${String(++seq).padStart(6, "0")}`;
 const log = (orderId: string, action: keyof typeof LABEL, at: string, who: keyof typeof USERS, details?: string) =>
   audit.push({ id: `aud-po-${String(++auditSeq).padStart(3, "0")}`, entity: "productionOrder", entityId: orderId, action, label: LABEL[action], at, ...USERS[who], ...(details ? { details } : {}) } as AuditEntry);
-const DOC_LABEL = { goodsIssue: "ترحيل إخراج مخزني", goodsReceipt: "ترحيل إدخال مخزني", confirmation: "ترحيل تأكيد عملية", correction: "تصحيح مستند" };
+const DOC_LABEL = { goodsIssue: "ترحيل إخراج مخزني", goodsReceipt: "ترحيل إدخال مخزني", confirmation: "ترحيل تأكيد عملية", closing: "ترحيل مستند إغلاق", correction: "تصحيح مستند" };
 let docAuditSeq = 0;
-const logDoc = (entity: "goodsIssue" | "goodsReceipt" | "confirmation", doc: GoodsIssue | GoodsReceipt | OperationConfirmation, who: keyof typeof USERS) =>
+const logDoc = (entity: "goodsIssue" | "goodsReceipt" | "confirmation" | "closing", doc: GoodsIssue | GoodsReceipt | OperationConfirmation | ProductionOrderClosing, who: keyof typeof USERS) =>
   audit.push({
     id: `aud-doc-${String(++docAuditSeq).padStart(3, "0")}`,
     entity,
@@ -317,6 +337,23 @@ function receive(o: ProductionOrder, qty: number, when: string, last: boolean) {
     smeta(when, "16:00", USERS.pstore.userName),
   );
   logDoc("goodsReceipt", r.doc, "pstore");
+  sell(o, r.doc, when);
+}
+
+const CUSTOMERS = ["أسواق المنصور", "هايبر ماركت الكرادة", "شركة الوفاء للتوزيع", "مطاعم بيت بغداد", "فندق بابل", "أسواق الحمراء — الحارثية"];
+const SOLD = [0.6, 0.45, 0.7, 0.55, 0.8];
+function sell(o: ProductionOrder, r: GoodsReceipt, when: string) {
+  const item = items.find((i) => i.id === o.productItemId)!;
+  if (item.tracking !== "batch") return;
+  for (const l of r.lines.filter((x) => x.role === "product" && x.qty > 0)) {
+    const code = batches.find((b) => b.id === l.batches[0]?.batchId)?.code;
+    if (!code) continue;
+    const n = sales.length;
+    const qty = Math.round(l.qty * SOLD[n % SOLD.length]);
+    const unit = round6(l.amount / l.qty);
+    const date = addDays(when, 1) > TODAY ? TODAY : addDays(when, 1);
+    sales.push({ id: `sale-${n + 1}`, number: `SI-2026-${String(380 + n).padStart(6, "0")}`, date, customer: CUSTOMERS[n % CUSTOMERS.length], itemId: item.id, batchCode: code, qty, unitCost: unit, amount: Math.round(qty * unit * 100) / 100 });
+  }
 }
 
 function run(s: Step) {
@@ -385,9 +422,9 @@ function finish(o: ProductionOrder, from: string, to: "produced" | "closed", scr
   o.producedAt = at(o.plannedEnd, "16:00");
   log(o.id, "produce", o.producedAt, "pstore");
   if (to === "closed") {
-    o.status = "closed";
-    o.closedAt = at(addDays(o.plannedEnd, 3), "12:00");
-    log(o.id, "close", o.closedAt, "acc");
+    const r = closeOrder(world, cctx, o.id, smeta(addDays(o.plannedEnd, 3), "12:00", USERS.acc.userName));
+    logDoc("closing", r.doc, "acc");
+    log(o.id, "close", r.doc.postedAt, "acc", r.doc.number);
   }
 }
 
@@ -513,12 +550,17 @@ write("mock-data/inventory/cost-layers.json", layers);
 write("mock-data/inventory/goods-issues.json", world.issues);
 write("mock-data/inventory/goods-receipts.json", world.receipts);
 write("mock-data/manufacturing/confirmations.json", world.confirmations);
+write("mock-data/manufacturing/closings.json", world.closings);
+// The walkthrough sale (§3.3 ⑨): 300 cans of batch B-1215 on 15/12 at the planned 3.319 — used when the demo order is closed.
+sales.push({ id: `sale-${sales.length + 1}`, number: "SI-2026-000412", date: "2026-12-15", customer: "أسواق المنصور", itemId: "itm-oj250", batchCode: "B-1215", qty: 300, unitCost: 3.319, amount: 995.7 });
+write("mock-data/reference/sales.json", sales);
 
-const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => !["productionOrder", "goodsIssue", "goodsReceipt", "confirmation"].includes(e.entity));
+const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => !["productionOrder", "goodsIssue", "goodsReceipt", "confirmation", "closing"].includes(e.entity));
 write("mock-data/audit.json", [...prior, ...audit].sort((a, b) => a.at.localeCompare(b.at)));
 
 const byStatus = orders.reduce<Record<string, number>>((m, o) => ((m[o.status] = (m[o.status] ?? 0) + 1), m), {});
-console.log(`${orders.length} orders`, byStatus, `${world.issues.length} issues, ${world.receipts.length} receipts, ${world.confirmations.length} confirmations`);
+console.log(`${orders.length} orders`, byStatus, `${world.issues.length} issues, ${world.receipts.length} receipts, ${world.confirmations.length} confirmations, ${world.closings.length} closings, ${sales.length} sales`);
+for (const c of world.closings) console.log(c.number, orders.find((o) => o.id === c.productionOrderId)!.number, c.costMethod, c.actualOverhead, c.wipBeforeClose, c.variances.filter((v) => v.amount).map((v) => `${v.category}:${v.amount}`).join(' '), c.settlement.inventoryShare, c.settlement.cogsShare);
 for (const o of orders) console.log(o.number, o.id, o.status, o.qty, o.plannedCost?.totals.total ?? "-", o.plannedCost?.unitCost ?? "-");
 console.log("oconc layers", layers.filter((l) => l.itemId === "itm-oconc").map((l) => [l.id, l.qty, l.unitCost]));
 console.log("balances", balances.filter((b) => ["itm-oconc", "itm-orange", "itm-orange-b", "itm-sugar", "itm-mango-pulp", "itm-oj250"].includes(b.itemId)).map((b) => [b.itemId, b.warehouseId, b.onHand, b.avgCost]));

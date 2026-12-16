@@ -174,7 +174,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-02T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-02T16:00:00"
+    "updatedAt": "2026-11-05T12:00:00"
   },
   {
     "id": "po-n02",
@@ -372,8 +372,8 @@
           "itemId": "itm-oconc",
           "qty": 400,
           "uomId": "uom-l",
-          "unitCost": 7.13,
-          "amount": 2852
+          "unitCost": 7.094,
+          "amount": 2837.6
         },
         {
           "lineId": "po-n02-c2",
@@ -452,15 +452,15 @@
       ],
       "byProducts": [],
       "totals": {
-        "materials": 3881,
+        "materials": 3866.6,
         "labor": 780,
         "machine": 1000,
         "overhead": 366,
-        "total": 6027,
+        "total": 6012.6,
         "byProducts": 0,
-        "net": 6027
+        "net": 6012.6
       },
-      "unitCost": 3.0135,
+      "unitCost": 3.0063,
       "plannedRates": [
         {
           "workCenterId": "wc-mixing",
@@ -484,7 +484,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-03T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-05T16:00:00"
+    "updatedAt": "2026-11-08T12:00:00"
   },
   {
     "id": "po-n03",
@@ -883,7 +883,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-09T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-11T16:00:00"
+    "updatedAt": "2026-11-14T12:00:00"
   },
   {
     "id": "po-n04",
@@ -1259,7 +1259,7 @@
     "cancelledAt": null,
     "createdAt": "2026-11-16T08:30:00",
     "createdBy": "مصطفى العبيدي",
-    "updatedAt": "2026-11-18T16:00:00"
+    "updatedAt": "2026-11-21T12:00:00"
   },
   {
     "id": "po-n05",

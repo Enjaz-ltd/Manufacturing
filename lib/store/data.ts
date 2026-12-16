@@ -41,7 +41,8 @@ import { labels } from "@/lib/i18n/labels";
 import { maxSequence, nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
-import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, ProductionOrderClosing, WorkCenter } from "@/lib/types/manufacturing";
+import { closeOrder as engineClose, reopenOrder as engineReopen, type ClosingContext, type ClosingWorld } from "@/lib/engine/closing";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { OverheadRateDraft } from "@/lib/engine/overhead";
 import type { Item, ReferenceData } from "@/lib/types/reference";
@@ -74,6 +75,7 @@ export interface DataState {
   goodsIssues: GoodsIssue[];
   goodsReceipts: GoodsReceipt[];
   confirmations: OperationConfirmation[];
+  closings: ProductionOrderClosing[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -130,6 +132,10 @@ export interface DataState {
   correctConfirmation: (id: string) => StockActionResult;
   /** FC-1: issue, final confirmations and receipt as separate documents; returns their numbers */
   completeProductionOrder: (orderId: string, opts: CompleteOptions) => StockActionResult;
+
+  // Closing (spec-closing) — same contract; reopen = correction of the closing document.
+  closeProductionOrder: (orderId: string, date: string, notes?: string) => StockActionResult;
+  reopenProductionOrder: (closingId: string, notes?: string) => StockActionResult;
 }
 
 /** Plain result of a stock document action (no immer drafts leave the store). */
@@ -149,8 +155,8 @@ type DataSet = (fn: (s: DataState) => void) => void;
  * Runs a stock-document engine call on the drafts: numbers from the store counters, an audit entry for
  * the document and for each related document, and a plain result. An engine error leaves the state as it was.
  */
-type DocEntity = "goodsIssue" | "goodsReceipt" | "confirmation";
-type AnyDoc = GoodsIssue | GoodsReceipt | OperationConfirmation;
+type DocEntity = "goodsIssue" | "goodsReceipt" | "confirmation" | "closing";
+type AnyDoc = GoodsIssue | GoodsReceipt | OperationConfirmation | ProductionOrderClosing;
 
 function docOf(s: DataState, id: string): { entity: DocEntity; doc: AnyDoc } | null {
   const g = s.goodsIssues.find((x) => x.id === id);
@@ -158,12 +164,14 @@ function docOf(s: DataState, id: string): { entity: DocEntity; doc: AnyDoc } | n
   const r = s.goodsReceipts.find((x) => x.id === id);
   if (r) return { entity: "goodsReceipt", doc: r };
   const c = s.confirmations.find((x) => x.id === id);
-  return c ? { entity: "confirmation", doc: c } : null;
+  if (c) return { entity: "confirmation", doc: c };
+  const k = s.closings.find((x) => x.id === id);
+  return k ? { entity: "closing", doc: k } : null;
 }
 
 function runStock(
   set: DataSet,
-  call: (w: ConfWorld, c: ConfContext, m: StockMeta) => PostResult<AnyDoc>,
+  call: (w: ClosingWorld, c: ClosingContext, m: StockMeta) => PostResult<AnyDoc>,
   entity: DocEntity,
   date: string,
 ): StockActionResult {
@@ -182,7 +190,7 @@ function runStock(
         return r.number;
       },
     };
-    const res = call(confWorldOf(s), confContextOf(s), meta);
+    const res = call(closingWorldOf(s), closingContextOf(s), meta);
     const numberOf = (id: string) => docOf(s, id)?.doc.number ?? id;
     const orderNo = res.doc.productionOrderId ? s.productionOrders.find((o) => o.id === res.doc.productionOrderId)?.number : undefined;
     const log = (kind: DocEntity, doc: AnyDoc) =>
@@ -240,6 +248,14 @@ function confWorldOf(s: DataState): ConfWorld {
 
 function confContextOf(s: DataState): ConfContext {
   return { ...stockContextOf(s), workCenters: s.workCenters, employees: s.reference!.employees, qualityForms: s.reference!.qualityForms, periods: s.reference!.periods };
+}
+
+function closingWorldOf(s: DataState): ClosingWorld {
+  return { ...confWorldOf(s), closings: s.closings };
+}
+
+function closingContextOf(s: DataState): ClosingContext {
+  return { ...confContextOf(s), rates: s.overheadRates, sales: s.reference!.sales ?? [], organizationId: s.reference!.organization.id, defaultCostCenterId: s.reference!.organization.defaultCostCenterId };
 }
 
 const INV_LABELS = labels.inventory;
@@ -319,6 +335,7 @@ export const useData = create<DataState>()(
       goodsIssues: [],
       goodsReceipts: [],
       confirmations: [],
+      closings: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -326,7 +343,7 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, batches, costLayers, goodsIssues, goodsReceipts, confirmations, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, batches, costLayers, goodsIssues, goodsReceipts, confirmations, closings, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
@@ -340,6 +357,7 @@ export const useData = create<DataState>()(
             apiGet<GoodsIssue[]>("inventory/goods-issues"),
             apiGet<GoodsReceipt[]>("inventory/goods-receipts"),
             apiGet<OperationConfirmation[]>("manufacturing/confirmations"),
+            apiGet<ProductionOrderClosing[]>("manufacturing/closings"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
@@ -356,13 +374,15 @@ export const useData = create<DataState>()(
             s.goodsIssues = goodsIssues;
             s.goodsReceipts = goodsReceipts;
             s.confirmations = confirmations;
+            s.closings = closings;
             s.audit = audit;
-            const docs = [...goodsIssues, ...goodsReceipts, ...confirmations];
+            const docs = [...goodsIssues, ...goodsReceipts, ...confirmations, ...closings];
             s.counters = {
               productionOrder: maxSequence(productionOrders.map((o) => o.number), "productionOrder"),
               goodsIssue: maxSequence(goodsIssues.map((d) => d.number), "goodsIssue"),
               goodsReceipt: maxSequence(goodsReceipts.map((d) => d.number), "goodsReceipt"),
               confirmation: maxSequence(confirmations.map((d) => d.number), "confirmation"),
+              closing: maxSequence(closings.map((d) => d.number), "closing"),
               journal: maxSequence(docs.map((d) => d.journal.number), "journal"),
             };
             s.status = "ready";
@@ -389,6 +409,7 @@ export const useData = create<DataState>()(
           s.goodsIssues = [];
           s.goodsReceipts = [];
           s.confirmations = [];
+          s.closings = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -889,10 +910,27 @@ export const useData = create<DataState>()(
         });
         return res;
       },
+
+      // ---- Closing ---------------------------------------------------------
+      closeProductionOrder: (orderId, date, notes) => {
+        const res = runStock(set, (w, c, m) => engineClose(w, c, orderId, m, notes), "closing", date);
+        set((s) => {
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: orderId, action: "close", label: PO_LABELS.audit.close, details: res.number }));
+        });
+        return res;
+      },
+      reopenProductionOrder: (closingId, notes) => {
+        const orderId = get().closings.find((c) => c.id === closingId)?.productionOrderId;
+        const res = runStock(set, (w, c, m) => engineReopen(w, c, closingId, m, notes), "closing", TODAY);
+        set((s) => {
+          if (orderId) s.audit.push(auditEntry({ entity: "productionOrder", entityId: orderId, action: "reopen", label: PO_LABELS.audit.reopen, details: [res.number, notes].filter(Boolean).join(" — ") }));
+        });
+        return res;
+      },
     })),
     {
       name: "mfg-mock-data",
-      version: 8,
+      version: 9,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -912,6 +950,7 @@ export const useData = create<DataState>()(
         goodsIssues: s.goodsIssues,
         goodsReceipts: s.goodsReceipts,
         confirmations: s.confirmations,
+        closings: s.closings,
       }),
     },
   ),
