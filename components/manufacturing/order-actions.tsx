@@ -44,9 +44,9 @@ export function orderActions(o: ProductionOrder | undefined, h: OrderActionHandl
     return {
       primary: builtLater("confirm", A.confirm, ClipboardCheck, "Manufacturing.Confirmations.Create"),
       menu: [
-        builtLater("receive", A.receive, PackagePlus, "Inventory.ProductionReceipt.Create"),
-        builtLater("issue", A.issue, PackageMinus, "Inventory.GoodsIssue.Create", { hidden: !hasManualToIssue(o) }),
-        builtLater("return", A.returnExcess, Undo2, "Inventory.ComponentReturn.Create", { separatorBefore: true }),
+        { key: "receive", label: A.receive, icon: PackagePlus, perm: "Inventory.ProductionReceipt.Create", onClick: () => router.push(`/inventory/goods-receipts/new?kind=production&order=${o.id}`) },
+        { key: "issue", label: A.issue, icon: PackageMinus, perm: "Inventory.GoodsIssue.Create", hidden: !hasManualToIssue(o), onClick: () => router.push(`/inventory/goods-issues/new?order=${o.id}`) },
+        { key: "return", label: A.returnExcess, icon: Undo2, perm: "Inventory.ComponentReturn.Create", separatorBefore: true, onClick: () => router.push(`/inventory/goods-receipts/new?kind=return&order=${o.id}`) },
         builtLater("complete", A.completeFully, CheckCheck, "Manufacturing.ProductionOrders.CompleteFully"),
         o.noReservation
           ? { key: "reserve", label: A.reserve, icon: Lock, perm: "Manufacturing.ProductionOrders.Unreserve", onClick: h.reserve, disabledReason: h.reserve ? null : later }
@@ -68,7 +68,7 @@ export function orderActions(o: ProductionOrder | undefined, h: OrderActionHandl
   if (o.status === "produced")
     return {
       primary: builtLater("close", A.close, PackageCheck, "Manufacturing.ProductionOrders.Close"),
-      menu: [builtLater("return", A.returnExcess, Undo2, "Inventory.ComponentReturn.Create")],
+      menu: [{ key: "return", label: A.returnExcess, icon: Undo2, perm: "Inventory.ComponentReturn.Create", onClick: () => router.push(`/inventory/goods-receipts/new?kind=return&order=${o.id}`) }],
     };
   if (o.status === "closed") return { menu: [builtLater("reopen", A.reopen, ArchiveRestore, "Manufacturing.ProductionOrders.Reopen")] };
   return { menu: [] };

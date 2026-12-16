@@ -60,7 +60,7 @@ export default function GoodsIssuesList() {
       { id: "correction", header: F.correction, value: (g) => (g.isCorrection ? L.correctionBadge : g.correctedById ? L.correctedBadge : ""), cell: (g) => <CorrectionBadge doc={g} /> },
       { id: "postedBy", header: F.postedBy, hidden: true, value: (g) => g.postedBy },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
     [lk, orderNo, byNumber],
   );
 

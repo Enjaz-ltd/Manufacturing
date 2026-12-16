@@ -1024,3 +1024,33 @@ export function orderDocuments(world: Pick<StockWorld, "issues" | "receipts">, o
   };
 }
 
+
+// ---- preview ---------------------------------------------------------------
+
+export interface DryRun<T> {
+  /** The document as it would be posted (costs, batches, journal) — placeholder numbers */
+  doc: T | null;
+  errors: string[];
+  warnings: string[];
+  /** Further documents it would post (e.g. the receipt's backflush issue) */
+  related: (GoodsIssue | GoodsReceipt)[];
+}
+
+/** Runs a posting on a copy of the world: the screens show exact costs and entries before "ترحيل". */
+export function dryRun<T extends GoodsIssue | GoodsReceipt>(
+  world: StockWorld,
+  date: string,
+  post: (w: StockWorld, meta: StockMeta) => PostResult<T>,
+): DryRun<T> {
+  const copy = plain({ orders: world.orders, balances: world.balances, batches: world.batches, layers: world.layers, issues: world.issues, receipts: world.receipts });
+  let n = 0;
+  const meta: StockMeta = { date, at: `${date}T00:00:00.000Z`, by: "", newId: (p) => `${p}-preview-${++n}`, nextNumber: () => "—" };
+  try {
+    const res = post(copy, meta);
+    const related = res.related.map((id) => copy.issues.find((d) => d.id === id) ?? copy.receipts.find((d) => d.id === id)!).filter(Boolean);
+    return { doc: res.doc, errors: [], warnings: res.warnings, related };
+  } catch (e) {
+    if (e instanceof StockError) return { doc: null, errors: e.errors, warnings: [], related: [] };
+    throw e;
+  }
+}

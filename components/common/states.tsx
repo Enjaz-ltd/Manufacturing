@@ -93,3 +93,19 @@ export function LoadingSkeleton({ variant = "table", rows = 8 }: { variant?: "ta
     </div>
   );
 }
+
+/** Rule messages under a form: errors block, warnings inform. */
+export function MessageList({ title, items, tone = "danger", className }: { title?: string; items: string[]; tone?: "danger" | "warning" | "info"; className?: string }) {
+  if (!items.length) return null;
+  const toneCls = { danger: "border-danger/30 bg-danger-soft text-danger", warning: "border-warning/30 bg-warning-soft text-warning", info: "border-info/30 bg-info-soft text-info" }[tone];
+  return (
+    <div className={cn("space-y-1 rounded-xl border px-4 py-2.5 text-sm", toneCls, className)}>
+      {title && <p className="flex items-center gap-1.5 font-semibold"><AlertTriangle className="size-4" />{title}</p>}
+      <ul className="list-disc space-y-0.5 ps-5 text-xs">
+        {items.map((m) => (
+          <li key={m}>{m}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
