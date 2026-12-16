@@ -75,6 +75,12 @@ beforeEach(() => {
   releaseOrder(world.orders, "po-oj", rctx, rmeta);
 });
 
+/** Operations confirmed in full before a receipt (the confirmation engine has its own tests). */
+const confirmOps = (id: string) => {
+  const o = world.orders.find((x) => x.id === id)!;
+  for (const w of o.workOrders) w.actual.good = o.qty;
+};
+
 const parent = () => world.orders.find((o) => o.id === "po-oj")!;
 const child = () => world.orders.find((o) => o.id === "po-sub")!;
 const line = (o: ProductionOrder, itemId: string) => o.components.find((l) => l.itemId === itemId && !l.substituteForLineId)!;
@@ -84,6 +90,7 @@ const batch = (code: string) => ({ code, productionDate: "2026-12-15", expiryDat
 function runSubOrder() {
   const s = suggestIssue(world, ctx, "po-sub");
   postIssue(world, ctx, { orderId: "po-sub", date: "2026-12-14", lines: s.lines }, meta("2026-12-14"));
+  confirmOps("po-sub");
   return postReceipt(world, ctx, { ...suggestReceipt(world, ctx, "po-sub", "2026-12-14"), qty: 150 }, meta("2026-12-14"));
 }
 
@@ -149,6 +156,7 @@ describe("goods issue (walkthrough §3.2 ①, §3.3 ⑤)", () => {
 });
 
 describe("production receipt (GR-1 … GR-8)", () => {
+  beforeEach(() => confirmOps("po-oj"));
   it("sub-order: 150 × 7.20 + 120 peel × 1.00 = 1,200.00, produced, parent line reserved 200/200", () => {
     const { doc, warnings } = runSubOrder();
     expect(doc.amount).toBe(1200);
@@ -156,7 +164,7 @@ describe("production receipt (GR-1 … GR-8)", () => {
       ["product", "itm-oconc", 150, 1080],
       ["by_product", "itm-peel", 120, 120],
     ]);
-    expect(warnings[0]).toMatch(/لا تأكيد لآخر عملية/);
+    expect(warnings).toEqual([]);
     expect(child().status).toBe("produced");
     expect(line(parent(), "itm-oconc").reservedQty).toBe(200);
     expect(expectedQty(world.orders, items, "itm-oconc", RAW)).toBe(0);

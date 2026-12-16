@@ -46,6 +46,8 @@ export interface JournalLine {
   debit: number;
   credit: number;
   memo: string;
+  /** Cost center of absorption lines (confirmations: the work center's) */
+  costCenterId?: string;
 }
 
 export interface JournalEntry {

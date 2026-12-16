@@ -47,7 +47,7 @@ export interface StockMeta {
   at: string;
   by: string;
   newId: (prefix: string) => string;
-  nextNumber: (kind: "goodsIssue" | "goodsReceipt" | "journal") => string;
+  nextNumber: (kind: "goodsIssue" | "goodsReceipt" | "journal" | "confirmation") => string;
 }
 
 export class StockError extends Error {
@@ -71,12 +71,12 @@ export const STOCK_MSG = {
   subOrderOpen: (item: string, n: string) => `تحذير: ${item} من أمر فرعي (${n}) لم يُستلم بعد — الرصيد المتوفر هو الحَكَم`,
   overproduction: (max: number) => `الاستلام التراكمي يتجاوز كمية الأمر مع نسبة الإنتاج الزائد (${max})`,
   lastOperation: (good: number) => `الاستلام التراكمي يتجاوز سليم آخر عملية (${good})`,
-  lastOperationPending: "تحذير: لا تأكيد لآخر عملية بعد (التأكيدات في موديول لاحق) — لم يُتحقق من سليم آخر عملية",
   zeroReceipt: "الكمية صفر مقبولة فقط مع \"آخر استلام — أنهِ الأمر\" وعلى الأمر حركات",
   returnMore: (item: string, max: number) => `الإرجاع يتجاوز صافي المصروف من ${item} (${max})`,
   corrected: "المستند مُصحَّح مسبقاً",
   isCorrection: "مستند التصحيح لا يُصحَّح",
   orderClosed: "الأمر مغلق: لا تصحيح بعد الإغلاق",
+  viaTrigger: (n: string) => `صرف آلي من ${n}: يُصحَّح بتصحيح المستند المُطلِق`,
   unitCost: (item: string) => `تكلفة الوحدة يجب ألا تكون سالبة: ${item}`,
 } as const;
 
@@ -473,8 +473,7 @@ export function suggestBatchCode(world: StockWorld, o: ProductionOrder): string 
 export function suggestReceipt(world: StockWorld, ctx: StockContext, orderId: string, date: string): ReceiptDraft {
   const o = orderOf(world, orderId);
   const last = o.workOrders[o.workOrders.length - 1];
-  const confirmed = last && last.actual.good + last.actual.scrap > EPS ? last.actual.good : null;
-  const qty = Math.max(0, round6((confirmed ?? o.qty) - o.receivedQty));
+  const qty = Math.max(0, round6((last ? last.actual.good : o.qty) - o.receivedQty));
   const code = suggestBatchCode(world, o);
   const product = itemOf(ctx, o.productItemId);
   return {
@@ -515,13 +514,9 @@ export function checkReceipt(world: StockWorld, ctx: StockContext, d: ReceiptDra
   const total = round6(o.receivedQty + d.qty);
   const max = round6(o.qty * (1 + (o.rules?.overproductionPct ?? 0) / 100));
   if (total > max + 1e-6) errors.push(STOCK_MSG.overproduction(max));
-  // GR-2 — strict once the last operation has a confirmation; until confirmations exist, a warning.
+  // GR-2: with operations, the cumulative receipt is at most the good quantity confirmed on the last one.
   const last = o.workOrders[o.workOrders.length - 1];
-  if (last && d.qty > EPS) {
-    if (last.actual.good + last.actual.scrap > EPS) {
-      if (total > last.actual.good + 1e-6) errors.push(STOCK_MSG.lastOperation(last.actual.good));
-    } else warnings.push(STOCK_MSG.lastOperationPending);
-  }
+  if (last && d.qty > EPS && total > last.actual.good + 1e-6) errors.push(STOCK_MSG.lastOperation(last.actual.good));
   const whErr = warehouseError(ctx, d.warehouseId);
   if (whErr) errors.push(whErr);
   if (d.qty > EPS) {
@@ -861,8 +856,9 @@ export function postOtherReceipt(world: StockWorld, ctx: StockContext, d: OtherR
 
 // ---- corrections (CR-1, CR-2) ---------------------------------------------
 
-function correctionBlocker(world: StockWorld, doc: GoodsIssue | GoodsReceipt): string | null {
+function correctionBlocker(world: StockWorld, doc: GoodsIssue | GoodsReceipt, viaTrigger = false): string | null {
   if (doc.isCorrection) return STOCK_MSG.isCorrection;
+  if (!viaTrigger && "source" in doc && doc.source === "backflush" && doc.triggeredBy) return STOCK_MSG.viaTrigger(doc.triggeredBy);
   if (doc.correctedById) return STOCK_MSG.corrected;
   const o = doc.productionOrderId ? world.orders.find((x) => x.id === doc.productionOrderId) : null;
   if (o?.status === "closed") return STOCK_MSG.orderClosed;
@@ -885,7 +881,7 @@ export function receiptCorrectionBlocker(world: StockWorld, ctx: StockContext, r
   }
   if (r.backflushIssueId) {
     const bf = world.issues.find((g) => g.id === r.backflushIssueId);
-    if (bf && !bf.correctedById && correctionBlocker(world, bf)) return correctionBlocker(world, bf);
+    if (bf && !bf.correctedById && correctionBlocker(world, bf, true)) return correctionBlocker(world, bf, true);
   }
   return null;
 }
@@ -896,9 +892,9 @@ function settleStatus(o: ProductionOrder) {
 }
 
 /** CR-1: reverses an issue exactly — stock, layers, batches, journal, order line and reservation. */
-export function correctIssue(world: StockWorld, ctx: StockContext, issueId: string, meta: StockMeta): PostResult<GoodsIssue> {
+export function correctIssue(world: StockWorld, ctx: StockContext, issueId: string, meta: StockMeta, viaTrigger = false): PostResult<GoodsIssue> {
   const g = world.issues.find((x) => x.id === issueId)!;
-  const block = correctionBlocker(world, g);
+  const block = correctionBlocker(world, g, viaTrigger);
   if (block) throw new StockError([block]);
   const o = orderOf(world, g.productionOrderId);
   const id = meta.newId("gi");
@@ -976,7 +972,7 @@ export function correctReceipt(world: StockWorld, ctx: StockContext, receiptId: 
     if (r.backflushIssueId) {
       const bf = world.issues.find((g) => g.id === r.backflushIssueId);
       if (bf && !bf.correctedById) {
-        const c = correctIssue(world, ctx, bf.id, meta);
+        const c = correctIssue(world, ctx, bf.id, meta, true);
         related.push(c.doc.id);
         moves.push(...c.moves);
       }

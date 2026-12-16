@@ -244,6 +244,7 @@ export interface OrderComponent {
 export interface WorkOrderActual {
   good: number;
   scrap: number;
+  /** Labor hours: the employees' run hours of the confirmations (CF-6) */
   runH: number;
   machineH: number;
   setupH: number;
@@ -356,4 +357,51 @@ export interface ProductionOrder {
   createdAt: string;
   createdBy: string;
   updatedAt: string;
+}
+
+// ---- Operation confirmations (spec-confirmations §2) ----------------------
+
+export type ConfirmationType = "partial" | "final";
+
+export interface ConfirmationEmployee {
+  employeeId: string;
+  /** Run hours only (CF-6) */
+  hours: number;
+}
+
+export type QualityValues = Record<string, string | number | null>;
+
+export interface OperationConfirmation {
+  id: string;
+  number: string;
+  date: string;
+  postedAt: string;
+  postedBy: string;
+  productionOrderId: string;
+  workOrderSeq: number;
+  workCenterId: string;
+  type: ConfirmationType;
+  goodQty: number;
+  scrapQty: number;
+  scrapReason: string;
+  setupH: number;
+  machineH: number;
+  cleanupH: number;
+  employees: ConfirmationEmployee[];
+  laborH: number;
+  /** Fixed from the work center at posting (CF-7) */
+  laborRate: number;
+  machineRate: number;
+  defaultWorkers: number;
+  laborAmount: number;
+  machineAmount: number;
+  amount: number;
+  qualityFormId: string | null;
+  qualityResult: QualityValues | null;
+  notes: string;
+  backflushIssueId: string | null;
+  journal: import("./inventory").JournalEntry;
+  isCorrection: boolean;
+  correctsId: string | null;
+  correctedById: string | null;
 }

@@ -66,7 +66,7 @@ export function reverseJournal(original: JournalEntry, number: string, date: str
     number,
     date,
     ref: original.ref,
-    lines: original.lines.map((l) => ({ account: l.account, debit: l.credit, credit: l.debit, memo: POST_MSG.correction(original.number) })),
+    lines: original.lines.map((l) => ({ account: l.account, debit: l.credit, credit: l.debit, memo: POST_MSG.correction(original.number), ...(l.costCenterId ? { costCenterId: l.costCenterId } : {}) })),
   };
 }
 
