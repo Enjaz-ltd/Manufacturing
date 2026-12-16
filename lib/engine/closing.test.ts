@@ -11,6 +11,7 @@ import uomSeed from "@/mock-data/reference/uoms.json";
 import whSeed from "@/mock-data/reference/warehouses.json";
 import type { Bom, ManufacturingSettings, OverheadRate, ProductionOrder, VarianceCategory, WorkCenter } from "@/lib/types/manufacturing";
 import type { Employee, FiscalPeriod, Item, QualityForm, Uom, Warehouse } from "@/lib/types/reference";
+import { closingKpis } from "./closing-kpis";
 import { CLOSE_MSG, closeOrder, liveClosing, orderWip, previewClose, reopenBlocker, reopenOrder, type ClosingContext, type ClosingWorld } from "./closing";
 import { postConfirmation, suggestConfirmation, type ConfirmationDraft } from "./confirmation";
 import { journalBalanced } from "./posting";
@@ -256,5 +257,20 @@ describe("closing the walkthrough example (CL-12)", () => {
     runMainOrder();
     const w = previewClose(world, ctx, "po-oj", "2026-12-17").warnings;
     expect(w).toContain(CLOSE_MSG.subOpen("MO-2026-000002"));
+  });
+
+  it("KPIs: awaiting closing, net variance and scrap of the month (corrections negative), open WIP", () => {
+    runSubOrder();
+    closeOrder(world, ctx, "po-sub", meta("2026-12-14"));
+    runMainOrder();
+    let k = closingKpis(world, ctx.settings, "2026-12-17");
+    expect(k).toMatchObject({ awaiting: 1, netMonth: 6, scrapMonth: 0, openWip: -192.81 });
+    expect(k.oldest?.id).toBe("po-oj");
+    const first = closeOrder(world, ctx, "po-oj", meta("2026-12-17"));
+    reopenOrder(world, ctx, first.doc.id, meta("2026-12-17"));
+    closeOrder(world, ctx, "po-oj", meta("2026-12-17"));
+    k = closingKpis(world, ctx.settings, "2026-12-17");
+    // 6.00 (sub-order) − 11.20 (main, net of scrap): the first closing and its correction cancel out
+    expect(k).toMatchObject({ awaiting: 0, oldest: null, netMonth: -5.2, scrapMonth: 33.19, openWip: 0 });
   });
 });
