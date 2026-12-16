@@ -871,6 +871,7 @@ export const labels = {
       status: "الحالة",
       receivedAt: "تاريخ الاستلام",
       lastReceipt: "آخر استلام — أنهِ الأمر",
+      lastShort: "آخر استلام",
       lastReceiptHint: "يصبح الأمر مُنتَجاً ويُحرَّر الحجز والوارد المتوقع المتبقيان. تُقبل الكمية صفر إذا كان على الأمر حركات.",
       layers: "طبقات FIFO",
       correctedBy: "صُحِّح بـ",
