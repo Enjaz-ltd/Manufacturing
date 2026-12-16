@@ -1,4 +1,5 @@
 import type { Attachment } from "./common";
+import type { JournalEntry } from "./inventory";
 
 /** Manufacturing module entities. Slices are added module by module. */
 
@@ -400,8 +401,118 @@ export interface OperationConfirmation {
   qualityResult: QualityValues | null;
   notes: string;
   backflushIssueId: string | null;
-  journal: import("./inventory").JournalEntry;
+  journal: JournalEntry;
   isCorrection: boolean;
   correctsId: string | null;
   correctedById: string | null;
+}
+
+// ---- Production order closing (spec-closing §2) ---------------------------
+
+export type VarianceCategory = "materialQty" | "materialPrice" | "substitution" | "resourceUsage" | "resourcePrice" | "overhead" | "scrap" | "outputPrice" | "other";
+
+export interface VarianceDetail {
+  /** Item or work center the amount comes from (null: the order as a whole) */
+  itemId: string | null;
+  workCenterId: string | null;
+  /** Resource variances: labor or machine */
+  resource: "labor" | "machine" | null;
+  /** Quantities / hours behind the amount, e.g. actual and target hours */
+  actual: number | null;
+  target: number | null;
+  amount: number;
+  /** Cost center of the P&L line (CL-11) */
+  costCenterId: string | null;
+}
+
+export interface ClosingVariance {
+  category: VarianceCategory;
+  amount: number;
+  details: VarianceDetail[];
+}
+
+export interface ClosingOverheadLine {
+  rateId: string;
+  code: string;
+  name: string;
+  basis: OverheadBasis;
+  /** Rate on the rule at closing */
+  rate: number;
+  baseAmount: number;
+  amount: number;
+  absorptionAccount: string;
+  costCenterId: string | null;
+}
+
+export type ClosingCostKey = "materials" | "labor" | "machine" | "overhead" | "byProducts" | "total";
+
+export interface ClosingCostRow {
+  key: ClosingCostKey;
+  planned: number;
+  target: number;
+  actual: number;
+  variance: number;
+}
+
+export interface WipMovement {
+  docType: "goodsIssue" | "goodsReceipt" | "confirmation" | "overhead";
+  docId: string | null;
+  number: string;
+  date: string;
+  amount: number;
+}
+
+/** Inventory share applied to the product's cost (average: the balance; FIFO: the receipt layers). */
+export interface ClosingStockAdjustment {
+  itemId: string;
+  warehouseId: string;
+  amount: number;
+  layers: { layerId: string; qty: number; unitDelta: number }[];
+}
+
+export interface ClosingSettlement {
+  method: "standard" | "average" | "fifo";
+  /** CL-7: abnormal scrap, always expensed */
+  scrap: number;
+  /** WIP after the scrap: settled by method */
+  remainder: number;
+  receivedQty: number;
+  soldQty: number;
+  stockQty: number;
+  inventoryShare: number;
+  cogsShare: number;
+  /** Standard: one line per category / cost center */
+  standardLines: { category: VarianceCategory; account: string; amount: number; costCenterId: string | null }[];
+  adjustment: ClosingStockAdjustment | null;
+}
+
+export interface ProductionOrderClosing {
+  id: string;
+  number: string;
+  date: string;
+  postedAt: string;
+  postedBy: string;
+  productionOrderId: string;
+  productItemId: string;
+  costMethod: "standard" | "average" | "fifo";
+  receivedQty: number;
+  scrapQty: number;
+  /** Good received + scrap: the quantity the target cost is computed for */
+  targetQty: number;
+  actualOverheadLines: ClosingOverheadLine[];
+  actualOverhead: number;
+  wipMovements: WipMovement[];
+  /** WIP of the order before the actual overhead */
+  wipBeforeOverhead: number;
+  /** After the actual overhead: the difference that is classified */
+  wipBeforeClose: number;
+  costRows: ClosingCostRow[];
+  variances: ClosingVariance[];
+  settlement: ClosingSettlement;
+  warnings: string[];
+  journal: JournalEntry;
+  isCorrection: boolean;
+  correctsId: string | null;
+  correctedById: string | null;
+  notes: string;
 }

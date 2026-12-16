@@ -47,7 +47,7 @@ export interface StockMeta {
   at: string;
   by: string;
   newId: (prefix: string) => string;
-  nextNumber: (kind: "goodsIssue" | "goodsReceipt" | "journal" | "confirmation") => string;
+  nextNumber: (kind: "goodsIssue" | "goodsReceipt" | "journal" | "confirmation" | "closing") => string;
 }
 
 export class StockError extends Error {

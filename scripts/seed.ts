@@ -140,7 +140,7 @@ const sctx: ConfContext = {
   qualityForms: read<QualityForm[]>("mock-data/reference/quality-forms.json"),
 };
 const docCounters: Record<string, number> = {};
-const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE", confirmation: "CNF" } as const;
+const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE", confirmation: "CNF", closing: "CLS" } as const;
 let idSeq = 0;
 const smeta = (date: string, time: string, by: string): StockMeta => ({
   date,

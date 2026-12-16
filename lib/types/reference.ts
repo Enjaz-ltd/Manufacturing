@@ -141,4 +141,18 @@ export interface ReferenceData {
   fixedAssets: FixedAsset[];
   qualityForms: QualityForm[];
   periods: FiscalPeriod[];
+  sales: SaleRecord[];
+}
+
+/** Sales placeholder (spec-closing §2): quantity sold per product batch, for the closing settlement split. */
+export interface SaleRecord {
+  id: string;
+  number: string;
+  date: string;
+  customer: string;
+  itemId: string;
+  batchCode: string;
+  qty: number;
+  unitCost: number;
+  amount: number;
 }
