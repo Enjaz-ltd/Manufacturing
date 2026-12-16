@@ -1,0 +1,7 @@
+docs
+.claude
+.idea
+WORKLOG.md
+CLAUDE.md
+AGENTS.md
+*.tsbuildinfo
