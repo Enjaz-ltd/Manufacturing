@@ -38,19 +38,19 @@
   {
     "itemId": "itm-batchlabel",
     "warehouseId": "wh-pack",
-    "onHand": 386,
+    "onHand": 381,
     "avgCost": 1
   },
   {
     "itemId": "itm-can",
     "warehouseId": "wh-pack",
-    "onHand": 19863,
+    "onHand": 19938,
     "avgCost": 0.4
   },
   {
     "itemId": "itm-cap",
     "warehouseId": "wh-pack",
-    "onHand": 4392,
+    "onHand": 3907,
     "avgCost": 0.03
   },
   {
@@ -62,20 +62,20 @@
   {
     "itemId": "itm-pet1l",
     "warehouseId": "wh-pack",
-    "onHand": 4396,
+    "onHand": 3913,
     "avgCost": 0.12
   },
   {
     "itemId": "itm-straw",
     "warehouseId": "wh-pack",
-    "onHand": 19925,
+    "onHand": 20000,
     "avgCost": 0.05
   },
   {
     "itemId": "itm-citric",
     "warehouseId": "wh-raw",
-    "onHand": 165.025,
-    "avgCost": 4.530298
+    "onHand": 161.5,
+    "avgCost": 4.530285
   },
   {
     "itemId": "itm-oconc",
@@ -110,7 +110,7 @@
   {
     "itemId": "itm-water",
     "warehouseId": "wh-raw",
-    "onHand": 49304.75,
+    "onHand": 49325,
     "avgCost": 0.02
   }
 ]

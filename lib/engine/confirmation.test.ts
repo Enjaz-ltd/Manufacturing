@@ -13,6 +13,7 @@ import type { Bom, ManufacturingSettings, OverheadRate, ProductionOrder, WorkCen
 import type { Employee, FiscalPeriod, Item, QualityForm, Uom, Warehouse } from "@/lib/types/reference";
 import {
   checkConfirmation,
+  completeOrder,
   CONF_MSG,
   confirmationCorrectionBlocker,
   correctConfirmation,
@@ -22,6 +23,7 @@ import {
   type ConfirmationDraft,
   type ConfWorld,
 } from "./confirmation";
+import { confirmationKpis } from "./confirmation-kpis";
 import { journalBalanced } from "./posting";
 import { emptyOrder, releaseOrder, type ReleaseContext, type ReleaseMeta } from "./release";
 import { postReceipt, StockError, suggestReceipt, type StockMeta } from "./stock-docs";
@@ -158,5 +160,33 @@ describe("confirmation rules", () => {
     correctConfirmation(world, ctx, m.doc.id, meta());
     expect(parent().workOrders.map((w) => w.status)).toEqual(["ready", "waiting"]);
     expect(parent().status).toBe("released");
+  });
+});
+
+describe("complete the order in one step (FC-1) and KPIs", () => {
+  it("issues, confirms and receives the sub-order as separate documents", () => {
+    const r = completeOrder(world, ctx, "po-sub", { date: "2026-12-14", quality: {}, batch: null }, meta("2026-12-14"));
+    expect(r.docs.map((d) => d.kind)).toEqual(["goodsIssue", "confirmation", "goodsReceipt"]);
+    expect(child().status).toBe("produced");
+    expect(child().workOrders[0]).toMatchObject({ status: "done", actual: { good: 150 } });
+    expect(world.receipts[0].amount).toBe(1200);
+  });
+
+  it("refuses when a quality form is missing and changes nothing", () => {
+    const before = JSON.stringify(world);
+    const copy = structuredClone(world);
+    expect(() => completeOrder(copy, ctx, "po-oj", { date: "2026-12-15", quality: {}, batch: null }, meta())).toThrow(StockError);
+    expect(JSON.stringify(world)).toBe(before);
+  });
+
+  it("KPIs: hours, scrap %, absorption with corrections negative", () => {
+    mixing();
+    const p = fillingPartial();
+    correctConfirmation(world, ctx, p.doc.id, meta());
+    const k = confirmationKpis(world.confirmations, world.orders, "2026-12-15");
+    expect(k.hoursToday).toBe(5);
+    expect(k.absorptionMonth).toBe(360);
+    expect(k.scrapPct).toBe(0);
+    expect(k.efficiencyByCenter.map((e) => e.workCenterId)).toEqual(["wc-mixing"]);
   });
 });

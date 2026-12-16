@@ -3,9 +3,10 @@
 import { useMemo } from "react";
 import type { ReservationMove } from "@/lib/engine/reservation";
 import type { StockContext, StockWorld } from "@/lib/engine/stock-docs";
+import type { ConfContext, ConfWorld } from "@/lib/engine/confirmation";
 import type { JournalEntry as InvJournal } from "@/lib/types/inventory";
 import type { JournalEntry } from "@/lib/types/common";
-import type { Account } from "@/lib/types/reference";
+import type { Account, CostCenter } from "@/lib/types/reference";
 import { useData } from "./data";
 
 /** A correction counts negative in totals and KPIs. */
@@ -29,8 +30,22 @@ export function useStockContext(): StockContext | null {
   return useMemo(() => (reference && settings ? { items: reference.items, uoms: reference.uoms, warehouses: reference.warehouses, boms, settings } : null), [reference, boms, settings]);
 }
 
-/** The shared journal view's shape, with account names. */
-export function toJournalEntry(j: InvJournal, source: { id: string; type: string; number: string; isCorrection: boolean }, accounts: Map<string, Account>): JournalEntry {
+/** The confirmation world (stock world + confirmations). */
+export function useConfWorld(): ConfWorld {
+  const world = useStockWorld();
+  const confirmations = useData((s) => s.confirmations);
+  return useMemo(() => ({ ...world, confirmations }), [world, confirmations]);
+}
+
+export function useConfContext(): ConfContext | null {
+  const ctx = useStockContext();
+  const reference = useData((s) => s.reference);
+  const workCenters = useData((s) => s.workCenters);
+  return useMemo(() => (ctx && reference ? { ...ctx, workCenters, employees: reference.employees, qualityForms: reference.qualityForms, periods: reference.periods } : null), [ctx, reference, workCenters]);
+}
+
+/** The shared journal view's shape, with account (and cost center) names. */
+export function toJournalEntry(j: InvJournal, source: { id: string; type: string; number: string; isCorrection: boolean }, accounts: Map<string, Account>, costCenters?: Map<string, CostCenter>): JournalEntry {
   return {
     id: `${source.id}-je`,
     number: j.number,
@@ -40,7 +55,7 @@ export function toJournalEntry(j: InvJournal, source: { id: string; type: string
     sourceId: source.id,
     sourceNumber: source.number,
     isCorrection: source.isCorrection,
-    lines: j.lines.map((l) => ({ account: l.account, accountName: accounts.get(l.account)?.name, debit: l.debit, credit: l.credit, memo: l.memo })),
+    lines: j.lines.map((l) => ({ account: l.account, accountName: accounts.get(l.account)?.name, debit: l.debit, credit: l.credit, memo: l.memo, costCenterId: l.costCenterId, costCenterName: l.costCenterId ? costCenters?.get(l.costCenterId)?.name : undefined })),
   };
 }
 

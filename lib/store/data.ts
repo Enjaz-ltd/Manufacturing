@@ -25,6 +25,15 @@ import {
   type StockMeta,
   type StockWorld,
 } from "@/lib/engine/stock-docs";
+import {
+  completeOrder as engineComplete,
+  correctConfirmation as engineCorrectConfirmation,
+  postConfirmation as enginePostConfirmation,
+  type CompleteOptions,
+  type ConfContext,
+  type ConfirmationDraft,
+  type ConfWorld,
+} from "@/lib/engine/confirmation";
 import { cloneLines, nextVersion, type BomDraft } from "@/lib/engine/boms";
 import type { OperationDraft } from "@/lib/engine/operations";
 import { RATE_FIELDS, type WorkCenterDraft } from "@/lib/engine/work-centers";
@@ -32,7 +41,7 @@ import { labels } from "@/lib/i18n/labels";
 import { maxSequence, nextDocNumber, type Counters, type DocKind } from "@/lib/numbering";
 import type { AuditChange, AuditEntry } from "@/lib/types/common";
 import type { Attachment } from "@/lib/types/common";
-import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { OverheadRateDraft } from "@/lib/engine/overhead";
 import type { Item, ReferenceData } from "@/lib/types/reference";
@@ -64,6 +73,7 @@ export interface DataState {
   costLayers: CostLayer[];
   goodsIssues: GoodsIssue[];
   goodsReceipts: GoodsReceipt[];
+  confirmations: OperationConfirmation[];
 
   load: () => Promise<void>;
   reset: () => Promise<void>;
@@ -114,6 +124,12 @@ export interface DataState {
   postOtherReceipt: (draft: OtherReceiptDraft) => StockActionResult;
   correctGoodsIssue: (id: string) => StockActionResult;
   correctGoodsReceipt: (id: string) => StockActionResult;
+
+  // Operation confirmations — same contract as the stock documents.
+  postConfirmation: (draft: ConfirmationDraft) => StockActionResult;
+  correctConfirmation: (id: string) => StockActionResult;
+  /** FC-1: issue, final confirmations and receipt as separate documents; returns their numbers */
+  completeProductionOrder: (orderId: string, opts: CompleteOptions) => StockActionResult;
 }
 
 /** Plain result of a stock document action (no immer drafts leave the store). */
@@ -133,10 +149,22 @@ type DataSet = (fn: (s: DataState) => void) => void;
  * Runs a stock-document engine call on the drafts: numbers from the store counters, an audit entry for
  * the document and for each related document, and a plain result. An engine error leaves the state as it was.
  */
+type DocEntity = "goodsIssue" | "goodsReceipt" | "confirmation";
+type AnyDoc = GoodsIssue | GoodsReceipt | OperationConfirmation;
+
+function docOf(s: DataState, id: string): { entity: DocEntity; doc: AnyDoc } | null {
+  const g = s.goodsIssues.find((x) => x.id === id);
+  if (g) return { entity: "goodsIssue", doc: g };
+  const r = s.goodsReceipts.find((x) => x.id === id);
+  if (r) return { entity: "goodsReceipt", doc: r };
+  const c = s.confirmations.find((x) => x.id === id);
+  return c ? { entity: "confirmation", doc: c } : null;
+}
+
 function runStock(
   set: DataSet,
-  call: (w: StockWorld, c: StockContext, m: StockMeta) => PostResult<GoodsIssue | GoodsReceipt>,
-  entity: "goodsIssue" | "goodsReceipt",
+  call: (w: ConfWorld, c: ConfContext, m: StockMeta) => PostResult<AnyDoc>,
+  entity: DocEntity,
   date: string,
 ): StockActionResult {
   const now = nowIso();
@@ -154,16 +182,15 @@ function runStock(
         return r.number;
       },
     };
-    const res = call(stockWorldOf(s), stockContextOf(s), meta);
-    const numberOf = (id: string) => s.goodsIssues.find((g) => g.id === id)?.number ?? s.goodsReceipts.find((r) => r.id === id)?.number ?? id;
+    const res = call(confWorldOf(s), confContextOf(s), meta);
+    const numberOf = (id: string) => docOf(s, id)?.doc.number ?? id;
     const orderNo = res.doc.productionOrderId ? s.productionOrders.find((o) => o.id === res.doc.productionOrderId)?.number : undefined;
-    s.audit.push(
-      auditEntry({ entity, entityId: res.doc.id, action: res.doc.isCorrection ? "correct" : "post", label: res.doc.isCorrection ? INV_LABELS.audit.correct : INV_LABELS.audit.post[entity], details: [res.doc.number, orderNo].filter(Boolean).join(" · "), at: now }),
-    );
+    const log = (kind: DocEntity, doc: AnyDoc) =>
+      s.audit.push(auditEntry({ entity: kind, entityId: doc.id, action: doc.isCorrection ? "correct" : "post", label: doc.isCorrection ? INV_LABELS.audit.correct : INV_LABELS.audit.post[kind], details: [doc.number, orderNo].filter(Boolean).join(" · "), at: now }));
+    if (res.doc.id) log(entity, res.doc);
     for (const id of res.related) {
-      const isIssue = s.goodsIssues.some((g) => g.id === id);
-      const doc = isIssue ? s.goodsIssues.find((g) => g.id === id)! : s.goodsReceipts.find((r) => r.id === id)!;
-      s.audit.push(auditEntry({ entity: isIssue ? "goodsIssue" : "goodsReceipt", entityId: id, action: doc.isCorrection ? "correct" : "post", label: doc.isCorrection ? INV_LABELS.audit.correct : INV_LABELS.audit.post[isIssue ? "goodsIssue" : "goodsReceipt"], details: [doc.number, orderNo].filter(Boolean).join(" · "), at: now }));
+      const d = docOf(s, id);
+      if (d) log(d.entity, d.doc);
     }
     out = { id: res.doc.id, number: res.doc.number, warnings: [...res.warnings], moves: res.moves.map((m) => ({ ...m })), related: res.related.map(numberOf) };
   });
@@ -205,6 +232,14 @@ function stockWorldOf(s: DataState): StockWorld {
 
 function stockContextOf(s: DataState): StockContext {
   return { items: s.reference!.items, uoms: s.reference!.uoms, warehouses: s.reference!.warehouses, boms: s.boms, settings: s.settings! };
+}
+
+function confWorldOf(s: DataState): ConfWorld {
+  return { ...stockWorldOf(s), confirmations: s.confirmations };
+}
+
+function confContextOf(s: DataState): ConfContext {
+  return { ...stockContextOf(s), workCenters: s.workCenters, employees: s.reference!.employees, qualityForms: s.reference!.qualityForms, periods: s.reference!.periods };
 }
 
 const INV_LABELS = labels.inventory;
@@ -283,6 +318,7 @@ export const useData = create<DataState>()(
       costLayers: [],
       goodsIssues: [],
       goodsReceipts: [],
+      confirmations: [],
 
       load: async () => {
         if (get().status === "loading") return;
@@ -290,7 +326,7 @@ export const useData = create<DataState>()(
           s.status = "loading";
         });
         try {
-          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, batches, costLayers, goodsIssues, goodsReceipts, audit] = await Promise.all([
+          const [reference, workCenters, operations, boms, overheadRates, settings, productionOrders, balances, batches, costLayers, goodsIssues, goodsReceipts, confirmations, audit] = await Promise.all([
             apiGet<ReferenceData>("reference"),
             apiGet<WorkCenter[]>("manufacturing/work-centers"),
             apiGet<Operation[]>("manufacturing/operations"),
@@ -303,6 +339,7 @@ export const useData = create<DataState>()(
             apiGet<CostLayer[]>("inventory/cost-layers"),
             apiGet<GoodsIssue[]>("inventory/goods-issues"),
             apiGet<GoodsReceipt[]>("inventory/goods-receipts"),
+            apiGet<OperationConfirmation[]>("manufacturing/confirmations"),
             apiGet<AuditEntry[]>("audit"),
           ]);
           set((s) => {
@@ -318,12 +355,14 @@ export const useData = create<DataState>()(
             s.costLayers = costLayers;
             s.goodsIssues = goodsIssues;
             s.goodsReceipts = goodsReceipts;
+            s.confirmations = confirmations;
             s.audit = audit;
-            const docs = [...goodsIssues, ...goodsReceipts];
+            const docs = [...goodsIssues, ...goodsReceipts, ...confirmations];
             s.counters = {
               productionOrder: maxSequence(productionOrders.map((o) => o.number), "productionOrder"),
               goodsIssue: maxSequence(goodsIssues.map((d) => d.number), "goodsIssue"),
               goodsReceipt: maxSequence(goodsReceipts.map((d) => d.number), "goodsReceipt"),
+              confirmation: maxSequence(confirmations.map((d) => d.number), "confirmation"),
               journal: maxSequence(docs.map((d) => d.journal.number), "journal"),
             };
             s.status = "ready";
@@ -349,6 +388,7 @@ export const useData = create<DataState>()(
           s.costLayers = [];
           s.goodsIssues = [];
           s.goodsReceipts = [];
+          s.confirmations = [];
           s.counters = {};
           s.audit = [];
           s.status = "idle";
@@ -828,10 +868,31 @@ export const useData = create<DataState>()(
       postOtherReceipt: (draft) => runStock(set, (w, c, m) => enginePostOther(w, c, draft, m), "goodsReceipt", draft.date),
       correctGoodsIssue: (id) => runStock(set, (w, c, m) => engineCorrectIssue(w, c, id, m), "goodsIssue", TODAY),
       correctGoodsReceipt: (id) => runStock(set, (w, c, m) => engineCorrectReceipt(w, c, id, m), "goodsReceipt", TODAY),
+
+      // ---- Operation confirmations ---------------------------------------
+      postConfirmation: (draft) => runStock(set, (w, c, m) => enginePostConfirmation(w, c, draft, m), "confirmation", draft.date),
+      correctConfirmation: (id) => runStock(set, (w, c, m) => engineCorrectConfirmation(w, c, id, m), "confirmation", TODAY),
+      completeProductionOrder: (orderId, opts) => {
+        const res = runStock(
+          set,
+          (w, c, m) => {
+            const r = engineComplete(w, c, orderId, opts, m);
+            const o = w.orders.find((x) => x.id === orderId)!;
+            // No document of its own: every posted document is logged as related.
+            return { doc: { id: "", number: o.number, productionOrderId: o.id, isCorrection: false } as unknown as OperationConfirmation, warnings: r.warnings, moves: r.moves, related: r.docs.map((x) => x.id) };
+          },
+          "confirmation",
+          opts.date,
+        );
+        set((s) => {
+          s.audit.push(auditEntry({ entity: "productionOrder", entityId: orderId, action: "completeFully", label: labels.confirmations.complete.auditLabel, details: res.related.join("، ") }));
+        });
+        return res;
+      },
     })),
     {
       name: "mfg-mock-data",
-      version: 7,
+      version: 8,
       skipHydration: true,
       // Any older shape is dropped; the hydrator then reloads everything from the API.
       migrate: () => ({}) as Partial<DataState>,
@@ -850,6 +911,7 @@ export const useData = create<DataState>()(
         costLayers: s.costLayers,
         goodsIssues: s.goodsIssues,
         goodsReceipts: s.goodsReceipts,
+        confirmations: s.confirmations,
       }),
     },
   ),

@@ -1,0 +1,1476 @@
+[
+  {
+    "id": "cnf-s0003",
+    "number": "CNF-2026-000001",
+    "date": "2026-11-02",
+    "postedAt": "2026-11-02T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n01",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-juicers",
+    "type": "final",
+    "goodQty": 300,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 2.88,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 2.88
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 2.88
+      }
+    ],
+    "laborH": 5.76,
+    "laborRate": 20,
+    "machineRate": 60,
+    "defaultWorkers": 2,
+    "laborAmount": 155.2,
+    "machineAmount": 232.8,
+    "amount": 388,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000002",
+      "date": "2026-11-02",
+      "ref": "MO-2026-000001",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 388,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 155.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 232.8,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0013",
+    "number": "CNF-2026-000002",
+    "date": "2026-11-04",
+    "postedAt": "2026-11-04T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n02",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 2000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 11.2,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 11.2
+      }
+    ],
+    "laborH": 11.2,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 244,
+    "machineAmount": 488,
+    "amount": 732,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000005",
+      "date": "2026-11-04",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 732,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 244,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 488,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0014",
+    "number": "CNF-2026-000003",
+    "date": "2026-11-04",
+    "postedAt": "2026-11-04T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n02",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-filling",
+    "type": "final",
+    "goodQty": 2000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 6.24,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 6.24
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 6.24
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 6.24
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 6.24
+      }
+    ],
+    "laborH": 24.96,
+    "laborRate": 20,
+    "machineRate": 80,
+    "defaultWorkers": 4,
+    "laborAmount": 579.2,
+    "machineAmount": 579.2,
+    "amount": 1158.4,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0015",
+    "journal": {
+      "number": "JE-2026-000007",
+      "date": "2026-11-04",
+      "ref": "MO-2026-000002",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1158.4,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 579.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-fill"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 579.2,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-fill"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0026",
+    "number": "CNF-2026-000004",
+    "date": "2026-11-10",
+    "postedAt": "2026-11-10T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n03",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1500,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 8.03,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 8.03
+      }
+    ],
+    "laborH": 8.03,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 180.6,
+    "machineAmount": 361.2,
+    "amount": 541.8,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0027",
+    "journal": {
+      "number": "JE-2026-000011",
+      "date": "2026-11-10",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 541.8,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 180.6,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 361.2,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0029",
+    "number": "CNF-2026-000005",
+    "date": "2026-11-10",
+    "postedAt": "2026-11-10T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n03",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1500,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0,
+    "machineH": 3.86,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 3.86
+      }
+    ],
+    "laborH": 3.86,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 87.2,
+    "machineAmount": 174.4,
+    "amount": 261.6,
+    "qualityFormId": "qf-ph",
+    "qualityResult": {
+      "ph": 3.6,
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0030",
+    "journal": {
+      "number": "JE-2026-000013",
+      "date": "2026-11-10",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 261.6,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 87.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 174.4,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0032",
+    "number": "CNF-2026-000006",
+    "date": "2026-11-10",
+    "postedAt": "2026-11-10T14:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n03",
+    "workOrderSeq": 30,
+    "workCenterId": "wc-filling",
+    "type": "final",
+    "goodQty": 1488,
+    "scrapQty": 12,
+    "scrapReason": "تلف أثناء التشغيل",
+    "setupH": 0.5,
+    "machineH": 5.01,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 5.01
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 5.01
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 5.01
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 5.01
+      }
+    ],
+    "laborH": 20.04,
+    "laborRate": 20,
+    "machineRate": 80,
+    "defaultWorkers": 4,
+    "laborAmount": 480.8,
+    "machineAmount": 480.8,
+    "amount": 961.6,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0033",
+    "journal": {
+      "number": "JE-2026-000015",
+      "date": "2026-11-10",
+      "ref": "MO-2026-000003",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 961.6,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 480.8,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-fill"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 480.8,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-fill"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0042",
+    "number": "CNF-2026-000007",
+    "date": "2026-11-17",
+    "postedAt": "2026-11-17T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n04",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-washing",
+    "type": "final",
+    "goodQty": 800,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.25,
+    "machineH": 0,
+    "cleanupH": 0.33,
+    "employees": [
+      {
+        "employeeId": "emp-yasir",
+        "hours": 5.33
+      },
+      {
+        "employeeId": "emp-zahraa",
+        "hours": 5.33
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 5.33
+      }
+    ],
+    "laborH": 15.99,
+    "laborRate": 15,
+    "machineRate": 0,
+    "defaultWorkers": 3,
+    "laborAmount": 265.95,
+    "machineAmount": 0,
+    "amount": 265.95,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000018",
+      "date": "2026-11-17",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 265.95,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 265.95,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0043",
+    "number": "CNF-2026-000008",
+    "date": "2026-11-17",
+    "postedAt": "2026-11-17T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n04",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-juicers",
+    "type": "final",
+    "goodQty": 800,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 10.08,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 10.08
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 10.08
+      }
+    ],
+    "laborH": 20.16,
+    "laborRate": 20,
+    "machineRate": 60,
+    "defaultWorkers": 2,
+    "laborAmount": 443.2,
+    "machineAmount": 664.8,
+    "amount": 1108,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0044",
+    "journal": {
+      "number": "JE-2026-000020",
+      "date": "2026-11-17",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1108,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 443.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 664.8,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0046",
+    "number": "CNF-2026-000009",
+    "date": "2026-11-17",
+    "postedAt": "2026-11-17T14:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n04",
+    "workOrderSeq": 30,
+    "workCenterId": "wc-pet",
+    "type": "final",
+    "goodQty": 800,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.75,
+    "machineH": 3.2,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-zahraa",
+        "hours": 3.2
+      },
+      {
+        "employeeId": "emp-yasir",
+        "hours": 3.2
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 3.2
+      }
+    ],
+    "laborH": 9.6,
+    "laborRate": 18,
+    "machineRate": 70,
+    "defaultWorkers": 3,
+    "laborAmount": 240.3,
+    "machineAmount": 311.5,
+    "amount": 551.8,
+    "qualityFormId": "qf-seal",
+    "qualityResult": {
+      "samples": 5,
+      "leaks": 0,
+      "result": "مقبول"
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0047",
+    "journal": {
+      "number": "JE-2026-000022",
+      "date": "2026-11-17",
+      "ref": "MO-2026-000004",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 551.8,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 240.3,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 311.5,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-bottle"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0059",
+    "number": "CNF-2026-000010",
+    "date": "2026-12-01",
+    "postedAt": "2026-12-01T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n06-sub6",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-juicers",
+    "type": "final",
+    "goodQty": 300,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 3.36,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 3.36
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 3.36
+      }
+    ],
+    "laborH": 6.72,
+    "laborRate": 20,
+    "machineRate": 60,
+    "defaultWorkers": 2,
+    "laborAmount": 174.4,
+    "machineAmount": 261.6,
+    "amount": 436,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000025",
+      "date": "2026-12-01",
+      "ref": "MO-2026-000007",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 436,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 174.4,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 261.6,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0069",
+    "number": "CNF-2026-000011",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n06",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1500,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 7.2,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 7.2
+      }
+    ],
+    "laborH": 7.2,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 164,
+    "machineAmount": 328,
+    "amount": 492,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000028",
+      "date": "2026-12-02",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 492,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 164,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 328,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0070",
+    "number": "CNF-2026-000012",
+    "date": "2026-12-02",
+    "postedAt": "2026-12-02T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n06",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-filling",
+    "type": "final",
+    "goodQty": 1492,
+    "scrapQty": 8,
+    "scrapReason": "تلف أثناء التشغيل",
+    "setupH": 0.5,
+    "machineH": 5.04,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 5.04
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 5.04
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 5.04
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 5.04
+      }
+    ],
+    "laborH": 20.16,
+    "laborRate": 20,
+    "machineRate": 80,
+    "defaultWorkers": 4,
+    "laborAmount": 483.2,
+    "machineAmount": 483.2,
+    "amount": 966.4,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0071",
+    "journal": {
+      "number": "JE-2026-000030",
+      "date": "2026-12-02",
+      "ref": "MO-2026-000006",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 966.4,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 483.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-fill"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 483.2,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-fill"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0085",
+    "number": "CNF-2026-000013",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n07",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 5.36,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 5.36
+      }
+    ],
+    "laborH": 5.36,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 127.2,
+    "machineAmount": 254.4,
+    "amount": 381.6,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0086",
+    "journal": {
+      "number": "JE-2026-000035",
+      "date": "2026-12-04",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 381.6,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 127.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 254.4,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0088",
+    "number": "CNF-2026-000014",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n07",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0,
+    "machineH": 2.58,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 2.58
+      }
+    ],
+    "laborH": 2.58,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 61.6,
+    "machineAmount": 123.2,
+    "amount": 184.8,
+    "qualityFormId": "qf-ph",
+    "qualityResult": {
+      "ph": 3.6,
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0089",
+    "journal": {
+      "number": "JE-2026-000037",
+      "date": "2026-12-04",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 184.8,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 61.6,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 123.2,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0091",
+    "number": "CNF-2026-000015",
+    "date": "2026-12-04",
+    "postedAt": "2026-12-04T14:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n07",
+    "workOrderSeq": 30,
+    "workCenterId": "wc-filling",
+    "type": "final",
+    "goodQty": 1000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 3.34,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 3.34
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 3.34
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 3.34
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 3.34
+      }
+    ],
+    "laborH": 13.36,
+    "laborRate": 20,
+    "machineRate": 80,
+    "defaultWorkers": 4,
+    "laborAmount": 347.2,
+    "machineAmount": 347.2,
+    "amount": 694.4,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0092",
+    "journal": {
+      "number": "JE-2026-000039",
+      "date": "2026-12-04",
+      "ref": "MO-2026-000008",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 694.4,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 347.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-fill"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 347.2,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-fill"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0104",
+    "number": "CNF-2026-000016",
+    "date": "2026-12-10",
+    "postedAt": "2026-12-10T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n10",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-washing",
+    "type": "final",
+    "goodQty": 1200,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.25,
+    "machineH": 0,
+    "cleanupH": 0.33,
+    "employees": [
+      {
+        "employeeId": "emp-yasir",
+        "hours": 7.68
+      },
+      {
+        "employeeId": "emp-zahraa",
+        "hours": 7.68
+      },
+      {
+        "employeeId": "emp-huda",
+        "hours": 7.68
+      }
+    ],
+    "laborH": 23.04,
+    "laborRate": 15,
+    "machineRate": 0,
+    "defaultWorkers": 3,
+    "laborAmount": 371.7,
+    "machineAmount": 0,
+    "amount": 371.7,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000043",
+      "date": "2026-12-10",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 371.7,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 371.7,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0105",
+    "number": "CNF-2026-000017",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T11:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n10",
+    "workOrderSeq": 20,
+    "workCenterId": "wc-juicers",
+    "type": "final",
+    "goodQty": 1200,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 15.68,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 15.68
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 15.68
+      }
+    ],
+    "laborH": 31.36,
+    "laborRate": 20,
+    "machineRate": 60,
+    "defaultWorkers": 2,
+    "laborAmount": 667.2,
+    "machineAmount": 1000.8,
+    "amount": 1668,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": "gi-s0106",
+    "journal": {
+      "number": "JE-2026-000045",
+      "date": "2026-12-15",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 1668,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 667.2,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 1000.8,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0108",
+    "number": "CNF-2026-000018",
+    "date": "2026-12-15",
+    "postedAt": "2026-12-15T12:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n10",
+    "workOrderSeq": 30,
+    "workCenterId": "wc-pet",
+    "type": "partial",
+    "goodQty": 480,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.75,
+    "machineH": 2.08,
+    "cleanupH": 0,
+    "employees": [
+      {
+        "employeeId": "emp-zahraa",
+        "hours": 2.08
+      },
+      {
+        "employeeId": "emp-yasir",
+        "hours": 2.08
+      },
+      {
+        "employeeId": "emp-saad",
+        "hours": 2.08
+      }
+    ],
+    "laborH": 6.24,
+    "laborRate": 18,
+    "machineRate": 70,
+    "defaultWorkers": 3,
+    "laborAmount": 152.82,
+    "machineAmount": 198.1,
+    "amount": 350.92,
+    "qualityFormId": "qf-seal",
+    "qualityResult": {
+      "samples": 5,
+      "leaks": 0,
+      "result": "مقبول"
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0109",
+    "journal": {
+      "number": "JE-2026-000047",
+      "date": "2026-12-15",
+      "ref": "MO-2026-000011",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 350.92,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 152.82,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-bottle"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 198.1,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-bottle"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0125",
+    "number": "CNF-2026-000019",
+    "date": "2026-12-11",
+    "postedAt": "2026-12-11T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n11-sub12",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-juicers",
+    "type": "final",
+    "goodQty": 264,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 2.75,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-ahmed",
+        "hours": 2.75
+      },
+      {
+        "employeeId": "emp-ali",
+        "hours": 2.75
+      }
+    ],
+    "laborH": 5.5,
+    "laborRate": 20,
+    "machineRate": 60,
+    "defaultWorkers": 2,
+    "laborAmount": 150,
+    "machineAmount": 225,
+    "amount": 375,
+    "qualityFormId": null,
+    "qualityResult": null,
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000052",
+      "date": "2026-12-11",
+      "ref": "MO-2026-000013",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 375,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 150,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-juice"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 225,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-juice"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0134",
+    "number": "CNF-2026-000020",
+    "date": "2026-12-12",
+    "postedAt": "2026-12-12T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n11",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 1200,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 5.6,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 5.6
+      }
+    ],
+    "laborH": 5.6,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 132,
+    "machineAmount": 264,
+    "amount": 396,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": null,
+    "journal": {
+      "number": "JE-2026-000055",
+      "date": "2026-12-12",
+      "ref": "MO-2026-000012",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 396,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 132,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 264,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  },
+  {
+    "id": "cnf-s0139",
+    "number": "CNF-2026-000021",
+    "date": "2026-12-13",
+    "postedAt": "2026-12-13T10:00:00",
+    "postedBy": "حيدر الساعدي",
+    "productionOrderId": "po-n12",
+    "workOrderSeq": 10,
+    "workCenterId": "wc-mixing",
+    "type": "final",
+    "goodQty": 2000,
+    "scrapQty": 0,
+    "scrapReason": "",
+    "setupH": 0.5,
+    "machineH": 10.3,
+    "cleanupH": 0.5,
+    "employees": [
+      {
+        "employeeId": "emp-muna",
+        "hours": 10.3
+      }
+    ],
+    "laborH": 10.3,
+    "laborRate": 20,
+    "machineRate": 40,
+    "defaultWorkers": 1,
+    "laborAmount": 226,
+    "machineAmount": 452,
+    "amount": 678,
+    "qualityFormId": "qf-brix",
+    "qualityResult": {
+      "brix": 11.5,
+      "temp": 90,
+      "taste": "مطابق",
+      "notes": ""
+    },
+    "notes": "",
+    "backflushIssueId": "gi-s0140",
+    "journal": {
+      "number": "JE-2026-000058",
+      "date": "2026-12-13",
+      "ref": "MO-2026-000014",
+      "lines": [
+        {
+          "account": "1145",
+          "debit": 678,
+          "credit": 0,
+          "memo": "تكلفة عملية"
+        },
+        {
+          "account": "5910",
+          "debit": 0,
+          "credit": 226,
+          "memo": "تحميل عمالة",
+          "costCenterId": "cc-mix"
+        },
+        {
+          "account": "5920",
+          "debit": 0,
+          "credit": 452,
+          "memo": "تحميل آلات",
+          "costCenterId": "cc-mix"
+        }
+      ]
+    },
+    "isCorrection": false,
+    "correctsId": null,
+    "correctedById": null
+  }
+]

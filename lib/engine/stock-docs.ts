@@ -422,7 +422,11 @@ export function backflushDraft(world: StockWorld, ctx: StockContext, o: Producti
   const lines: IssueLineDraft[] = [];
   for (const l of o.components) {
     if (l.issueMethod !== "backflush" || l.substituteForLineId || l.isUnplanned || !filter(l)) continue;
-    const due = round6(Math.min(l.plannedQty, l.plannedQty * ratio) - coveredQty(l));
+    // The cumulative target is kept to the unit's step (whole cans, not 434.3), rounded up, never past the plan.
+    const step = ctx.uoms.find((u) => u.id === l.uomId)?.roundingPrecision || 0;
+    const raw = Math.min(l.plannedQty, l.plannedQty * ratio);
+    const target = step > 0 ? Math.min(l.plannedQty, round6(Math.ceil(round6(raw / step)) * step)) : raw;
+    const due = round6(target - coveredQty(l));
     if (due <= EPS) continue;
     const s = suggestLineIssue(world, ctx, o, l, due, taken);
     lines.push(...s.lines);

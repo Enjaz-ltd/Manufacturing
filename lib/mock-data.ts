@@ -25,10 +25,11 @@ import costLayers from "@/mock-data/inventory/cost-layers.json";
 import goodsIssues from "@/mock-data/inventory/goods-issues.json";
 import goodsReceipts from "@/mock-data/inventory/goods-receipts.json";
 import operations from "@/mock-data/manufacturing/operations.json";
+import confirmations from "@/mock-data/manufacturing/confirmations.json";
 import workCenters from "@/mock-data/manufacturing/work-centers.json";
 import type { AuditEntry } from "@/lib/types/common";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
-import type { Bom, ManufacturingSettings, Operation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, Operation, OperationConfirmation, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
 import type { ReferenceData } from "@/lib/types/reference";
 
 export const reference = {
@@ -56,6 +57,7 @@ export const manufacturing = {
   overheadRates: overheadRates as OverheadRate[],
   settings: settings as ManufacturingSettings,
   productionOrders: productionOrders as unknown as ProductionOrder[],
+  confirmations: confirmations as unknown as OperationConfirmation[],
 };
 
 export const inventory = {

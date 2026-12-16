@@ -60,7 +60,7 @@ export function ReceiptForm({ orderId: initialOrderId }: { orderId: string | nul
   const unit = order ? lk.uoms.get(order.uomId)?.name ?? "" : "";
   const max = order ? order.qty * (1 + (order.rules?.overproductionPct ?? 0) / 100) : 0;
   const lastWo = order?.workOrders[order.workOrders.length - 1];
-  const lastGood = lastWo && lastWo.actual.good + lastWo.actual.scrap > 0 ? lastWo.actual.good : null;
+  const lastGood = lastWo ? lastWo.actual.good : null;
 
   const bpColumns: LineColumn<ReceiptLineDraft>[] = [
     { id: "item", header: F.item, cell: (r) => <span className="font-medium">{itemName(r.itemId)}</span> },

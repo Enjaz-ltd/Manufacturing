@@ -4,11 +4,12 @@
  *
  *   npm run seed
  *
- * Execution goes through the stock engine too (lib/engine/stock-docs.ts): issues, receipts, returns,
- * a purchase receipt and a correction, with their batches, FIFO layers and journal entries.
+ * Execution goes through the stock and confirmation engines too (lib/engine/stock-docs.ts, confirmation.ts):
+ * issues, operation confirmations (with their backflush), receipts, returns, a purchase receipt and a
+ * correction, with their batches, FIFO layers and journal entries.
  *
  * Writes:
- *   mock-data/manufacturing/production-orders.json
+ *   mock-data/manufacturing/{production-orders,confirmations}.json
  *   mock-data/inventory/{balances,batches,cost-layers,goods-issues,goods-receipts}.json
  *   mock-data/audit.json (replaces its productionOrder / goodsIssue / goodsReceipt entries)
  *
@@ -17,15 +18,15 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import type { Bom, ManufacturingSettings, OverheadRate, ProductionOrder, WorkCenter } from "@/lib/types/manufacturing";
+import type { Bom, ManufacturingSettings, OperationConfirmation, OverheadRate, ProductionOrder, QualityValues, WorkCenter, WorkOrder } from "@/lib/types/manufacturing";
 import type { Batch, CostLayer, GoodsIssue, GoodsReceipt, InventoryBalance } from "@/lib/types/inventory";
 import type { AuditEntry } from "@/lib/types/common";
-import type { Item, Uom, Warehouse } from "@/lib/types/reference";
+import type { Employee, Item, QualityForm, Uom, Warehouse } from "@/lib/types/reference";
+import { postConfirmation, type ConfContext, type ConfWorld } from "@/lib/engine/confirmation";
 import { emptyOrder, receiptWarehouseFor, releaseOrder, type ReleaseContext, type ReleaseMeta } from "@/lib/engine/release";
 import { committed, releaseReservations, unreserveOrder } from "@/lib/engine/reservation";
 import { round6 } from "@/lib/engine/explode";
 import {
-  backflushDraft,
   correctIssue,
   postIssue,
   postOtherReceipt,
@@ -33,9 +34,7 @@ import {
   postReturn,
   suggestIssue,
   suggestReceipt,
-  type StockContext,
   type StockMeta,
-  type StockWorld,
 } from "@/lib/engine/stock-docs";
 
 const ROOT = join(__dirname, "..");
@@ -128,10 +127,20 @@ const ctx: ReleaseContext = {
   organizationId: "org-hq",
 };
 
-const world: StockWorld = { orders: [], balances, batches, layers, issues: [] as GoodsIssue[], receipts: [] as GoodsReceipt[] };
-const sctx: StockContext = { items, uoms: ctx.uoms, warehouses: read<Warehouse[]>("mock-data/reference/warehouses.json"), boms, settings };
+const world: ConfWorld = { orders: [], balances, batches, layers, issues: [] as GoodsIssue[], receipts: [] as GoodsReceipt[], confirmations: [] as OperationConfirmation[] };
+// No periods: the history was posted while its months were open.
+const sctx: ConfContext = {
+  items,
+  uoms: ctx.uoms,
+  warehouses: read<Warehouse[]>("mock-data/reference/warehouses.json"),
+  boms,
+  settings,
+  workCenters: ctx.workCenters,
+  employees: read<Employee[]>("mock-data/reference/employees.json"),
+  qualityForms: read<QualityForm[]>("mock-data/reference/quality-forms.json"),
+};
 const docCounters: Record<string, number> = {};
-const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE" } as const;
+const DOC_PREFIX = { goodsIssue: "GI", goodsReceipt: "GR", journal: "JE", confirmation: "CNF" } as const;
 let idSeq = 0;
 const smeta = (date: string, time: string, by: string): StockMeta => ({
   date,
@@ -146,6 +155,7 @@ const USERS = {
   acc: { userId: "u-acc", userName: "زينب الربيعي", role: "accountant" },
   pstore: { userId: "u-pstore", userName: "رسل الخفاجي", role: "production_storekeeper" },
   mstore: { userId: "u-mstore", userName: "عمار الدليمي", role: "materials_storekeeper" },
+  sup: { userId: "u-sup", userName: "حيدر الساعدي", role: "work_center_supervisor" },
 };
 const LABEL = {
   create: "إنشاء أمر الإنتاج",
@@ -164,9 +174,9 @@ let auditSeq = 0;
 const number = () => `MO-2026-${String(++seq).padStart(6, "0")}`;
 const log = (orderId: string, action: keyof typeof LABEL, at: string, who: keyof typeof USERS, details?: string) =>
   audit.push({ id: `aud-po-${String(++auditSeq).padStart(3, "0")}`, entity: "productionOrder", entityId: orderId, action, label: LABEL[action], at, ...USERS[who], ...(details ? { details } : {}) } as AuditEntry);
-const DOC_LABEL = { goodsIssue: "ترحيل إخراج مخزني", goodsReceipt: "ترحيل إدخال مخزني", correction: "تصحيح مستند" };
+const DOC_LABEL = { goodsIssue: "ترحيل إخراج مخزني", goodsReceipt: "ترحيل إدخال مخزني", confirmation: "ترحيل تأكيد عملية", correction: "تصحيح مستند" };
 let docAuditSeq = 0;
-const logDoc = (entity: "goodsIssue" | "goodsReceipt", doc: GoodsIssue | GoodsReceipt, who: keyof typeof USERS) =>
+const logDoc = (entity: "goodsIssue" | "goodsReceipt" | "confirmation", doc: GoodsIssue | GoodsReceipt | OperationConfirmation, who: keyof typeof USERS) =>
   audit.push({
     id: `aud-doc-${String(++docAuditSeq).padStart(3, "0")}`,
     entity,
@@ -227,33 +237,67 @@ function make(s: Step): ProductionOrder {
   return o;
 }
 
-/** Issue the manual lines, run the work orders (all, or the first one) and backflush their linked lines. */
-function execute(o: ProductionOrder, when: string, doneAll: boolean) {
+// Crew per work center when the center has no allowed list.
+const CREW: Record<string, string[]> = {
+  "wc-mixing": ["emp-muna"],
+  "wc-washing": ["emp-yasir", "emp-zahraa", "emp-huda"],
+  "wc-packing": ["emp-zahraa", "emp-yasir"],
+};
+// Actual time against the plan, varied per work order so efficiency is not a flat 100%.
+const PACE = [1, 1.08, 0.96, 1.12, 1.04];
+const paceOf = (o: ProductionOrder, w: WorkOrder) => PACE[(Number(o.number.slice(-3)) + w.seq / 10) % PACE.length];
+const usedCenters = new Map<string, Set<string>>();
+
+/** A plausible quality record inside the form's range. */
+function qualityValues(formId: string | null): QualityValues | null {
+  const form = sctx.qualityForms.find((f) => f.id === formId);
+  if (!form) return null;
+  return Object.fromEntries(form.fields.map((f) => [f.key, f.type === "number" ? round6(((f.min ?? 0) + (f.max ?? f.min ?? 0)) / 2) : f.type === "select" ? f.options?.[0] ?? null : ""]));
+}
+
+/** Posts a confirmation for `qty` units on a work order: crew run hours, machine time, setup once, cleanup on final. */
+function confirm(o: ProductionOrder, w: WorkOrder, qty: number, when: string, time: string, final: boolean, scrap = 0) {
+  const wc = ctx.workCenters.find((c) => c.id === w.workCenterId)!;
+  const share = qty / o.qty;
+  const crew = wc.allowedEmployees.length ? wc.allowedEmployees.map((e) => e.employeeId) : CREW[wc.id] ?? ["emp-muna"];
+  const n = Math.min(crew.length, Math.max(w.workers, wc.defaultWorkers > 0 ? 1 : 0));
+  const runH = Math.round(w.plannedRunH * share * paceOf(o, w) * 100) / 100;
+  const seen = usedCenters.get(o.id) ?? new Set<string>();
+  const r = postConfirmation(
+    world,
+    sctx,
+    {
+      orderId: o.id,
+      workOrderSeq: w.seq,
+      date: when,
+      type: final ? "final" : "partial",
+      goodQty: round6(qty - scrap),
+      scrapQty: scrap,
+      scrapReason: scrap ? "تلف أثناء التشغيل" : "",
+      setupH: seen.has(wc.id) ? 0 : Math.round((wc.setupMinutes / 60) * 100) / 100,
+      machineH: Math.round(w.plannedMachineH * share * paceOf(o, w) * 100) / 100,
+      cleanupH: final ? Math.round((wc.cleanupMinutes / 60) * 100) / 100 : 0,
+      employees: crew.slice(0, n).map((employeeId) => ({ employeeId, hours: runH || 0.25 })),
+      qualityResult: qualityValues(w.qualityFormId),
+      notes: "",
+    },
+    smeta(when, time, USERS.sup.userName),
+  );
+  seen.add(wc.id);
+  usedCenters.set(o.id, seen);
+  logDoc("confirmation", r.doc, "sup");
+  if (r.doc.backflushIssueId) logDoc("goodsIssue", world.issues.find((g) => g.id === r.doc.backflushIssueId)!, "sup");
+}
+
+/** Issue the manual lines and confirm the work orders: all of them (finish), or the first one. */
+function execute(o: ProductionOrder, when: string, doneAll: boolean, scrap = 0) {
   const issue = postIssue(world, sctx, { orderId: o.id, date: when, lines: suggestIssue(world, sctx, o.id).lines }, smeta(when, "08:00", USERS.mstore.userName));
   logDoc("goodsIssue", issue.doc, "mstore");
   o.workOrders.forEach((w, i) => {
-    const done = doneAll || i === 0;
-    const wc = ctx.workCenters.find((c) => c.id === w.workCenterId)!;
-    const setupShare = wc.setupMinutes + wc.cleanupMinutes ? wc.setupMinutes / (wc.setupMinutes + wc.cleanupMinutes) : 0.5;
-    w.status = done ? "done" : i === 1 ? "ready" : "waiting";
-    if (done)
-      w.actual = {
-        good: o.qty,
-        scrap: 0,
-        runH: w.plannedRunH,
-        machineH: w.plannedMachineH,
-        setupH: round6(w.plannedSetupH * setupShare),
-        cleanupH: round6(w.plannedSetupH * (1 - setupShare)),
-      };
+    if (!doneAll && i > 0) return;
+    const last = i === o.workOrders.length - 1;
+    confirm(o, w, o.qty, when, `${String(10 + i * 2).padStart(2, "0")}:00`, true, last ? scrap : 0);
   });
-  // Lines linked to a finished operation are backflushed in full (the confirmations come with module 7).
-  const doneSeqs = new Set(o.workOrders.filter((w) => w.status === "done").map((w) => w.seq));
-  const bf = backflushDraft(world, sctx, o, 1, (l) => l.bomOperationSeq != null && doneSeqs.has(l.bomOperationSeq), when, "");
-  if (bf.lines.length) {
-    const r = postIssue(world, sctx, { ...bf, triggeredBy: null }, smeta(when, "15:00", USERS.mstore.userName));
-    logDoc("goodsIssue", r.doc, "mstore");
-  }
-  o.updatedAt = at(when, "10:00");
   log(o.id, "start", at(when, "08:00"), "mstore");
 }
 
@@ -316,7 +360,13 @@ function run(s: Step) {
   if (s.to === "released") return o;
   if (s.to === "in_progress") {
     execute(o, s.start, false);
-    if (s.received) receive(o, Math.round(o.qty * s.received), s.end < TODAY ? s.end : TODAY, false);
+    if (s.received) {
+      const qty = Math.round(o.qty * s.received);
+      const day = s.end < TODAY ? s.end : TODAY;
+      // Middle operations finish, the last one is partly confirmed for what is received.
+      o.workOrders.slice(1).forEach((w, i, rest) => (i < rest.length - 1 ? confirm(o, w, o.qty, day, `${11 + i}:00`, true) : confirm(o, w, qty, day, `${11 + i}:00`, false)));
+      receive(o, qty, day, false);
+    }
     return o;
   }
   finish(o, s.date, s.to, s.scrap);
@@ -330,11 +380,7 @@ function subLineIndex(o: ProductionOrder, itemId: string): number {
 }
 
 function finish(o: ProductionOrder, from: string, to: "produced" | "closed", scrap = 0) {
-  if (o.status === "released") execute(o, o.plannedStart < from ? from : o.plannedStart, true);
-  else for (const w of o.workOrders) w.status = "done";
-  const last = o.workOrders[o.workOrders.length - 1];
-  if (last) last.actual = { ...last.actual, good: o.qty - scrap, scrap };
-  o.scrapQty = scrap;
+  if (o.status === "released") execute(o, o.plannedStart < from ? from : o.plannedStart, true, scrap);
   receive(o, o.qty - scrap - o.receivedQty, o.plannedEnd, true);
   o.producedAt = at(o.plannedEnd, "16:00");
   log(o.id, "produce", o.producedAt, "pstore");
@@ -466,12 +512,13 @@ write("mock-data/inventory/batches.json", batches.filter((b) => b.qty > 1e-9 || 
 write("mock-data/inventory/cost-layers.json", layers);
 write("mock-data/inventory/goods-issues.json", world.issues);
 write("mock-data/inventory/goods-receipts.json", world.receipts);
+write("mock-data/manufacturing/confirmations.json", world.confirmations);
 
-const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => !["productionOrder", "goodsIssue", "goodsReceipt"].includes(e.entity));
+const prior = read<AuditEntry[]>("mock-data/audit.json").filter((e) => !["productionOrder", "goodsIssue", "goodsReceipt", "confirmation"].includes(e.entity));
 write("mock-data/audit.json", [...prior, ...audit].sort((a, b) => a.at.localeCompare(b.at)));
 
 const byStatus = orders.reduce<Record<string, number>>((m, o) => ((m[o.status] = (m[o.status] ?? 0) + 1), m), {});
-console.log(`${orders.length} orders`, byStatus, `${world.issues.length} issues, ${world.receipts.length} receipts`);
+console.log(`${orders.length} orders`, byStatus, `${world.issues.length} issues, ${world.receipts.length} receipts, ${world.confirmations.length} confirmations`);
 for (const o of orders) console.log(o.number, o.id, o.status, o.qty, o.plannedCost?.totals.total ?? "-", o.plannedCost?.unitCost ?? "-");
 console.log("oconc layers", layers.filter((l) => l.itemId === "itm-oconc").map((l) => [l.id, l.qty, l.unitCost]));
 console.log("balances", balances.filter((b) => ["itm-oconc", "itm-orange", "itm-orange-b", "itm-sugar", "itm-mango-pulp", "itm-oj250"].includes(b.itemId)).map((b) => [b.itemId, b.warehouseId, b.onHand, b.avgCost]));

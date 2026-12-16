@@ -1,6 +1,6 @@
 [
   {
-    "id": "gr-s0003",
+    "id": "gr-s0004",
     "number": "GR-2026-000001",
     "date": "2026-11-02",
     "postedAt": "2026-11-02T16:00:00",
@@ -15,7 +15,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0005",
+        "id": "grl-s0006",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-oconc",
@@ -26,7 +26,7 @@
         "batches": [],
         "layers": [
           {
-            "layerId": "lay-s0004",
+            "layerId": "lay-s0005",
             "qty": 300,
             "unitCost": 6.84
           }
@@ -35,7 +35,7 @@
         "amount": 2052
       },
       {
-        "id": "grl-s0007",
+        "id": "grl-s0008",
         "role": "by_product",
         "componentLineId": null,
         "itemId": "itm-peel",
@@ -50,7 +50,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000002",
+      "number": "JE-2026-000003",
       "date": "2026-11-02",
       "ref": "MO-2026-000001",
       "lines": [
@@ -72,7 +72,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0015",
+    "id": "gr-s0018",
     "number": "GR-2026-000002",
     "date": "2026-11-05",
     "postedAt": "2026-11-05T16:00:00",
@@ -87,7 +87,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0018",
+        "id": "grl-s0021",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-oj250",
@@ -97,7 +97,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0016",
+            "batchId": "bt-s0019",
             "qty": 2000
           }
         ],
@@ -107,7 +107,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000005",
+      "number": "JE-2026-000008",
       "date": "2026-11-05",
       "ref": "MO-2026-000002",
       "lines": [
@@ -129,7 +129,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0028",
+    "id": "gr-s0036",
     "number": "GR-2026-000003",
     "date": "2026-11-11",
     "postedAt": "2026-11-11T16:00:00",
@@ -144,7 +144,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0031",
+        "id": "grl-s0039",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-mj250",
@@ -154,7 +154,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0029",
+            "batchId": "bt-s0037",
             "qty": 1488
           }
         ],
@@ -164,7 +164,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000008",
+      "number": "JE-2026-000016",
       "date": "2026-11-11",
       "ref": "MO-2026-000003",
       "lines": [
@@ -186,7 +186,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0039",
+    "id": "gr-s0051",
     "number": "GR-2026-000004",
     "date": "2026-11-18",
     "postedAt": "2026-11-18T16:00:00",
@@ -201,7 +201,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0042",
+        "id": "grl-s0054",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-aj1l",
@@ -211,7 +211,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0040",
+            "batchId": "bt-s0052",
             "qty": 800
           }
         ],
@@ -220,7 +220,7 @@
         "amount": 4880
       },
       {
-        "id": "grl-s0044",
+        "id": "grl-s0056",
         "role": "by_product",
         "componentLineId": null,
         "itemId": "itm-pomace",
@@ -235,7 +235,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000011",
+      "number": "JE-2026-000023",
       "date": "2026-11-18",
       "ref": "MO-2026-000004",
       "lines": [
@@ -257,7 +257,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0047",
+    "id": "gr-s0060",
     "number": "GR-2026-000005",
     "date": "2026-12-02",
     "postedAt": "2026-12-02T16:00:00",
@@ -272,7 +272,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0049",
+        "id": "grl-s0062",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-oconc",
@@ -283,7 +283,7 @@
         "batches": [],
         "layers": [
           {
-            "layerId": "lay-s0048",
+            "layerId": "lay-s0061",
             "qty": 300,
             "unitCost": 6.84
           }
@@ -292,7 +292,7 @@
         "amount": 2052
       },
       {
-        "id": "grl-s0051",
+        "id": "grl-s0064",
         "role": "by_product",
         "componentLineId": null,
         "itemId": "itm-peel",
@@ -307,7 +307,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000013",
+      "number": "JE-2026-000026",
       "date": "2026-12-02",
       "ref": "MO-2026-000007",
       "lines": [
@@ -329,7 +329,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0059",
+    "id": "gr-s0074",
     "number": "GR-2026-000006",
     "date": "2026-12-03",
     "postedAt": "2026-12-03T16:00:00",
@@ -344,7 +344,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0062",
+        "id": "grl-s0077",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-oj250",
@@ -354,7 +354,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0060",
+            "batchId": "bt-s0075",
             "qty": 1492
           }
         ],
@@ -364,7 +364,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000016",
+      "number": "JE-2026-000031",
       "date": "2026-12-03",
       "ref": "MO-2026-000006",
       "lines": [
@@ -386,7 +386,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0063",
+    "id": "gr-s0078",
     "number": "GR-2026-000007",
     "date": "2026-12-03",
     "postedAt": "2026-12-03T17:00:00",
@@ -401,7 +401,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0065",
+        "id": "grl-s0080",
         "role": "component",
         "componentLineId": "po-n06-c2",
         "itemId": "itm-sugar",
@@ -416,7 +416,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000017",
+      "number": "JE-2026-000032",
       "date": "2026-12-03",
       "ref": "MO-2026-000006",
       "lines": [
@@ -438,7 +438,7 @@
     "notes": "متبقٍ على خط الخلط بعد التشغيلة"
   },
   {
-    "id": "gr-s0075",
+    "id": "gr-s0095",
     "number": "GR-2026-000008",
     "date": "2026-12-05",
     "postedAt": "2026-12-05T16:00:00",
@@ -453,7 +453,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0078",
+        "id": "grl-s0098",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-mj250",
@@ -463,7 +463,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0076",
+            "batchId": "bt-s0096",
             "qty": 1000
           }
         ],
@@ -473,7 +473,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000020",
+      "number": "JE-2026-000040",
       "date": "2026-12-05",
       "ref": "MO-2026-000008",
       "lines": [
@@ -495,7 +495,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0079",
+    "id": "gr-s0099",
     "number": "GR-2026-000009",
     "date": "2026-12-08",
     "postedAt": "2026-12-08T11:30:00",
@@ -510,7 +510,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0081",
+        "id": "grl-s0101",
         "role": "other",
         "componentLineId": null,
         "itemId": "itm-citric",
@@ -525,7 +525,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000021",
+      "number": "JE-2026-000041",
       "date": "2026-12-08",
       "ref": "PO-2026-000148 — شركة الرافدين للمواد الغذائية",
       "lines": [
@@ -547,7 +547,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0084",
+    "id": "gr-s0113",
     "number": "GR-2026-000010",
     "date": "2026-12-15",
     "postedAt": "2026-12-15T16:00:00",
@@ -562,7 +562,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0087",
+        "id": "grl-s0116",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-aj1l",
@@ -572,7 +572,7 @@
         "warehouseId": "wh-fg",
         "batches": [
           {
-            "batchId": "bt-s0085",
+            "batchId": "bt-s0114",
             "qty": 480
           }
         ],
@@ -581,7 +581,7 @@
         "amount": 2928
       },
       {
-        "id": "grl-s0089",
+        "id": "grl-s0118",
         "role": "by_product",
         "componentLineId": null,
         "itemId": "itm-pomace",
@@ -596,7 +596,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000023",
+      "number": "JE-2026-000048",
       "date": "2026-12-15",
       "ref": "MO-2026-000011",
       "lines": [
@@ -618,7 +618,7 @@
     "notes": ""
   },
   {
-    "id": "gr-s0096",
+    "id": "gr-s0126",
     "number": "GR-2026-000011",
     "date": "2026-12-12",
     "postedAt": "2026-12-12T16:00:00",
@@ -633,7 +633,7 @@
     "correctedById": null,
     "lines": [
       {
-        "id": "grl-s0098",
+        "id": "grl-s0128",
         "role": "product",
         "componentLineId": null,
         "itemId": "itm-oconc",
@@ -644,7 +644,7 @@
         "batches": [],
         "layers": [
           {
-            "layerId": "lay-s0097",
+            "layerId": "lay-s0127",
             "qty": 264,
             "unitCost": 6.889091
           }
@@ -653,7 +653,7 @@
         "amount": 1818.72
       },
       {
-        "id": "grl-s0100",
+        "id": "grl-s0130",
         "role": "by_product",
         "componentLineId": null,
         "itemId": "itm-peel",
@@ -668,7 +668,7 @@
       }
     ],
     "journal": {
-      "number": "JE-2026-000027",
+      "number": "JE-2026-000053",
       "date": "2026-12-12",
       "ref": "MO-2026-000013",
       "lines": [

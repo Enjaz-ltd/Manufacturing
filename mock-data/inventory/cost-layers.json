@@ -20,33 +20,33 @@
     "sourceDocId": null
   },
   {
-    "id": "lay-s0004",
+    "id": "lay-s0005",
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
     "date": "2026-11-02",
     "qty": 0,
     "originalQty": 300,
     "unitCost": 6.84,
-    "sourceDocId": "gr-s0003"
+    "sourceDocId": "gr-s0004"
   },
   {
-    "id": "lay-s0048",
+    "id": "lay-s0061",
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
     "date": "2026-12-02",
     "qty": 0,
     "originalQty": 300,
     "unitCost": 6.84,
-    "sourceDocId": "gr-s0047"
+    "sourceDocId": "gr-s0060"
   },
   {
-    "id": "lay-s0097",
+    "id": "lay-s0127",
     "itemId": "itm-oconc",
     "warehouseId": "wh-raw",
     "date": "2026-12-12",
     "qty": 0,
     "originalQty": 264,
     "unitCost": 6.889091,
-    "sourceDocId": "gr-s0096"
+    "sourceDocId": "gr-s0126"
   }
 ]

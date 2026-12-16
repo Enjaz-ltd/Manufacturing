@@ -75,8 +75,8 @@
         "actual": {
           "good": 300,
           "scrap": 0,
-          "runH": 3,
-          "machineH": 3,
+          "runH": 5.76,
+          "machineH": 2.88,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -336,8 +336,8 @@
         "actual": {
           "good": 2000,
           "scrap": 0,
-          "runH": 10,
-          "machineH": 10,
+          "runH": 11.2,
+          "machineH": 11.2,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -357,8 +357,8 @@
         "actual": {
           "good": 2000,
           "scrap": 0,
-          "runH": 6,
-          "machineH": 6,
+          "runH": 24.96,
+          "machineH": 6.24,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -546,7 +546,7 @@
         "stockFactor": 1,
         "plannedQty": 231.75,
         "reservedQty": 0,
-        "issuedQty": 231.75,
+        "issuedQty": 225,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -590,7 +590,7 @@
         "stockFactor": 1,
         "plannedQty": 1.545,
         "reservedQty": 0,
-        "issuedQty": 1.545,
+        "issuedQty": 1.5,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -612,7 +612,7 @@
         "stockFactor": 1,
         "plannedQty": 1561,
         "reservedQty": 0,
-        "issuedQty": 1561,
+        "issuedQty": 1516,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -636,7 +636,7 @@
         "stockFactor": 1,
         "plannedQty": 1545,
         "reservedQty": 0,
-        "issuedQty": 1545,
+        "issuedQty": 1500,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -690,8 +690,8 @@
         "actual": {
           "good": 1500,
           "scrap": 0,
-          "runH": 7.725,
-          "machineH": 7.725,
+          "runH": 8.03,
+          "machineH": 8.03,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -711,10 +711,10 @@
         "actual": {
           "good": 1500,
           "scrap": 0,
-          "runH": 3.8625,
-          "machineH": 3.8625,
+          "runH": 3.86,
+          "machineH": 3.86,
           "setupH": 0,
-          "cleanupH": 0
+          "cleanupH": 0.5
         }
       },
       {
@@ -732,8 +732,8 @@
         "actual": {
           "good": 1488,
           "scrap": 12,
-          "runH": 4.635,
-          "machineH": 4.635,
+          "runH": 20.04,
+          "machineH": 5.01,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1049,10 +1049,10 @@
         "actual": {
           "good": 800,
           "scrap": 0,
-          "runH": 5.333333,
+          "runH": 15.99,
           "machineH": 0,
           "setupH": 0.25,
-          "cleanupH": 0.333333
+          "cleanupH": 0.33
         }
       },
       {
@@ -1070,8 +1070,8 @@
         "actual": {
           "good": 800,
           "scrap": 0,
-          "runH": 9.333333,
-          "machineH": 9.333333,
+          "runH": 20.16,
+          "machineH": 10.08,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1091,8 +1091,8 @@
         "actual": {
           "good": 800,
           "scrap": 0,
-          "runH": 3.333333,
-          "machineH": 3.333333,
+          "runH": 9.6,
+          "machineH": 3.2,
           "setupH": 0.75,
           "cleanupH": 0.5
         }
@@ -1459,8 +1459,8 @@
         "actual": {
           "good": 1500,
           "scrap": 0,
-          "runH": 7.5,
-          "machineH": 7.5,
+          "runH": 7.2,
+          "machineH": 7.2,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1480,8 +1480,8 @@
         "actual": {
           "good": 1492,
           "scrap": 8,
-          "runH": 4.5,
-          "machineH": 4.5,
+          "runH": 20.16,
+          "machineH": 5.04,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1685,8 +1685,8 @@
         "actual": {
           "good": 300,
           "scrap": 0,
-          "runH": 3,
-          "machineH": 3,
+          "runH": 6.72,
+          "machineH": 3.36,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -1846,7 +1846,7 @@
         "stockFactor": 1,
         "plannedQty": 154.5,
         "reservedQty": 0,
-        "issuedQty": 154.5,
+        "issuedQty": 150,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -1890,7 +1890,7 @@
         "stockFactor": 1,
         "plannedQty": 1.03,
         "reservedQty": 0,
-        "issuedQty": 1.03,
+        "issuedQty": 1,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -1912,7 +1912,7 @@
         "stockFactor": 1,
         "plannedQty": 1041,
         "reservedQty": 0,
-        "issuedQty": 1041,
+        "issuedQty": 1011,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -1936,7 +1936,7 @@
         "stockFactor": 1,
         "plannedQty": 1030,
         "reservedQty": 0,
-        "issuedQty": 1030,
+        "issuedQty": 1000,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -1990,8 +1990,8 @@
         "actual": {
           "good": 1000,
           "scrap": 0,
-          "runH": 5.15,
-          "machineH": 5.15,
+          "runH": 5.36,
+          "machineH": 5.36,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -2011,10 +2011,10 @@
         "actual": {
           "good": 1000,
           "scrap": 0,
-          "runH": 2.575,
-          "machineH": 2.575,
+          "runH": 2.58,
+          "machineH": 2.58,
           "setupH": 0,
-          "cleanupH": 0
+          "cleanupH": 0.5
         }
       },
       {
@@ -2032,8 +2032,8 @@
         "actual": {
           "good": 1000,
           "scrap": 0,
-          "runH": 3.09,
-          "machineH": 3.09,
+          "runH": 13.36,
+          "machineH": 3.34,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -3019,8 +3019,8 @@
         "uomId": "uom-kg",
         "stockFactor": 1,
         "plannedQty": 3.6,
-        "reservedQty": 3.6,
-        "issuedQty": 0,
+        "reservedQty": 0,
+        "issuedQty": 3.6,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -3041,8 +3041,8 @@
         "uomId": "uom-pc",
         "stockFactor": 1,
         "plannedQty": 1206,
-        "reservedQty": 1206,
-        "issuedQty": 0,
+        "reservedQty": 723,
+        "issuedQty": 483,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -3066,8 +3066,8 @@
         "uomId": "uom-pc",
         "stockFactor": 1,
         "plannedQty": 1212,
-        "reservedQty": 1212,
-        "issuedQty": 0,
+        "reservedQty": 727,
+        "issuedQty": 485,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -3091,8 +3091,8 @@
         "uomId": "uom-pc",
         "stockFactor": 1,
         "plannedQty": 12,
-        "reservedQty": 12,
-        "issuedQty": 0,
+        "reservedQty": 7,
+        "issuedQty": 5,
         "returnedQty": 0,
         "issueWarehouseId": "wh-pack",
         "issueMethod": "backflush",
@@ -3124,10 +3124,10 @@
         "actual": {
           "good": 1200,
           "scrap": 0,
-          "runH": 8,
+          "runH": 23.04,
           "machineH": 0,
           "setupH": 0.25,
-          "cleanupH": 0.333333
+          "cleanupH": 0.33
         }
       },
       {
@@ -3141,14 +3141,14 @@
         "plannedSetupH": 1,
         "workers": 2,
         "qualityFormId": null,
-        "status": "ready",
+        "status": "done",
         "actual": {
-          "good": 0,
+          "good": 1200,
           "scrap": 0,
-          "runH": 0,
-          "machineH": 0,
-          "setupH": 0,
-          "cleanupH": 0
+          "runH": 31.36,
+          "machineH": 15.68,
+          "setupH": 0.5,
+          "cleanupH": 0.5
         }
       },
       {
@@ -3162,13 +3162,13 @@
         "plannedSetupH": 1.25,
         "workers": 3,
         "qualityFormId": "qf-seal",
-        "status": "waiting",
+        "status": "in_progress",
         "actual": {
-          "good": 0,
+          "good": 480,
           "scrap": 0,
-          "runH": 0,
-          "machineH": 0,
-          "setupH": 0,
+          "runH": 6.24,
+          "machineH": 2.08,
+          "setupH": 0.75,
           "cleanupH": 0
         }
       }
@@ -3197,7 +3197,7 @@
           "itemId": "itm-citric",
           "qty": 3.6,
           "uomId": "uom-kg",
-          "unitCost": 4.530298,
+          "unitCost": 4.530285,
           "amount": 16.31
         },
         {
@@ -3474,8 +3474,8 @@
         "actual": {
           "good": 1200,
           "scrap": 0,
-          "runH": 5,
-          "machineH": 5,
+          "runH": 5.6,
+          "machineH": 5.6,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -3692,8 +3692,8 @@
         "actual": {
           "good": 264,
           "scrap": 0,
-          "runH": 2.64,
-          "machineH": 2.64,
+          "runH": 5.5,
+          "machineH": 2.75,
           "setupH": 0.5,
           "cleanupH": 0.5
         }
@@ -3852,8 +3852,8 @@
         "uomId": "uom-l",
         "stockFactor": 1,
         "plannedQty": 309,
-        "reservedQty": 0,
-        "issuedQty": 309,
+        "reservedQty": 9,
+        "issuedQty": 300,
         "returnedQty": 0,
         "issueWarehouseId": "wh-raw",
         "issueMethod": "backflush",
@@ -4078,7 +4078,7 @@
           "itemId": "itm-citric",
           "qty": 2.06,
           "uomId": "uom-kg",
-          "unitCost": 4.530298,
+          "unitCost": 4.530285,
           "amount": 9.33
         },
         {
@@ -4432,7 +4432,7 @@
           "itemId": "itm-citric",
           "qty": 1.8,
           "uomId": "uom-kg",
-          "unitCost": 4.530298,
+          "unitCost": 4.530285,
           "amount": 8.15
         },
         {
@@ -4856,7 +4856,7 @@
           "itemId": "itm-citric",
           "qty": 0.618,
           "uomId": "uom-kg",
-          "unitCost": 4.530298,
+          "unitCost": 4.530285,
           "amount": 2.8
         },
         {
@@ -5742,7 +5742,7 @@
           "itemId": "itm-citric",
           "qty": 1.545,
           "uomId": "uom-kg",
-          "unitCost": 4.530298,
+          "unitCost": 4.530285,
           "amount": 7
         },
         {

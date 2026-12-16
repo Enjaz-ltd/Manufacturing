@@ -19,7 +19,10 @@ import {
   correctIssue,
   issueCorrectionBlocker,
   postIssue,
+  postReceipt,
   StockError,
+  suggestIssue,
+  suggestReceipt,
   type IssueCheck,
   type IssueDraft,
   type PostResult,
@@ -402,3 +405,76 @@ export function correctConfirmation(world: ConfWorld, ctx: ConfContext, confirma
 
 /** Confirmations of an order, oldest first (order documents tab). */
 export const orderConfirmations = (world: Pick<ConfWorld, "confirmations">, orderId: string) => world.confirmations.filter((c) => c.productionOrderId === orderId);
+
+// ---- complete the order in one step (FC-1) ----------------------------------
+
+export interface CompleteOptions {
+  date: string;
+  /** Quality records of the work orders that have a form, by work order seq */
+  quality: Record<number, QualityValues>;
+  batch: { code: string; expiryDate: string | null } | null;
+}
+
+export interface CompleteResult {
+  docs: { kind: "goodsIssue" | "confirmation" | "goodsReceipt"; id: string; number: string; amount: number }[];
+  warnings: string[];
+  moves: ReservationMove[];
+}
+
+/** Crew of a work order: the center's allowed employees, else active production staff, `workers` of them. */
+export function defaultCrew(ctx: Pick<ConfContext, "employees">, wc: WorkCenter, workers: number): string[] {
+  const pool = wc.allowedEmployees.length ? wc.allowedEmployees.map((a) => a.employeeId) : ctx.employees.filter((e) => e.isActive && e.department === "الإنتاج").map((e) => e.id);
+  return pool.filter((id) => ctx.employees.find((e) => e.id === id)?.isActive).slice(0, Math.max(1, workers));
+}
+
+/** Work orders that still need a final confirmation. */
+export const openWorkOrders = (o: ProductionOrder) => o.workOrders.filter((w) => w.status !== "done");
+
+/**
+ * FC-1: the manual issue of what is left, a final confirmation of every open work order at the planned
+ * time for the rest of the quantity, then the receipt — separate documents, the same rules. Any broken rule
+ * throws before the caller's state is kept (callers run it on a draft or a copy).
+ */
+export function completeOrder(world: ConfWorld, ctx: ConfContext, orderId: string, opts: CompleteOptions, meta: StockMeta): CompleteResult {
+  const o = orderOf(world, orderId);
+  if (!o || !isOpen(o)) throw new StockError([CONF_MSG.orderNotOpen]);
+  const out: CompleteResult = { docs: [], warnings: [], moves: [] };
+  const keep = (kind: CompleteResult["docs"][number]["kind"], r: PostResult<{ id: string; number: string; amount: number }>) => {
+    out.docs.push({ kind, id: r.doc.id, number: r.doc.number, amount: r.doc.amount });
+    out.warnings.push(...r.warnings);
+    out.moves.push(...r.moves);
+    for (const id of r.related) {
+      const g = world.issues.find((x) => x.id === id);
+      if (g) out.docs.push({ kind: "goodsIssue", id, number: g.number, amount: g.amount });
+    }
+  };
+  const issueLines = suggestIssue(world, ctx, orderId).lines.filter((l) => l.qty > 0);
+  if (issueLines.length) keep("goodsIssue", postIssue(world, ctx, { orderId, date: opts.date, lines: issueLines }, meta));
+  for (const wo of openWorkOrders(o)) {
+    const wc = centerOf(ctx, wo.workCenterId);
+    const s = suggestConfirmation(world, ctx, o.id, wo.seq, opts.date);
+    const share = o.qty > 0 ? s.goodQty / o.qty : 0;
+    const runH = round2(wo.plannedRunH * share) || 0.25;
+    const crew = wc.defaultWorkers > 0 ? defaultCrew(ctx, wc, wo.workers || wc.defaultWorkers) : [];
+    const d: ConfirmationDraft = { ...s, type: "final", employees: crew.map((employeeId) => ({ employeeId, hours: runH })), qualityResult: wo.qualityFormId ? opts.quality[wo.seq] ?? s.qualityResult : null };
+    keep("confirmation", postConfirmation(world, ctx, d, meta));
+  }
+  const r = suggestReceipt(world, ctx, orderId, opts.date);
+  const batch = r.batch && opts.batch ? { ...r.batch, code: opts.batch.code || r.batch.code, expiryDate: opts.batch.expiryDate } : r.batch;
+  const byProducts = r.byProducts.map((bp) => ({ ...bp, batch: bp.batch && batch ? { ...bp.batch, code: batch.code, expiryDate: batch.expiryDate } : bp.batch }));
+  keep("goodsReceipt", postReceipt(world, ctx, { ...r, batch, byProducts, isLastReceipt: true }, meta));
+  return out;
+}
+
+/** FC-1 preview on a copy: the documents it would post, or the rules it breaks. */
+export function previewComplete(world: ConfWorld, ctx: ConfContext, orderId: string, opts: CompleteOptions) {
+  const copy = JSON.parse(JSON.stringify({ orders: world.orders, balances: world.balances, batches: world.batches, layers: world.layers, issues: world.issues, receipts: world.receipts, confirmations: world.confirmations })) as ConfWorld;
+  let n = 0;
+  const meta: StockMeta = { date: opts.date, at: `${opts.date}T00:00:00.000Z`, by: "", newId: (p) => `${p}-preview-${++n}`, nextNumber: () => "—" };
+  try {
+    return { result: completeOrder(copy, ctx, orderId, opts, meta), errors: [] as string[] };
+  } catch (e) {
+    if (e instanceof StockError) return { result: null, errors: e.errors };
+    throw e;
+  }
+}
