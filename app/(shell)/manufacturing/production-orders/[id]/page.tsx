@@ -10,6 +10,7 @@ import { EmptyState, LoadingSkeleton } from "@/components/common/states";
 import { AuditTrail } from "@/components/common/timeline";
 import { DocumentLayout } from "@/components/documents/document-layout";
 import { NotesEditor } from "@/components/documents/notes-editor";
+import { OrderDocumentsTab } from "@/components/inventory/order-documents";
 import { RecordNotFound } from "@/components/manufacturing/not-found-state";
 import { NoReservationBadge, OrderLink, OrderStatusBadge, OverdueBadge, PriorityBadge, ReadyBadge, AvailabilityBadge } from "@/components/manufacturing/order-badges";
 import { useOrderActions } from "@/components/manufacturing/order-dialogs";
@@ -60,6 +61,7 @@ export default function ProductionOrderDetail() {
   const bom = state.boms.find((b) => b.id === order.bomId);
   const parent = order.parentOrderId ? state.productionOrders.find((o) => o.id === order.parentOrderId) : undefined;
   const subCount = state.productionOrders.filter((o) => o.parentOrderId === order.id).length;
+  const docCount = state.goodsIssues.filter((g) => g.productionOrderId === order.id).length + state.goodsReceipts.filter((r) => r.productionOrderId === order.id).length;
 
   return (
     <DocumentLayout
@@ -132,7 +134,7 @@ export default function ProductionOrderDetail() {
         { key: "cost", label: L.tabs.cost, icon: Calculator, content: <OrderCostTab order={view} preview={preview} /> },
         { key: "rules", label: L.tabs.rules, icon: SlidersHorizontal, content: <OrderRulesView order={view} /> },
         { key: "subOrders", label: L.tabs.subOrders, icon: GitBranch, badge: <TabCount n={subCount} />, content: <SubOrdersTree orderId={order.id} /> },
-        { key: "documents", label: L.tabs.documents, icon: FileStack, content: <EmptyState icon={FileStack} title={L.docs.empty} body={null} /> },
+        { key: "documents", label: L.tabs.documents, icon: FileStack, badge: <TabCount n={docCount} />, content: <OrderDocumentsTab orderId={order.id} /> },
         { key: "wip", label: L.tabs.wip, icon: Wallet, content: <EmptyState icon={Wallet} title={L.wipEmpty} body={null} /> },
         {
           key: "notes",

@@ -643,6 +643,7 @@ export const labels = {
       item: "المكوّن",
       planned: "المخطط",
       reserved: "المحجوز",
+      waiting: "بانتظار",
       issued: "المصروف",
       returned: "المرتجع",
       remaining: "المتبقي",
@@ -698,7 +699,7 @@ export const labels = {
       fixedNote: "نُسخت من قائمة المواد عند الإطلاق ولا تتغير بتعديل القائمة لاحقاً.",
     },
     sub: { empty: "لا أوامر فرعية.", parentNote: (n: string) => `أمر فرعي من ${n}` },
-    docs: { empty: "لا مستندات بعد. الإخراجات والإدخالات والتأكيدات والإغلاق تظهر هنا عند بنائها." },
+    docs: { empty: "لا مستندات مخزنية بعد. التأكيدات والإغلاق تظهر هنا عند بنائها." },
     wipEmpty: "لا حركات على WIP بعد — الإطلاق لا يرحّل قيوداً.",
     summary: { planned: "المخطط", received: "المستلم", remaining: "المتبقي", scrap: "الهالك" },
     actions: {
@@ -857,6 +858,7 @@ export const labels = {
       returned: "المرتجع",
       remaining: "المتبقي",
       reserved: "المحجوز",
+      waiting: "بانتظار",
       maxReturn: "صافي المصروف",
       onHand: "المتوفر",
       committed: "محجوز للإنتاج",
@@ -947,6 +949,7 @@ export const labels = {
       stockValue: "قيمة المخزون",
       expiredBatches: "دفعات منتهية أو مقفلة",
       corrections: "تصحيحات هذا الشهر",
+      expiringSoon: "تنتهي خلال 30 يوماً",
       units: (n: string) => `${n} وحدة`,
     },
     audit: {

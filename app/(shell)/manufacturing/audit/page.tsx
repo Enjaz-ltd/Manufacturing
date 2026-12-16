@@ -20,6 +20,8 @@ export default function AuditLog() {
   const boms = useData((s) => s.boms);
   const rates = useData((s) => s.overheadRates);
   const orders = useData((s) => s.productionOrders);
+  const issues = useData((s) => s.goodsIssues);
+  const receipts = useData((s) => s.goodsReceipts);
   const load = useData((s) => s.load);
 
   const recordOf = useMemo(() => {
@@ -51,11 +53,19 @@ export default function AuditLog() {
         const o = po.get(e.entityId);
         return o ? { label: o.number, href: `/manufacturing/production-orders/${o.id}` } : { label: `${deleted.get(`productionOrder:${e.entityId}`) ?? e.entityId} ${A.deletedRecord}` };
       }
+      if (e.entity === "goodsIssue") {
+        const g = issues.find((x) => x.id === e.entityId);
+        return g ? { label: g.number, href: `/inventory/goods-issues/${g.id}` } : { label: e.details ?? e.entityId };
+      }
+      if (e.entity === "goodsReceipt") {
+        const r = receipts.find((x) => x.id === e.entityId);
+        return r ? { label: r.number, href: `/inventory/goods-receipts/${r.id}` } : { label: e.details ?? e.entityId };
+      }
       if (e.entity === "settings") return { label: labels.mfgSettings.title, href: "/manufacturing/settings" };
       if (e.entity === "permission") return { label: e.entityId === "all" ? labels.common.all : labels.roles[e.entityId as RoleId] ?? e.entityId };
       return { label: e.entityId };
     };
-  }, [centers, operations, boms, rates, orders, audit]);
+  }, [centers, operations, boms, rates, orders, issues, receipts, audit]);
 
   const columns: Column<AuditEntry>[] = [
     { id: "at", header: A.at, fixed: true, value: (r) => r.at, cell: (r) => <span className="tabular-nums">{formatDateTime(r.at)}</span> },
