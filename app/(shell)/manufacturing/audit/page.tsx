@@ -22,6 +22,7 @@ export default function AuditLog() {
   const orders = useData((s) => s.productionOrders);
   const issues = useData((s) => s.goodsIssues);
   const receipts = useData((s) => s.goodsReceipts);
+  const confirmations = useData((s) => s.confirmations);
   const load = useData((s) => s.load);
 
   const recordOf = useMemo(() => {
@@ -61,11 +62,15 @@ export default function AuditLog() {
         const r = receipts.find((x) => x.id === e.entityId);
         return r ? { label: r.number, href: `/inventory/goods-receipts/${r.id}` } : { label: e.details ?? e.entityId };
       }
+      if (e.entity === "confirmation") {
+        const c = confirmations.find((x) => x.id === e.entityId);
+        return c ? { label: c.number, href: `/manufacturing/confirmations/${c.id}` } : { label: e.details ?? e.entityId };
+      }
       if (e.entity === "settings") return { label: labels.mfgSettings.title, href: "/manufacturing/settings" };
       if (e.entity === "permission") return { label: e.entityId === "all" ? labels.common.all : labels.roles[e.entityId as RoleId] ?? e.entityId };
       return { label: e.entityId };
     };
-  }, [centers, operations, boms, rates, orders, issues, receipts, audit]);
+  }, [centers, operations, boms, rates, orders, issues, receipts, confirmations, audit]);
 
   const columns: Column<AuditEntry>[] = [
     { id: "at", header: A.at, fixed: true, value: (r) => r.at, cell: (r) => <span className="tabular-nums">{formatDateTime(r.at)}</span> },

@@ -32,6 +32,7 @@ export default function GoodsIssueDetail() {
   const status = useData((s) => s.status);
   const issues = useData((s) => s.goodsIssues);
   const receipts = useData((s) => s.goodsReceipts);
+  const confirmations = useData((s) => s.confirmations);
   const orders = useData((s) => s.productionOrders);
   const batches = useData((s) => s.batches);
   const audit = useData((s) => s.audit);
@@ -47,6 +48,7 @@ export default function GoodsIssueDetail() {
   const corrects = doc.correctsId ? issues.find((g) => g.id === doc.correctsId) : undefined;
   const correctedBy = doc.correctedById ? issues.find((g) => g.id === doc.correctedById) : undefined;
   const trigger = doc.triggeredBy ? receipts.find((r) => r.number === doc.triggeredBy) : undefined;
+  const triggerConf = doc.triggeredBy ? confirmations.find((c) => c.number === doc.triggeredBy) : undefined;
   const itemName = (i: string) => lk.items.get(i)?.name ?? i;
   const sign = doc.isCorrection ? -1 : 1;
 
@@ -119,6 +121,8 @@ export default function GoodsIssueDetail() {
           <ReadField label={F.triggeredBy}>
             {trigger ? (
               <Link href={`/inventory/goods-receipts/${trigger.id}`} className="font-mono text-xs text-primary hover:underline" dir="ltr">{trigger.number}</Link>
+            ) : triggerConf ? (
+              <Link href={`/manufacturing/confirmations/${triggerConf.id}`} className="font-mono text-xs text-primary hover:underline" dir="ltr">{triggerConf.number}</Link>
             ) : doc.source === "backflush" ? (
               L.triggeredByConfirmation
             ) : (

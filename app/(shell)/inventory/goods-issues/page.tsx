@@ -25,11 +25,12 @@ export default function GoodsIssuesList() {
   const status = useData((s) => s.status);
   const issues = useData((s) => s.goodsIssues);
   const receipts = useData((s) => s.goodsReceipts);
+  const confirmations = useData((s) => s.confirmations);
   const orders = useData((s) => s.productionOrders);
   const load = useData((s) => s.load);
   const lk = useLookups();
   const orderNo = useMemo(() => new Map(orders.map((o) => [o.id, o.number])), [orders]);
-  const byNumber = useMemo(() => new Map([...issues, ...receipts].map((d) => [d.number, d])), [issues, receipts]);
+  const byNumber = useMemo(() => new Map([...receipts, ...confirmations].map((d) => [d.number, d])), [receipts, confirmations]);
   const warehousesOf = (g: GoodsIssue) => [...new Set(g.lines.map((l) => l.warehouseId))];
 
   const columns = useMemo<Column<GoodsIssue>[]>(
@@ -45,8 +46,8 @@ export default function GoodsIssuesList() {
         cell: (g) => {
           if (!g.triggeredBy) return <span className="text-muted-foreground">{g.source === "backflush" ? L.triggeredByConfirmation : L.noTrigger}</span>;
           const d = byNumber.get(g.triggeredBy);
-          return d && "kind" in d ? (
-            <Link href={`/inventory/goods-receipts/${d.id}`} className="font-mono text-xs text-primary hover:underline" dir="ltr" onClick={(e) => e.stopPropagation()}>
+          return d ? (
+            <Link href={"kind" in d ? `/inventory/goods-receipts/${d.id}` : `/manufacturing/confirmations/${d.id}`} className="font-mono text-xs text-primary hover:underline" dir="ltr" onClick={(e) => e.stopPropagation()}>
               {g.triggeredBy}
             </Link>
           ) : (
