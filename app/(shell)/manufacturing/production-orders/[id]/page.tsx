@@ -14,6 +14,7 @@ import { OrderDocumentsTab } from "@/components/inventory/order-documents";
 import { RecordNotFound } from "@/components/manufacturing/not-found-state";
 import { NoReservationBadge, OrderLink, OrderStatusBadge, OverdueBadge, PriorityBadge, ReadyBadge, AvailabilityBadge } from "@/components/manufacturing/order-badges";
 import { useOrderActions } from "@/components/manufacturing/order-dialogs";
+import { OrderCostVariance, OrderWipTab } from "@/components/manufacturing/order-closing-tabs";
 import { OrderByProductsTable, OrderComponentsTable, OrderCostTab, OrderRulesView, OrderWorkOrdersTable, SubOrdersTree } from "@/components/manufacturing/order-tabs";
 import { auditFor } from "@/lib/audit";
 import { buildSnapshot } from "@/lib/engine/release";
@@ -61,7 +62,7 @@ export default function ProductionOrderDetail() {
   const bom = state.boms.find((b) => b.id === order.bomId);
   const parent = order.parentOrderId ? state.productionOrders.find((o) => o.id === order.parentOrderId) : undefined;
   const subCount = state.productionOrders.filter((o) => o.parentOrderId === order.id).length;
-  const docCount = state.goodsIssues.filter((g) => g.productionOrderId === order.id).length + state.goodsReceipts.filter((r) => r.productionOrderId === order.id).length;
+  const docCount = state.goodsIssues.filter((g) => g.productionOrderId === order.id).length + state.goodsReceipts.filter((r) => r.productionOrderId === order.id).length + state.confirmations.filter((c) => c.productionOrderId === order.id).length + state.closings.filter((c) => c.productionOrderId === order.id).length;
 
   return (
     <DocumentLayout
@@ -131,11 +132,17 @@ export default function ProductionOrderDetail() {
         { key: "components", label: L.tabs.components, icon: Boxes, badge: <TabCount n={view.components.length} />, content: <OrderComponentsTable order={view} availability={avail} preview={preview} /> },
         { key: "workOrders", label: L.tabs.workOrders, icon: ListOrdered, badge: <TabCount n={view.workOrders.length} />, content: <OrderWorkOrdersTable order={view} preview={preview} /> },
         { key: "byProducts", label: L.tabs.byProducts, icon: Recycle, badge: <TabCount n={view.byProducts.length} />, content: <OrderByProductsTable order={view} /> },
-        { key: "cost", label: L.tabs.cost, icon: Calculator, content: <OrderCostTab order={view} preview={preview} /> },
+        { key: "cost", label: L.tabs.cost, icon: Calculator, content: (
+            <>
+              <OrderCostTab order={view} preview={preview} />
+              <OrderCostVariance order={order} />
+            </>
+          ),
+        },
         { key: "rules", label: L.tabs.rules, icon: SlidersHorizontal, content: <OrderRulesView order={view} /> },
         { key: "subOrders", label: L.tabs.subOrders, icon: GitBranch, badge: <TabCount n={subCount} />, content: <SubOrdersTree orderId={order.id} /> },
         { key: "documents", label: L.tabs.documents, icon: FileStack, badge: <TabCount n={docCount} />, content: <OrderDocumentsTab orderId={order.id} /> },
-        { key: "wip", label: L.tabs.wip, icon: Wallet, content: <EmptyState icon={Wallet} title={L.wipEmpty} body={null} /> },
+        { key: "wip", label: L.tabs.wip, icon: Wallet, content: <OrderWipTab order={order} /> },
         {
           key: "notes",
           label: L.tabs.notes,

@@ -90,8 +90,10 @@ function MenuAction({ action }: { action: DocAction }) {
       {action.separatorBefore && <DropdownMenuSeparator />}
       <DropdownMenuItem disabled={disabled} variant={action.destructive ? "destructive" : "default"} onClick={action.onClick} title={reason ?? undefined}>
         {Icon && <Icon />}
-        <span className="flex-1">{action.label}</span>
-        {reason && <span className="max-w-40 truncate text-[10px] text-muted-foreground">{reason}</span>}
+        <span className="flex flex-1 flex-col">
+          <span className="whitespace-nowrap">{action.label}</span>
+          {reason && <span className="max-w-64 text-[10px] leading-snug text-muted-foreground">{reason}</span>}
+        </span>
       </DropdownMenuItem>
     </>
   );
