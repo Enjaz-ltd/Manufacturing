@@ -13,6 +13,7 @@ import type {
   ClosingSettlement,
   ClosingStockAdjustment,
   ClosingVariance,
+  ManufacturingSettings,
   OperationConfirmation,
   OrderComponent,
   OverheadRate,
@@ -83,7 +84,7 @@ const sum = (xs: number[]) => round2(xs.reduce((a, b) => a + b, 0));
 export const liveClosing = (world: Pick<ClosingWorld, "closings">, orderId: string) => world.closings.find((c) => c.productionOrderId === orderId && !c.isCorrection && !c.correctedById) ?? null;
 
 /** WIP movements of an order from the journals of its documents (CL-5). */
-export function orderWip(world: ClosingWorld | ConfWorld, ctx: Pick<ClosingContext, "settings">, orderId: string): { movements: WipMovement[]; balance: number } {
+export function orderWip(world: ClosingWorld | ConfWorld, ctx: { settings: Pick<ManufacturingSettings, "wipAccount"> }, orderId: string): { movements: WipMovement[]; balance: number } {
   const wip = ctx.settings.wipAccount;
   const net = (j: JournalEntry) => round2(j.lines.filter((l) => l.account === wip).reduce((s, l) => s + l.debit - l.credit, 0));
   const movements: WipMovement[] = [
@@ -95,7 +96,7 @@ export function orderWip(world: ClosingWorld | ConfWorld, ctx: Pick<ClosingConte
         number: g.number,
         date: g.date,
         at: g.postedAt,
-        rank: g.triggeredBy ? 1 : 0,
+        rank: g.triggeredBy ? 2 : 0,
         amount: net(g.journal),
       })),
     ...world.receipts
@@ -106,7 +107,7 @@ export function orderWip(world: ClosingWorld | ConfWorld, ctx: Pick<ClosingConte
         number: r.number,
         date: r.date,
         at: r.postedAt,
-        rank: 0,
+        rank: 3,
         amount: net(r.journal),
       })),
     ...world.confirmations
@@ -117,11 +118,11 @@ export function orderWip(world: ClosingWorld | ConfWorld, ctx: Pick<ClosingConte
         number: c.number,
         date: c.date,
         at: c.postedAt,
-        rank: 0,
+        rank: 1,
         amount: net(c.journal),
       })),
   ]
-    // Posting order; a backflush right after the document that triggered it.
+    // Posting order; documents posted together (FC-1): issue, confirmation, its backflush, receipt.
     .sort((a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.at !== b.at ? a.at.localeCompare(b.at) : a.rank - b.rank))
     .map((m) => ({ docType: m.docType, docId: m.docId, number: m.number, date: m.date, amount: m.amount }));
   const closings = "closings" in world ? world.closings.filter((c) => c.productionOrderId === orderId) : [];
@@ -800,12 +801,12 @@ export function closeOrder(world: ClosingWorld, ctx: ClosingContext, orderId: st
 }
 
 /** RO-1: why the closing cannot be reopened, or null. */
-export function reopenBlocker(world: ClosingWorld, ctx: Pick<ClosingContext, "periods">, closingId: string): string | null {
+export function reopenBlocker(world: Pick<ClosingWorld, "closings" | "orders">, ctx: Pick<ClosingContext, "periods">, closingId: string): string | null {
   const c = world.closings.find((x) => x.id === closingId);
   if (!c) return CLOSE_MSG.notClosing;
   if (c.isCorrection) return CLOSE_MSG.isCorrection;
   if (c.correctedById) return CLOSE_MSG.corrected;
-  if (orderOf(world, c.productionOrderId)?.status !== "closed") return CLOSE_MSG.notClosed;
+  if (world.orders.find((o) => o.id === c.productionOrderId)?.status !== "closed") return CLOSE_MSG.notClosed;
   const period = ctx.periods?.find((p) => p.id === c.date.slice(0, 7));
   if (ctx.periods && period?.status !== "open") return CLOSE_MSG.reopenPeriod(period?.name ?? c.date.slice(0, 7));
   return null;

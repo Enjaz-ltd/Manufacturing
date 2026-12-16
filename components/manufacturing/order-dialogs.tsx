@@ -23,12 +23,15 @@ import { useReleaseContext } from "@/lib/store/orders";
 import type { ProductionOrder } from "@/lib/types/manufacturing";
 import { orderActions } from "./order-actions";
 import { CompleteOrderDialog } from "./complete-order-dialog";
+import { CloseOrderDialog } from "./close-order-dialog";
+import { ReopenOrderDialog } from "./reopen-order-dialog";
+import { liveClosing, reopenBlocker } from "@/lib/engine/closing";
 import { OrderStatusBadge } from "./order-badges";
 
 const L = labels.productionOrders;
 const D = L.dialogs;
 
-type Open = null | "release" | "cancel" | "unreserve" | "shortage" | "delete" | "complete";
+type Open = null | "release" | "cancel" | "unreserve" | "shortage" | "delete" | "complete" | "close" | "reopen";
 
 /** Actions of the order detail with their dialogs. */
 export function useOrderActions(order: ProductionOrder | undefined): { primary?: DocAction; menu: DocAction[]; dialogs: ReactNode } {
@@ -39,6 +42,7 @@ export function useOrderActions(order: ProductionOrder | undefined): { primary?:
   const close = () => setOpen(null);
 
   const blocker = order && ctx && order.status === "draft" ? releaseBlocker(order, ctx) : null;
+  const closing = order?.status === "closed" ? liveClosing(state, order.id) : null;
   const { primary, menu } = orderActions(
     order,
     {
@@ -59,6 +63,9 @@ export function useOrderActions(order: ProductionOrder | undefined): { primary?:
       },
       shortage: () => setOpen("shortage"),
       complete: () => setOpen("complete"),
+      close: () => setOpen("close"),
+      reopen: closing ? () => setOpen("reopen") : undefined,
+      reopenBlocker: closing && state.reference ? reopenBlocker({ closings: state.closings, orders: state.productionOrders }, { periods: state.reference.periods }, closing.id) : null,
     },
     router,
   );
@@ -76,6 +83,8 @@ export function useOrderActions(order: ProductionOrder | undefined): { primary?:
         {open === "unreserve" && <UnreserveDialog order={order} onClose={close} />}
         {open === "shortage" && <ShortageDialog order={order} onClose={close} />}
         {open === "complete" && <CompleteOrderDialog order={order} onClose={close} />}
+        {open === "close" && <CloseOrderDialog order={order} onClose={close} />}
+        {open === "reopen" && closing && <ReopenOrderDialog closing={closing} onClose={close} />}
         <ConfirmDialog
           open={open === "delete"}
           onOpenChange={(o) => !o && close()}

@@ -19,6 +19,10 @@ export interface OrderActionHandlers {
   reserve?: () => void;
   shortage?: () => void;
   complete?: () => void;
+  close?: () => void;
+  reopen?: () => void;
+  /** Why reopen is not possible now (RO-1), if any */
+  reopenBlocker?: string | null;
 }
 
 /**
@@ -29,7 +33,6 @@ export function orderActions(o: ProductionOrder | undefined, h: OrderActionHandl
   const later = A.notYet;
   const open = isOpen(o);
   const moved = hasMovements(o);
-  const builtLater = (key: string, label: string, icon: DocAction["icon"], perm: DocAction["perm"], extra: Partial<DocAction> = {}): DocAction => ({ key, label, icon, perm, disabledReason: later, ...extra });
 
   if (o.status === "draft")
     return {
@@ -75,10 +78,11 @@ export function orderActions(o: ProductionOrder | undefined, h: OrderActionHandl
 
   if (o.status === "produced")
     return {
-      primary: builtLater("close", A.close, PackageCheck, "Manufacturing.ProductionOrders.Close"),
+      primary: { key: "close", label: A.close, icon: PackageCheck, perm: "Manufacturing.ProductionOrders.Close", onClick: h.close, disabledReason: h.close ? null : later },
       menu: [{ key: "return", label: A.returnExcess, icon: Undo2, perm: "Inventory.ComponentReturn.Create", onClick: () => router.push(`/inventory/goods-receipts/new?kind=return&order=${o.id}`) }],
     };
-  if (o.status === "closed") return { menu: [builtLater("reopen", A.reopen, ArchiveRestore, "Manufacturing.ProductionOrders.Reopen")] };
+  if (o.status === "closed")
+    return { menu: [{ key: "reopen", label: A.reopen, icon: ArchiveRestore, perm: "Manufacturing.ProductionOrders.Reopen", destructive: true, onClick: h.reopen, disabledReason: h.reopen ? (h.reopenBlocker ?? null) : later }] };
   return { menu: [] };
 }
 

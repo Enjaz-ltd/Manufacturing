@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import type { ReservationMove } from "@/lib/engine/reservation";
 import type { StockContext, StockWorld } from "@/lib/engine/stock-docs";
 import type { ConfContext, ConfWorld } from "@/lib/engine/confirmation";
+import type { ClosingContext, ClosingWorld } from "@/lib/engine/closing";
 import type { JournalEntry as InvJournal } from "@/lib/types/inventory";
 import type { JournalEntry } from "@/lib/types/common";
 import type { Account, CostCenter } from "@/lib/types/reference";
@@ -66,3 +67,20 @@ export function reservedOrderNumbers(moves: ReservationMove[], orderNumber: (id:
   return { gained, lost };
 }
 
+
+/** The closing world (confirmation world + closing documents). */
+export function useClosingWorld(): ClosingWorld {
+  const world = useConfWorld();
+  const closings = useData((s) => s.closings);
+  return useMemo(() => ({ ...world, closings }), [world, closings]);
+}
+
+export function useClosingContext(): ClosingContext | null {
+  const ctx = useConfContext();
+  const reference = useData((s) => s.reference);
+  const rates = useData((s) => s.overheadRates);
+  return useMemo(
+    () => (ctx && reference ? { ...ctx, rates, sales: reference.sales ?? [], organizationId: reference.organization.id, defaultCostCenterId: reference.organization.defaultCostCenterId } : null),
+    [ctx, reference, rates],
+  );
+}
